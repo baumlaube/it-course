@@ -82,11 +82,11 @@ kbd {
   display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
   border: 2px solid var(--line); color: var(--muted); text-decoration: none; font-weight: 700; background: var(--surface);
 }
-/* Farben der sieben Bereiche (Reihenfolge wie TEILE in tools/lernpfad.py; hell mind. 4,5 : 1 auf Weiß) */
-.t1 { --tf: #0e7490; } .t2 { --tf: #1d4ed8; } .t3 { --tf: #6a1b9a; } .t4 { --tf: #be185d; } .t5 { --tf: #c2410c; } .t6 { --tf: #2e7d32; } .t7 { --tf: #475569; }
-:root[data-theme="dark"] .t1 { --tf: #67c3d4; } :root[data-theme="dark"] .t2 { --tf: #8ab4ff; } :root[data-theme="dark"] .t3 { --tf: #c48ae0; } :root[data-theme="dark"] .t4 { --tf: #f472b6; } :root[data-theme="dark"] .t5 { --tf: #ff9a45; } :root[data-theme="dark"] .t6 { --tf: #5cb860; } :root[data-theme="dark"] .t7 { --tf: #a9b3bf; }
+/* Farben der acht Bereiche (Nummer wie TEILE/EXTERN in tools/lernpfad.py; hell mind. 4,5 : 1 auf Weiß, dunkel auf #19202a) */
+.t1 { --tf: #0e7490; } .t2 { --tf: #1d4ed8; } .t3 { --tf: #6a1b9a; } .t4 { --tf: #be185d; } .t5 { --tf: #c2410c; } .t6 { --tf: #a16207; } .t7 { --tf: #475569; }
+:root[data-theme="dark"] .t1 { --tf: #67c3d4; } :root[data-theme="dark"] .t2 { --tf: #8ab4ff; } :root[data-theme="dark"] .t3 { --tf: #c48ae0; } :root[data-theme="dark"] .t4 { --tf: #f472b6; } :root[data-theme="dark"] .t5 { --tf: #ff9a45; } :root[data-theme="dark"] .t6 { --tf: #f2c14e; } :root[data-theme="dark"] .t7 { --tf: #a9b3bf; }
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]) .t1 { --tf: #67c3d4; } :root:not([data-theme="light"]) .t2 { --tf: #8ab4ff; } :root:not([data-theme="light"]) .t3 { --tf: #c48ae0; } :root:not([data-theme="light"]) .t4 { --tf: #f472b6; } :root:not([data-theme="light"]) .t5 { --tf: #ff9a45; } :root:not([data-theme="light"]) .t6 { --tf: #5cb860; } :root:not([data-theme="light"]) .t7 { --tf: #a9b3bf; }
+:root:not([data-theme="light"]) .t1 { --tf: #67c3d4; } :root:not([data-theme="light"]) .t2 { --tf: #8ab4ff; } :root:not([data-theme="light"]) .t3 { --tf: #c48ae0; } :root:not([data-theme="light"]) .t4 { --tf: #f472b6; } :root:not([data-theme="light"]) .t5 { --tf: #ff9a45; } :root:not([data-theme="light"]) .t6 { --tf: #f2c14e; } :root:not([data-theme="light"]) .t7 { --tf: #a9b3bf; }
 }
 .path li.neu-teil { margin-left: 8px; }
 .path li.done a { border-color: var(--tf, var(--basis)); color: var(--tf, var(--basis)); }
@@ -397,9 +397,9 @@ details.woerter td { text-align: start; }
   @media (prefers-reduced-motion: reduce) { .lektionen a { transition: none; } .lektionen a:hover { transform: none; } }
   .card.teil { scroll-margin-top: 16px; }
 .card.teil > h2 .chip { margin-inline-start: auto; font-size: 13px; color: var(--muted); }
-.t8 { --tf: #5b6878; }
-:root[data-theme="dark"] .t8 { --tf: #a9b3bf; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t8 { --tf: #a9b3bf; } }
+.t8 { --tf: #2e7d32; }
+:root[data-theme="dark"] .t8 { --tf: #5cb860; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t8 { --tf: #5cb860; } }
 
 /* Startseite: Bereichskarten, ab Desktopbreite zweispaltig */
 .bereiche { list-style: none; padding: 0; margin: 8px 0 28px; display: grid; gap: 18px;
