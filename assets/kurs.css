@@ -478,6 +478,10 @@ details > summary { cursor: pointer; font-weight: 700; color: var(--tf, var(--ac
 }
 .abschrift-tabelle thead th { vertical-align: bottom; font-size: 14px; line-height: 1.25; }
 .legende { color: var(--muted); font-size: 14px; }
+/* Themenseite: Verweis auf das Vorwissen aus anderen Themen */
+.vorwissen { margin: 0 0 18px; padding: 10px 14px; border-radius: var(--radius); border-inline-start: 5px solid var(--tf);
+  background: color-mix(in srgb, var(--tf) 8%, var(--surface)); font-weight: 600; }
+.vorwissen a { color: var(--tf); }
 /* Kacheln ohne Bild: Beschriftung oben, Titel darunter über die ganze Breite */
 .lektionen :is(a, .bald) > small:first-child, .lektionen :is(a, .bald) > small:first-child ~ .t { grid-column: 1 / -1; }
 .lektionen :is(a, .bald) > small:first-child ~ .t { margin-top: 2px; }
