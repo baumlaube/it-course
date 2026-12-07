@@ -22,40 +22,9 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/kurs.css?v=b26a780958">
+<link rel="stylesheet" href="assets/kurs.css?v=49df75563d">
 <script src="assets/i18n.js?v=b4b28bf439" data-page="index" data-langs="de"></script>
 <script src="assets/kurs.js?v=e63a3161b4"></script>
-<style>
-  .los { display: inline-block; padding: 10px 18px; border-radius: 10px; background: var(--basis); color: #fff; font-weight: 700; text-decoration: none; }
-  .los:hover { filter: brightness(1.1); }
-  :root[data-theme="dark"] .los { color: #111; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .los { color: #111; } }
-  /* Je Bereich eine Farbe (hell / dunkel) */
-  .card.teil { border-top: 6px solid var(--tf); }
-  .card.teil > h2 { color: var(--tf); flex-wrap: nowrap; align-items: flex-start; }
-  .card.teil .step-no { background: var(--tf); color: var(--surface); }
-  .lektionen { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
-  .lektionen a, .lektionen .bald { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: 12px; align-items: start; height: 100%; box-sizing: border-box; padding: 12px;
-    border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 600; line-height: 1.3; }
-  .lektionen a:hover, .lektionen a:focus-visible { border-color: var(--tf); transform: translateY(-2px); }
-  .lektionen a { transition: transform .15s, border-color .15s; }
-  .lektionen .bald { color: var(--muted); border-style: dashed; }
-  .lektionen li.fit { --tf: var(--muted); }
-  .lektionen li.fit a { background: var(--surface-2); border-style: dashed; }
-  .lektionen li.fit .bild { background: var(--surface); }
-  .lektionen small { color: var(--muted); font-weight: 600; font-size: 13px; }
-  .lektionen .bild { grid-row: 1 / span 3; }
-  .bild { width: 60px; height: 60px; padding: 6px; border-radius: 12px; background: var(--surface-2); color: var(--tf);
-    fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .bild .f { fill: currentColor; fill-opacity: .18; stroke: none; }
-  .bild .v { fill: currentColor; stroke: none; }
-  .bild text { fill: currentColor; stroke: none; font: 700 18px system-ui, sans-serif; }
-  @media (prefers-reduced-motion: reduce) { .lektionen a { transition: none; } .lektionen a:hover { transform: none; } }
-  .card.teil > h2 .chip { margin-inline-start: auto; font-size: 13px; color: var(--muted); }
-  .card.teil { scroll-margin-top: 16px; }
-  .t8 { --tf: var(--muted); }
-  .lektionen a small + .t { grid-column: 1 / -1; }
-</style>
 </head>
 <body>
 
@@ -78,70 +47,21 @@
     <p>Hier lernst du, was man im Büro und im Alltag am Computer wirklich braucht: schnell schreiben, ordentliche Dokumente,
       klare E-Mails und Briefe, gute Bilder und Folien. Dazu: wie Buchführung funktioniert und wie du dein eigenes Geld
       und deine Daten schützt.</p>
-    <p>Such dir deinen Bereich aus. Jeder Bereich hat seinen eigenen Lernpfad.</p>
   </section>
 
   <!-- lernpfad: erzeugt von tools/lernpfad.py -->
-  <section class="card teil t1" id="tastschreiben" aria-labelledby="teil1">
-    <h2 id="teil1"><span class="step-no">1</span> <span class="t">Tastatur</span> <span class="chip">Klasse 7–10</span></h2>
-    <p class="lead">Schnell und sicher schreiben – mit zehn Fingern, Ziffernblock und Tastenkürzeln.</p>
-    <ul class="lektionen">
-      <li><span class="bald"><small>in Arbeit</small><span class="t">Die Lektionen entstehen gerade.</span></span></li>
-    </ul>
-  </section>
-  <section class="card teil t2" id="dokumente" aria-labelledby="teil2">
-    <h2 id="teil2"><span class="step-no">2</span> <span class="t">Dokumente</span> <span class="chip">Klasse 7–10</span></h2>
-    <p class="lead">Briefe, Flyer und Formulare, die ordentlich aussehen – nach DIN 5008.</p>
-    <ul class="lektionen">
-      <li><span class="bald"><small>in Arbeit</small><span class="t">Die Lektionen entstehen gerade.</span></span></li>
-    </ul>
-  </section>
-  <section class="card teil t3" id="kommunikation" aria-labelledby="teil3">
-    <h2 id="teil3"><span class="step-no">3</span> <span class="t">Kommunikation</span> <span class="chip">Klasse 7–10</span></h2>
-    <p class="lead">Am Telefon, per E-Mail und im Brief: klar und freundlich auftreten.</p>
-    <ul class="lektionen">
-      <li><span class="bald"><small>in Arbeit</small><span class="t">Die Lektionen entstehen gerade.</span></span></li>
-    </ul>
-  </section>
-  <section class="card teil t4" id="bildbearbeitung" aria-labelledby="teil4">
-    <h2 id="teil4"><span class="step-no">4</span> <span class="t">Bilder</span> <span class="chip">Klasse 7–10</span></h2>
-    <p class="lead">Fotos bearbeiten mit GIMP – und erkennen, wann ein Bild lügt.</p>
-    <ul class="lektionen">
-      <li><span class="bald"><small>in Arbeit</small><span class="t">Die Lektionen entstehen gerade.</span></span></li>
-    </ul>
-  </section>
-  <section class="card teil t5" id="praesentation" aria-labelledby="teil5">
-    <h2 id="teil5"><span class="step-no">5</span> <span class="t">Präsentieren</span> <span class="chip">Klasse 7–10</span></h2>
-    <p class="lead">Folien, die helfen, und ein Auftritt, der sitzt.</p>
-    <ul class="lektionen">
-      <li><span class="bald"><small>in Arbeit</small><span class="t">Die Lektionen entstehen gerade.</span></span></li>
-    </ul>
-  </section>
-  <section class="card teil t6" id="kaufmaennisch" aria-labelledby="teil6">
-    <h2 id="teil6"><span class="step-no">6</span> <span class="t">Geld und Buchführung</span> <span class="chip">Klasse 8–10</span></h2>
-    <p class="lead">Belege, Konten, Bilanz – und dein eigenes Geld im Griff.</p>
-    <ul class="lektionen">
-      <li><span class="bald"><small>in Arbeit</small><span class="t">Die Lektionen entstehen gerade.</span></span></li>
-    </ul>
-  </section>
-  <section class="card teil t7" id="digitalpraxis" aria-labelledby="teil7">
-    <h2 id="teil7"><span class="step-no">7</span> <span class="t">Digitalpraxis</span> <span class="chip">Klasse 7–10</span></h2>
-    <p class="lead">Linux, sichere Passwörter, Betrug im Netz erkennen.</p>
-    <ul class="lektionen">
-      <li><span class="bald"><small>in Arbeit</small><span class="t">Die Lektionen entstehen gerade.</span></span></li>
-    </ul>
-  </section>
+  <ul class="bereiche">
+    <li class="bereich t1"><a href="tastschreiben/"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="3" y="17" width="58" height="32" rx="5"/><rect x="3" y="17" width="58" height="32" rx="5"/><path d="M9 24h4M17 24h4M25 24h4M33 24h4M41 24h4M49 24h6M11 31h4M19 31h4M27 31h4M35 31h4M43 31h4M51 31h4M18 41h28"/><path class="v" d="M19 33.5h2v1.5h-2zM35 33.5h2v1.5h-2z"/></svg><h2 class="t">Tastatur</h2><p class="t">Schnell und sicher schreiben – mit zehn Fingern, Ziffernblock und Tastenkürzeln.</p><span class="chip">Klasse 7–10</span></a></li>
+    <li class="bereich t2"><a href="dokumente/"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M12 4h28l12 12v44H12z"/><path d="M12 4h28l12 12v44H12z"/><path d="M40 4v12h12"/><rect class="v" x="18" y="11" width="14" height="4" rx="1"/><rect x="18" y="21" width="16" height="10" rx="1"/><path d="M18 38h28M18 44h28M18 50h18"/></svg><h2 class="t">Dokumente</h2><p class="t">Briefe, Flyer und Formulare, die ordentlich aussehen – nach DIN 5008.</p><span class="chip">Klasse 7–10</span></a></li>
+    <li class="bereich t3"><a href="kommunikation/"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M6 10h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H20l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M6 10h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H20l-8 7v-7H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/><path d="M10 18h24M10 24h16"/><path d="M30 36h26a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-4v6l-7-6H30a4 4 0 0 1-4-4V40a4 4 0 0 1 4-4z"/><circle class="v" cx="35" cy="45" r="2"/><circle class="v" cx="43" cy="45" r="2"/><circle class="v" cx="51" cy="45" r="2"/></svg><h2 class="t">Kommunikation</h2><p class="t">Am Telefon, per E-Mail und im Brief: klar und freundlich auftreten.</p><span class="chip">Klasse 7–10</span></a></li>
+    <li class="bereich t4"><a href="bildbearbeitung/"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="12" y="14" width="40" height="36" rx="2"/><rect x="12" y="14" width="40" height="36" rx="2"/><path d="M12 44l12-13 9 9 6-6 13 14"/><circle class="v" cx="42" cy="24" r="4"/><path d="M4 14v-6h6M60 14v-6h-6M4 50v6h6M60 50v6h-6"/></svg><h2 class="t">Bilder</h2><p class="t">Fotos bearbeiten mit GIMP – und erkennen, wann ein Bild lügt.</p><span class="chip">Klasse 7–10</span></a></li>
+    <li class="bereich t5"><a href="praesentation/"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="6" y="6" width="52" height="34" rx="2"/><rect x="6" y="6" width="52" height="34" rx="2"/><path d="M32 40v8M32 48l-10 12M32 48l10 12"/><path class="v" d="M15 32h6v-8h-6zM26 32h6V16h-6zM37 32h6V21h-6z"/><path d="M47 14l5 5"/></svg><h2 class="t">Präsentieren</h2><p class="t">Folien, die helfen, und ein Auftritt, der sitzt.</p><span class="chip">Klasse 7–10</span></a></li>
+    <li class="bereich t6"><a href="kaufmaennisch/"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14h40M26 14v38"/><text x="14" y="30" text-anchor="middle">S</text><text x="38" y="30" text-anchor="middle">H</text><path d="M10 40h10M10 46h8M32 40h10"/><circle class="f" cx="48" cy="46" r="12"/><circle cx="48" cy="46" r="12"/><text x="48" y="52" text-anchor="middle">€</text></svg><h2 class="t">Geld und Buchführung</h2><p class="t">Belege, Konten, Bilanz – und dein eigenes Geld im Griff.</p><span class="chip">Klasse 8–10</span></a></li>
+    <li class="bereich t7"><a href="digitalpraxis/"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M32 4l22 8v16c0 15-10 26-22 32C20 54 10 43 10 28V12z"/><path d="M32 4l22 8v16c0 15-10 26-22 32C20 54 10 43 10 28V12z"/><rect class="v" x="23" y="29" width="18" height="14" rx="2"/><path d="M26 29v-5a6 6 0 0 1 12 0v5"/></svg><h2 class="t">Digitalpraxis</h2><p class="t">Linux, sichere Passwörter, Betrug im Netz erkennen.</p><span class="chip">Klasse 7–10</span></a></li>
+    <li class="bereich t8"><a href="tabellenkalkulation/"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="22" y="26" width="16" height="10"/><rect x="6" y="6" width="52" height="50" rx="3"/><path d="M6 16h52M6 26h52M6 36h52M6 46h52M22 6v50M38 6v50"/><rect x="22" y="26" width="16" height="10" stroke-width="4"/><text x="14" y="14" text-anchor="middle" style="font-size:9px">Σ</text></svg><h2 class="t">Tabellenkalkulation</h2><p class="t">Rechnen, Listen und Diagramme mit LibreOffice Calc – im Calc-Kurs.</p><span class="chip">Klasse 8–10</span></a></li>
+  </ul>
   <!-- /lernpfad -->
 
-  <section class="card teil t8" id="tabellenkalkulation" aria-labelledby="calc">
-    <h2 id="calc"><span class="t">Tabellenkalkulation</span> <span class="chip">Klasse 8–10</span></h2>
-    <p class="lead">Rechnen, Listen und Diagramme mit LibreOffice Calc – im eigenen Calc-Kurs. Dort hat jede Klasse einen Block „Wirtschaft &amp; Büro“.</p>
-    <ul class="lektionen">
-      <li><a href="https://calc.herrseibert.de/#k8-wik"><small>Calc-Kurs</small><span class="t">Klasse 8: Wirtschaft &amp; Büro ↗</span></a></li>
-      <li><a href="https://calc.herrseibert.de/#k9-wik"><small>Calc-Kurs</small><span class="t">Klasse 9: Wirtschaft &amp; Büro ↗</span></a></li>
-      <li><a href="https://calc.herrseibert.de/#k10-wik"><small>Calc-Kurs</small><span class="t">Klasse 10: Wirtschaft &amp; Büro ↗</span></a></li>
-    </ul>
-  </section>
 </main>
 
 <footer>
