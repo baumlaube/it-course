@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-Minuten-Abschrift auswerten · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Auswertung der 10-Minuten-Abschrift im Tastschreiben: Anschläge und Fehler eintragen, Note sofort sehen; Klassenliste für Lehrkräfte. Wirtschaft und Kommunikation (WiK), Klasse 7–10.">
+<link rel="canonical" href="https://it.herrseibert.de/tastschreiben/abschrift-auswerten.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/tastschreiben/abschrift-auswerten.html">
+<meta property="og:title" content="10-Minuten-Abschrift auswerten · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Auswertung der 10-Minuten-Abschrift im Tastschreiben: Anschläge und Fehler eintragen, Note sofort sehen; Klassenliste für Lehrkräfte. Wirtschaft und Kommunikation (WiK), Klasse 7–10.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/kurs.css?v=343e537c45">
+<script src="../assets/i18n.js?v=b4b28bf439" data-page="tastschreiben-abschrift-auswerten" data-langs="de"></script>
+<script src="../assets/kurs.js?v=e63a3161b4"></script>
+<script src="../assets/abschrift.js?v=41de952665"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="logo" src="../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../index.html">Startseite</a></li><li><a href="index.html">Tastschreiben</a></li><li aria-current="page">10-Minuten-Abschrift auswerten</li></ol></nav>
+  <section class="hero t1" style="padding-top:24px">
+    <h1>10-Minuten-Abschrift auswerten</h1>
+    <p class="lead">Trag deine Anschläge und Fehler ein. Die Note siehst du sofort. Nichts wird gespeichert.</p>
+  </section>
+
+  <section class="card teil t1" id="auswerten" aria-labelledby="auswerten-titel">
+    <h2 id="auswerten-titel"><span class="t">Deine Abschrift</span></h2>
+    <form class="abschrift-einzeln" onsubmit="return false">
+      <label>Klasse <select name="klasse"><option value="">eigene Vorgabe</option><option value="700" selected>Klasse 7</option><option value="1300">Klasse 8</option><option value="1500">Klasse 9</option><option value="1600">Klasse 10</option></select></label>
+      <label>Mindestanschläge (10 Min.) <input name="mindest" type="number" min="1" inputmode="numeric" value="700"></label>
+      <label>Anschläge <input name="anschlaege" type="number" min="1" inputmode="numeric"></label>
+      <label>Fehler <input name="fehler" type="number" min="0" inputmode="numeric"></label>
+      <div class="abschrift-ergebnis" aria-live="polite" hidden></div>
+    </form>
+  </section>
+
+  <section class="card teil t1" aria-labelledby="regeln-titel">
+    <h2 id="regeln-titel"><span class="t">So wird bewertet</span></h2>
+      <ul>
+        <li><b>Fehlernote:</b> Fehler je 1000 Anschläge – bis 1 Fehler Note 1, bis 2 Fehler Note 2 … bis 5 Fehler Note 5, mehr Note 6.
+          Liegt die Mindestanschlagszahl unter 1000, zählen die Fehler je Mindestanschlagszahl.</li>
+        <li><b>Bonus:</b> Schaffst du mehr als 400 Anschläge über dem Minimum, wird dir für je angefangene 200 Anschläge darüber hinaus 1 Fehler erlassen.</li>
+        <li><b>Zu wenige Anschläge:</b> Für je angefangene 50 Anschläge unter dem Minimum wird die Note um 1 schlechter. Fehlen mehr als 250, gibt es Note 6.</li>
+        <li>Die Note ist höchstens 6.</li>
+      </ul>
+      <p class="quelle">Rechenweg nach der Auswertungstabelle „10-Minuten-Abschriften“ von Bernhard Seibert (nach einer Vorlage von Otto Griechbaum).
+        Die Mindestanschläge je Klasse sind Vorschläge aus dem Lehrplan – deine Lehrkraft kann andere vorgeben.</p>
+  </section>
+
+  <section class="card teil t1" id="lehrkraefte" aria-labelledby="lehrkraefte-titel">
+    <h2 id="lehrkraefte-titel"><span class="t">Für Lehrkräfte</span></h2>
+    <details class="abschrift-liste">
+      <summary>Ganze Klasse auswerten</summary>
+      <p>Wie die Auswertungstabelle: Zeilen füllen sich von selbst nach. Drucken druckt nur diese Liste. Nichts wird gespeichert.</p>
+      <div class="abschrift-kopf">
+        <label>Klasse <select name="klasse-liste"><option value="">eigene Vorgabe</option><option value="700">Klasse 7</option><option value="1300">Klasse 8</option><option value="1500">Klasse 9</option><option value="1600">Klasse 10</option></select></label>
+        <label>Mindestanschläge (10 Min.) <input name="mindest-liste" type="number" min="1" inputmode="numeric" value="700"></label>
+        <label>Klasse/Gruppe <input name="gruppe" autocomplete="off"></label>
+        <label>Datum <input name="datum" type="date"></label>
+      </div>
+      <div class="tabelle-scroll">
+        <table class="abschrift-tabelle">
+          <thead><tr><th scope="col">Nr.</th><th scope="col">Name</th><th scope="col">Anschläge</th><th scope="col">Fehler</th>
+            <th scope="col">Bonus: Fehler erlassen</th><th scope="col">Abzug</th><th scope="col">Note</th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+      <p><button type="button" class="btn abschrift-drucken">Drucken</button> <button type="button" class="btn secondary abschrift-leeren">Liste leeren</button></p>
+    </details>
+  </section>
+
+  <p><a href="index.html">← Übersicht Tastschreiben</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
