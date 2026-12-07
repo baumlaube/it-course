@@ -464,9 +464,9 @@ details > summary { cursor: pointer; font-weight: 700; color: var(--tf, var(--ac
 .abschrift-tabelle td.endnote { font-weight: 800; }
 .abschrift-tabelle tfoot td, .abschrift-tabelle tfoot th { font-weight: 700; border-top: 2px solid var(--line); }
 @media print {
-  header.top, footer, .pfad, .hero, .card:not(#abschrift), #abschrift > h2, #abschrift > p, .abschrift-einzeln, .abschrift-regeln,
+  header.top, footer, .pfad, .hero, .card:not(#lehrkraefte), #lehrkraefte > h2,
   .abschrift-liste > summary, .abschrift-liste > p, .theme-btn, main > p { display: none !important; }
-  #abschrift { border: 0; box-shadow: none; padding: 0; margin: 0; }
+  #lehrkraefte { border: 0; box-shadow: none; padding: 0; margin: 0; }
   .abschrift-tabelle input, .abschrift-kopf input, .abschrift-kopf select { border: 0; background: none; padding: 0; }
 }
 .abschrift-tabelle thead th { vertical-align: bottom; font-size: 14px; line-height: 1.25; }
