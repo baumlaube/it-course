@@ -1,0 +1,370 @@
+/* WiK-Kurs · gemeinsames Stylesheet (Grundlage: Calc-Kurs)
+   Keine externen Schriften (Datenschutz) – nur Systemschriften. */
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --text: #1c2430;
+  --muted: #5a6573;
+  --line: #d5dbe3;
+  --navy: #12424f;
+  --accent: #0e7490;
+  --basis: #2e7d32;
+  --plus: #e06000;
+  --expedition: #6a1b9a;
+  --mehr: #00796b;
+  --ok-bg: #d7f0d8;
+  --ok-fg: #1b5e20;
+  --hint-bg: #ffe9cf;
+  --hint-fg: #8a4200;
+  --input-bg: #fff4c2;
+  --input-line: #c9a400;
+  --fix-bg: #d6e6ff;
+  --fix-line: #5b8bd6;
+  --merke-bg: #e7f6e7;
+  --code-bg: #eef1f5;
+  --ch1: #2463b0; --ch2: #e2731b; --ch3: #2e9d5b; --ch4: #8b46b5; --ch5: #d2423f; --ch6: #1597a8; --ch7: #7d8794;
+  --shadow: 0 1px 2px rgba(20, 30, 50, .06), 0 4px 16px rgba(20, 30, 50, .06);
+  --radius: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #19202a; --surface-2: #222b37; --text: #e6ebf1; --muted: #9aa6b4;
+    --line: #313c4a; --navy: #8fd3e0; --accent: #67c3d4; --basis: #5cb860; --plus: #ff9a45;
+    --expedition: #c48ae0; --mehr: #4db6ac; --ok-bg: #1f3d22; --ok-fg: #a6e3a9; --hint-bg: #43301b; --hint-fg: #ffcf99;
+    --input-bg: #3d3618; --input-line: #b39400; --fix-bg: #1d3253; --fix-line: #5b8bd6;
+    --merke-bg: #1c3320; --code-bg: #232c38; --shadow: none; color-scheme: dark;
+    --ch1: #6fa8ec; --ch2: #f5a25d; --ch3: #63c98d; --ch4: #c08ae6; --ch5: #f07b78; --ch6: #5cc9d6; --ch7: #a9b3bf;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #19202a; --surface-2: #222b37; --text: #e6ebf1; --muted: #9aa6b4;
+  --line: #313c4a; --navy: #8fd3e0; --accent: #67c3d4; --basis: #5cb860; --plus: #ff9a45;
+  --expedition: #c48ae0; --mehr: #4db6ac; --ok-bg: #1f3d22; --ok-fg: #a6e3a9; --hint-bg: #43301b; --hint-fg: #ffcf99;
+  --input-bg: #3d3618; --input-line: #b39400; --fix-bg: #1d3253; --fix-line: #5b8bd6;
+  --merke-bg: #1c3320; --code-bg: #232c38; --shadow: none; color-scheme: dark;
+    --ch1: #6fa8ec; --ch2: #f5a25d; --ch3: #63c98d; --ch4: #c08ae6; --ch5: #f07b78; --ch6: #5cc9d6; --ch7: #a9b3bf;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", sans-serif;
+}
+a { color: var(--accent); }
+code, kbd, .mono { font-family: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Consolas, monospace; }
+code { background: var(--code-bg); padding: .08em .35em; border-radius: 5px; font-size: .92em; white-space: nowrap; }
+code.long, button code { white-space: normal; overflow-wrap: anywhere; }   /* lange Formeln dürfen am Handy umbrechen */
+kbd {
+  display: inline-block; padding: .05em .5em; border: 1px solid var(--line); border-bottom-width: 3px;
+  border-radius: 6px; background: var(--surface); font-size: .88em; white-space: nowrap;
+}
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+/* Kopf */
+.top { background: var(--navy); color: #fff; }
+:root[data-theme="dark"] .top { background: #0b2a33; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top { background: #0b2a33; } }
+.top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.top a { color: #fff; text-decoration: none; font-weight: 700; }
+.top .brand { display: flex; align-items: center; gap: 10px; }
+.top .brand span { opacity: .75; font-weight: 400; }
+.logo { width: 34px; height: 34px; border-radius: 8px; display: block; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.28); }
+.top .spacer { flex: 1; }
+.theme-btn, .lang-btn { background: transparent; border: 1px solid rgba(255,255,255,.4); color: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 14px; }
+
+/* Lernpfad-Leiste */
+.path { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 22px 0 6px; font-size: 14px; color: var(--muted); }
+.path ol { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.path li a, .path li span {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid var(--line); color: var(--muted); text-decoration: none; font-weight: 700; background: var(--surface);
+}
+/* Farben der sieben Bereiche (Reihenfolge wie TEILE in tools/lernpfad.py; hell mind. 4,5 : 1 auf Weiß) */
+.t1 { --tf: #0e7490; } .t2 { --tf: #1d4ed8; } .t3 { --tf: #6a1b9a; } .t4 { --tf: #be185d; } .t5 { --tf: #c2410c; } .t6 { --tf: #2e7d32; } .t7 { --tf: #475569; }
+:root[data-theme="dark"] .t1 { --tf: #67c3d4; } :root[data-theme="dark"] .t2 { --tf: #8ab4ff; } :root[data-theme="dark"] .t3 { --tf: #c48ae0; } :root[data-theme="dark"] .t4 { --tf: #f472b6; } :root[data-theme="dark"] .t5 { --tf: #ff9a45; } :root[data-theme="dark"] .t6 { --tf: #5cb860; } :root[data-theme="dark"] .t7 { --tf: #a9b3bf; }
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) .t1 { --tf: #67c3d4; } :root:not([data-theme="light"]) .t2 { --tf: #8ab4ff; } :root:not([data-theme="light"]) .t3 { --tf: #c48ae0; } :root:not([data-theme="light"]) .t4 { --tf: #f472b6; } :root:not([data-theme="light"]) .t5 { --tf: #ff9a45; } :root:not([data-theme="light"]) .t6 { --tf: #5cb860; } :root:not([data-theme="light"]) .t7 { --tf: #a9b3bf; }
+}
+.path li.neu-teil { margin-left: 8px; }
+.path li.done a { border-color: var(--tf, var(--basis)); color: var(--tf, var(--basis)); }
+.path li.fit { --tf: var(--muted); }
+.path li.fit a, .path li.fit span { border-style: dashed; }
+.path li.now span { background: var(--tf, var(--basis)); border-color: var(--tf, var(--basis)); color: var(--surface); }
+
+/* Hero */
+.hero { padding: 8px 0 8px; }
+.hero h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 6px 0 10px; color: var(--navy); }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 14px; font-weight: 600; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 6px; color: #fff; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
+.badge.basis { background: var(--basis); }
+.badge.plus { background: var(--plus); }
+.badge.expedition { background: var(--expedition); }
+.badge.mehr { background: var(--mehr); }
+:root[data-theme="dark"] .badge { color: #111; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge { color: #111; } }
+
+/* Karten & Abschnitte */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; margin: 22px 0; }
+.card > h2 { margin: 0 0 6px; font-size: 24px; color: var(--navy); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.step-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--navy); color: var(--surface); font-size: 18px; flex: none; }
+/* Einleitungssätze sind Arbeitsanweisungen: normale Schriftfarbe, nicht grau (Wunsch der Lehrkraft, 26.11.2026) */
+.lead { color: var(--text); font-size: 1.05em; font-weight: 500; margin-top: 0; }
+.goals { margin: 0; padding-left: 0; list-style: none; }
+.goals li { padding: 6px 0 6px 30px; position: relative; }
+.goals li::before { content: "🎯"; position: absolute; left: 0; }
+.card.expedition { border: 2px solid var(--expedition); }
+.card.expedition > h2 { color: var(--expedition); }
+.card.expedition .step-no { background: var(--expedition); }
+.card.mehr { border: 2px solid var(--mehr); }
+.card.mehr > h2 { color: var(--mehr); }
+.card.mehr .step-no { background: var(--mehr); }
+.card.mehr h3.sub:first-of-type { margin-top: 8px; }
+/* Freiwillig: ein Bereich ganz unten, eine Farbe. Üben = Umriss, ★ Expedition = gefüllt. */
+.card.frei { border: 2px solid var(--expedition); }
+.card.frei > h2 { color: var(--expedition); }
+.card.frei .step-no { background: var(--expedition); }
+.card.frei h3.sub { margin-top: 26px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card.frei .lead + h3.sub { margin-top: 12px; }
+.badge.ueben { background: transparent; color: var(--expedition); box-shadow: inset 0 0 0 2px var(--expedition); }
+:root[data-theme="dark"] .badge.ueben { color: var(--expedition); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge.ueben { color: var(--expedition); } }
+
+/* Vorhersage-Buttons, Quiz */
+.choices { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 12px 0; }
+.choice {
+  font: inherit; text-align: left; padding: 10px 14px; border-radius: 10px; cursor: pointer;
+  border: 2px solid var(--line); background: var(--surface); color: var(--text);
+}
+.choice:hover:not(:disabled) { border-color: var(--accent); }
+.choice.picked { border-color: var(--accent); background: var(--surface-2); }
+.choice.right { border-color: var(--basis); background: var(--ok-bg); color: var(--ok-fg); }
+.choice.wrong { border-color: var(--plus); background: var(--hint-bg); color: var(--hint-fg); }
+.choice:disabled { cursor: default; }
+.quiz-q { margin: 18px 0 4px; font-weight: 700; }
+.quiz-why { margin: 6px 0 0; font-size: 15px; }
+.quiz-score { font-weight: 800; margin-top: 16px; }
+
+/* Start-Check (Kurs.diagnose) */
+.card.wdh { border: 2px dashed var(--accent); }
+.diag-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin: 6px 0 4px; }
+.diag-bar span { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .3s; }
+.diag-step { margin: 6px 0 0; color: var(--muted); font-weight: 700; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.diag-next { margin-top: 12px; }
+.diag-score { font-size: 19px; margin: 6px 0 10px; }
+.diag-report { list-style: none; padding: 0; margin: 0; }
+.diag-report li { display: flex; gap: 12px; align-items: baseline; padding: 9px 12px; border-radius: 10px; margin: 6px 0; }
+.diag-report li.sitzt { background: var(--ok-bg); color: var(--ok-fg); }
+.diag-report li.luecke { background: var(--hint-bg); color: var(--hint-fg); }
+.diag-report a { color: inherit; font-weight: 700; }
+.diag-ico { font-weight: 800; flex: none; }
+.diag-end { font-weight: 700; margin: 12px 0; }
+.empfohlen { display: none; }
+.station.ist-empfohlen .empfohlen { display: inline-block; }
+.station.ist-empfohlen { outline: 3px solid var(--plus); outline-offset: -1px; }
+/* Rückmeldungen */
+.fb { border-radius: 10px; padding: 10px 14px; margin: 12px 0 0; display: none; }
+.fb.show { display: block; }
+.fb.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.fb.hint { background: var(--hint-bg); color: var(--hint-fg); }
+.fb.info { background: var(--surface-2); }
+
+/* Buttons */
+.btn {
+  font: inherit; font-weight: 700; padding: 9px 16px; border-radius: 10px; cursor: pointer;
+  border: 0; background: var(--accent); color: #fff; display: inline-flex; gap: 8px; align-items: center; text-decoration: none;
+}
+:root[data-theme="dark"] .btn { color: #0d1520; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #0d1520; } }
+.btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+/* Vergleich relativ / absolut */
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0; }
+.compare > div { border-radius: 12px; padding: 14px; border: 1px solid var(--line); background: var(--surface-2); }
+.compare h3 { margin: 0 0 8px; font-size: 17px; }
+.compare ol { margin: 0; padding-left: 0; list-style: none; font-family: ui-monospace, "DejaVu Sans Mono", Consolas, monospace; font-size: 15px; }
+.compare li { padding: 3px 0; display: flex; justify-content: space-between; gap: 8px; }
+.compare .bad { color: var(--hint-fg); font-weight: 700; }
+.compare .good { color: var(--ok-fg); font-weight: 700; }
+.ref-move { background: var(--hint-bg); border-radius: 4px; padding: 0 3px; }
+.ref-fix { background: var(--fix-bg); border-radius: 4px; padding: 0 3px; }
+
+.rule {
+  font-size: clamp(19px, 3vw, 23px); line-height: 1.5; text-align: center; font-weight: 600;
+  background: var(--fix-bg); border: 2px solid var(--fix-line); border-radius: 12px; padding: 14px 16px; margin: 6px 0 16px;
+}
+.compare .note { margin: 8px 0 0; }
+.recall { background: var(--surface-2); border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; }
+.compare ol.rows { font-family: inherit; font-size: 15.5px; }
+.compare ol.rows li {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 2px; align-items: center;
+  padding: 8px 0; border-bottom: 1px dashed var(--line);
+}
+.compare ol.rows li:last-child { border-bottom: 0; }
+.rows .cell { font-family: ui-monospace, "DejaVu Sans Mono", Consolas, monospace; font-weight: 800; background: var(--navy); color: var(--surface); border-radius: 5px; padding: 0 6px; font-size: 13.5px; }
+.rows .day { color: var(--muted); font-size: 14px; }
+.rows code { grid-column: 1 / -1; justify-self: start; font-size: 15px; }
+.rows .calc { grid-column: 1 / -1; }
+.rows code .ref-move, .rows code .ref-fix { padding: 0 1px; }
+.rows .calc b { font-weight: 700; }
+/* Hinweise deutlich absetzen, damit sie im Informationsüberfluss nicht untergehen: Kasten mit blauem Rand links */
+.note { color: var(--text); font-size: 16px; margin: 10px 0; padding: 8px 12px; background: var(--fix-bg); border-left: 5px solid var(--fix-line); border-radius: 8px; }
+.note::before { content: "💡 "; }
+/* Ausnahme: der Satz in „Wörter für diese Lektion“ ist nur eine Randbemerkung */
+details.woerter .note { color: var(--muted); font-size: 15px; padding: 0; background: none; border: 0; }
+details.woerter .note::before { content: none; }
+h3.sub { font-size: 18px; margin: 18px 0 6px; color: var(--navy); }
+.howto { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.howto li { counter-increment: s; position: relative; padding: 5px 0; padding-inline-start: 38px; min-height: 38px; line-height: 28px; font-size: 18px; }
+.howto li::before {
+  content: counter(s); position: absolute; inset-inline-start: 0; top: 5px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--surface); font-weight: 800; font-size: 15px; line-height: 1;
+}
+/* Zwei Spalten nebeneinander, Tabelle */
+.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+table.plain { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 10px 0; }
+table.plain th, table.plain td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+table.plain th { color: var(--muted); font-weight: 700; }
+.tbl-scroll { overflow-x: auto; }
+
+/* Video-Platzhalter */
+.video-ph { display: flex; gap: 14px; align-items: center; border: 2px dashed var(--line); border-radius: 12px; padding: 14px; color: var(--muted); margin: 16px 0; }
+.video-ph .play { width: 46px; height: 46px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; flex: none; font-size: 18px; }
+
+/* Downloads & Aufgabenliste */
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 14px 0; }
+.dl a { display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 12px; border: 2px solid var(--line); text-decoration: none; color: var(--text); background: var(--surface); }
+.dl a:hover { border-color: var(--accent); }
+.dl .ico { width: 42px; height: 50px; border-radius: 6px; background: var(--basis); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 12px; flex: none; }
+.dl a.sol .ico { background: #c62828; }
+.dl small { display: block; color: var(--muted); }
+.tasks { list-style: none; padding: 0; margin: 10px 0 0; }
+.tasks li { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.tasks .badge { flex: none; min-width: 98px; text-align: center; }
+
+/* Merke */
+.merke { background: var(--merke-bg); border-left: 6px solid var(--basis); border-radius: 12px; padding: 16px 20px; }
+.merke h2 { margin: 0 0 8px; color: var(--basis); font-size: 22px; }
+.merke ul { margin: 0; padding-left: 20px; }
+.merke li { margin: 4px 0; }
+
+/* Ich-kann-Checkliste */
+.checklist { list-style: none; padding: 0; margin: 8px 0 0; }
+/* Kein Flex: sonst wird jedes <em> im Text ein eigenes Stück und bricht auf schmalen Bildschirmen nicht um */
+.checklist label { display: block; position: relative; padding: 8px 0 8px 34px; cursor: pointer; }
+.checklist input { position: absolute; left: 0; top: 11px; width: 22px; height: 22px; margin: 0; accent-color: var(--basis); }
+
+/* Navigation unten */
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 30px 0; flex-wrap: wrap; }
+.pager a, .pager span { padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--text); }
+.pager span { color: var(--muted); }
+footer { color: var(--muted); font-size: 14px; padding: 20px 0 40px; border-top: 1px solid var(--line); margin-top: 20px; }
+footer .gh { font-size: 12.5px; margin-top: 8px; opacity: .8; }
+footer .gh a { color: inherit; }
+footer .legal { font-size: 12.5px; margin-top: 6px; }
+footer .legal a { color: inherit; }
+
+@media print {
+  .top, .path, .pager, .btn, .btn-row, .theme-btn, .labor-ctrl, .labor-bausteine, .card.wdh, details.woerter, .video-ph, .choices, .fb, footer { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .card { padding: 16px; border-radius: 12px; }
+  .tasks li { flex-direction: column; gap: 4px; }
+}
+
+/* ===================== Sprachhilfe (i18n.js) ===================== */
+.lang-menu { position: relative; }
+.lang-menu ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; list-style: none; margin: 0; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); min-width: 170px; }
+.lang-menu ul a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-weight: 400; }
+.lang-menu ul a:hover, .lang-menu ul a[aria-current] { background: var(--surface-2); }
+/* Arabisch/Persisch: Seite von rechts nach links – SQL-Code und Tabellen bleiben links nach rechts */
+[dir="rtl"] code, [dir="rtl"] pre.sql, [dir="rtl"] .labor-code, [dir="rtl"] .labor-tabelle, [dir="rtl"] .labor-bausteine { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .goals li { padding: 6px 30px 6px 0; }
+[dir="rtl"] .goals li::before { left: auto; right: 0; }
+[dir="rtl"] .merke ul { padding: 0 20px 0 0; }
+[dir="rtl"] .lang-menu ul { right: auto; left: 0; }
+[dir="rtl"] .choice { text-align: right; }
+
+
+/* Fachwörter – aufklappbare Wortliste je Baustein (DaZ) */
+details.woerter { padding: 14px 22px; }
+details.woerter > summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 18px; }
+details.woerter[open] > summary { margin-bottom: 6px; }
+details.woerter .note { margin: 4px 0 6px; }
+/* „Die Wörter links bleiben deutsch“ ergibt nur in einer Übersetzung Sinn */
+html[lang="de"] details.woerter .note { display: none; }
+details.woerter th.wort { width: 38%; color: var(--text); font-weight: 700; text-align: start; }
+details.woerter th.wort small { display: block; font-weight: 400; color: var(--muted); }
+details.woerter td { text-align: start; }
+.path li.soon span { border-style: dashed; opacity: .6; }
+
+/* Erklärungen direkt an Knöpfen (data-tipp): Maus = Tooltip, Touch = kurz eingeblendete Blase (kurs.js) */
+@media (hover: hover) {
+  [data-tipp] { position: relative; }
+  [data-tipp]:hover::after {
+    content: attr(data-tipp); position: absolute; left: 0; top: calc(100% + 8px);
+    width: max-content; max-width: min(260px, 80vw); padding: 6px 10px; border-radius: 8px; z-index: 30; pointer-events: none;
+    background: var(--text); color: var(--bg); font: 13.5px/1.4 system-ui, sans-serif; font-weight: 500;
+    text-transform: none; letter-spacing: 0; white-space: normal; text-align: left; box-shadow: var(--shadow);
+    animation: tipp-ein .15s ease-out .35s both;
+  }
+  /* Viele gleiche Knöpfe (Bausteine, Aufgabenpunkte): Tooltip erst nach längerem Verweilen */
+  [data-tipp-einmal]:hover::after { animation-delay: 1.2s; }
+}
+@keyframes tipp-ein { from { opacity: 0; } to { opacity: 1; } }
+.tipp-blase {
+  position: absolute; z-index: 50; width: 260px; padding: 8px 12px; border-radius: 10px; pointer-events: none;
+  background: var(--text); color: var(--bg); font-size: 14px; line-height: 1.4; box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(-4px); transition: opacity .15s, transform .15s;
+}
+.tipp-blase.zeigen { opacity: 1; transform: none; }
+.hero .erklaerung { font-size: 18.5px; margin: 4px 0 6px; max-width: 72ch; }
+.quiz-q code, .tr-text code, .fb code, .hints-list code { white-space: normal; overflow-wrap: anywhere; }
+
+/* Register: Lernschritte als Reiter (register.js) */
+.register { margin: 22px 0; }
+.reg-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 0 2px; scrollbar-width: none; }
+.reg-tabs::-webkit-scrollbar { display: none; }
+.reg-tab { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 9px 10px 10px; font: inherit; font-weight: 700; font-size: 15px;
+  color: var(--navy); background: var(--surface-2, #eef1f5); border: 1px solid var(--line); border-bottom: none;
+  border-radius: 12px 12px 0 0; cursor: pointer; position: relative; top: 1px; }
+.reg-tab .reg-no { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 4px; border-radius: 8px;
+  background: var(--navy); color: var(--surface); font-size: 14px; }
+.reg-tab.passed .reg-no { background: var(--basis); }
+.reg-tab.active { background: var(--surface); z-index: 1; flex-shrink: 0; }
+/* Zu eng (viele Reiter, lange Übersetzung)? Dann kürzen sich die anderen Reiternamen mit „…“ – die Lektionsnummer rechts bleibt ganz sichtbar */
+.reg-tab .reg-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reg-tab .reg-no { flex: none; }
+.reg-tab.locked { color: var(--muted); opacity: .55; cursor: default; }
+.reg-tab.locked .reg-no { background: var(--muted); }
+.reg-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.register > .reg-panel { margin: 0; border-top-left-radius: 0; }
+.reg-panel > h2 .step-no { display: none; }
+.reg-next { display: flex; justify-content: flex-end; margin-top: 18px; }
+.reg-next .btn { font-size: 17px; padding: 12px 22px; }
+@media (max-width: 640px) {
+  .reg-tab:not(.active) .reg-label { display: none; }
+  .reg-tab { padding: 8px 10px 9px; }
+}
+
+/* Lektionsnummer rechts im Reiterbalken (nicht am Handy) */
+.reg-nr { margin-left: auto; align-self: center; flex: none; padding: 4px 10px; border-radius: 10px; background: var(--navy); color: var(--surface);
+  font-size: 22px; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .reg-nr { display: none; } }
+/* Übungsblock unter dem Lernblock: immer offen, keine neuen Inhalte. Stufen farbig wie im Calc-Kurs */
+.ueben-block > h2 { font-size: 26px; }
+.stufe-box { margin: 18px 0 0; padding: 4px 14px 14px; border: 2px solid var(--line); border-left: 6px solid var(--st, var(--basis)); border-radius: 12px; }
+.stufe-box.st1 { --st: var(--basis); } .stufe-box.st2 { --st: var(--plus); } .stufe-box.st3 { --st: var(--expedition); }
+.stufe-box > h3.sub { color: var(--st); }
+.frei-box { margin-top: 26px; padding: 4px 14px 14px; border: 2px dashed var(--expedition); border-radius: 12px; }
+.frei-box .frei-titel { font-size: 18px; margin: 12px 0 6px; color: var(--expedition); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+[hidden] { display: none !important; }   /* sonst zeigt display von .btn u. a. versteckte Elemente (wie im Calc-Kurs) */
