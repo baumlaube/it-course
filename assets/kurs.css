@@ -431,3 +431,11 @@ details.woerter td { text-align: start; }
   .bereichsbild.gross { width: 88px; height: 88px; padding: 10px; border-radius: 20px; } }
 .lektionen small.was { grid-column: 1 / -1; font-weight: 500; margin-top: 4px; }
 .lektionen a small + .t { grid-column: 1 / -1; }
+
+/* Pfadleiste über der Überschrift (wie herrseibert.de): Startseite › Bereich › Lektion */
+.pfad ol { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; font-size: .9rem; color: var(--muted); }
+.pfad li + li::before { content: "›"; margin: 0 .5em; color: var(--muted); }
+.pfad a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.pfad a:hover { color: var(--text); text-decoration-color: currentColor; }
+.pfad [aria-current] { color: var(--text); font-weight: 650; }
+.pfad + .hero { padding-top: 10px !important; }
