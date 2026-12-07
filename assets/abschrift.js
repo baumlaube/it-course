@@ -42,7 +42,6 @@
       const zeilen = [
         `${T("Anschläge pro Minute")}: <b>${fmt(r.proMin)}</b> (${T("Ziel")}: ${fmt(M / 10, 0)})`,
         r.erlassen ? `${T("Bonus für viele Anschläge")}: <b>${r.erlassen}</b> ${T(r.erlassen === 1 ? "Fehler erlassen" : "Fehler erlassen")}` : null,
-        `${T("Fehler je")} ${r.basis} ${T("Anschläge")}: <b>${fmt(Math.max(r.quote, 0), 2)}</b> → ${T("Fehlernote")} <b>${r.fehlernote}</b>`,
         r.abzug ? `${T("Zu wenige Anschläge")}: <b>+${r.abzug}</b> ${T(r.abzug === 1 ? "Note" : "Noten")}` : `${T("Mindestanschläge erreicht")} ✓`,
       ].filter(Boolean);
       out.innerHTML = `<p class="abschrift-note">${T("Note")} <b>${r.note}</b></p><ul>${zeilen.map((z) => `<li>${z}</li>`).join("")}</ul>`;
@@ -60,7 +59,7 @@
       tr.innerHTML = `<td class="nr"></td><td><input name="name" autocomplete="off" aria-label="${T("Name")}"></td>
         <td><input name="a" type="number" min="0" inputmode="numeric" aria-label="${T("Anschläge")}"></td>
         <td><input name="f" type="number" min="0" inputmode="numeric" aria-label="${T("Fehler")}"></td>
-        <td class="erl"></td><td class="fn"></td><td class="abz"></td><td class="endnote"></td>`;
+        <td class="erl"></td><td class="abz"></td><td class="endnote"></td>`;
       body.appendChild(tr);
       nummern();
       return tr;
@@ -70,14 +69,14 @@
       const M = zahl(m), noten = [], as = [], fs = [];
       for (const tr of body.rows) {
         const A = zahl(tr.querySelector("[name=a]")), F = zahl(tr.querySelector("[name=f]"));
-        const [erl, fn, abz, note] = [...tr.cells].slice(4);
-        if (!M || !A || F === null) { erl.textContent = fn.textContent = abz.textContent = note.textContent = ""; continue; }
-        const r = bewerte(A, F, M);
-        erl.textContent = r.erlassen || ""; fn.textContent = r.fehlernote; abz.textContent = r.abzug ? `+${r.abzug}` : "";
+        const [erl, abz, note] = [...tr.cells].slice(4);
+        if (!M || !A || F === null) { erl.textContent = abz.textContent = note.textContent = ""; continue; }
+        const r = bewerte(A, F, M);   // Fehlernote bleibt intern (wie die ausgeblendeten Spalten der Excel-Tabelle)
+        erl.textContent = r.erlassen || ""; abz.textContent = r.abzug ? `+${r.abzug}` : "";
         note.textContent = r.note; noten.push(r.note); as.push(A); fs.push(F);
       }
       const mw = (xs, n) => (xs.length ? fmt(xs.reduce((s, x) => s + x, 0) / xs.length, n) : "");
-      foot.innerHTML = `<tr><td></td><th scope="row">${T("Mittelwerte")}</th><td>${mw(as, 0)}</td><td>${mw(fs, 1)}</td><td></td><td></td><td></td><td>${mw(noten, 2)}</td></tr>`;
+      foot.innerHTML = `<tr><td></td><th scope="row">${T("Mittelwerte")}</th><td>${mw(as, 0)}</td><td>${mw(fs, 1)}</td><td></td><td></td><td>${mw(noten, 2)}</td></tr>`;
       const letzte = body.rows[body.rows.length - 1];
       if (letzte && (zahl(letzte.querySelector("[name=a]")) !== null || letzte.querySelector("[name=name]").value.trim())) zeile();
     }
