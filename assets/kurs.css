@@ -470,3 +470,7 @@ details > summary { cursor: pointer; font-weight: 700; color: var(--tf, var(--ac
   .abschrift-tabelle input, .abschrift-kopf input, .abschrift-kopf select { border: 0; background: none; padding: 0; }
 }
 .abschrift-tabelle thead th { vertical-align: bottom; font-size: 14px; line-height: 1.25; }
+.legende { color: var(--muted); font-size: 14px; }
+/* Kacheln ohne Bild: Beschriftung oben, Titel darunter über die ganze Breite */
+.lektionen :is(a, .bald) > small:first-child, .lektionen :is(a, .bald) > small:first-child ~ .t { grid-column: 1 / -1; }
+.lektionen :is(a, .bald) > small:first-child ~ .t { margin-top: 2px; }
