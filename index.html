@@ -53,6 +53,8 @@
   @media (prefers-reduced-motion: reduce) { .lektionen a { transition: none; } .lektionen a:hover { transform: none; } }
   .card.teil > h2 .chip { margin-inline-start: auto; font-size: 13px; color: var(--muted); }
   .card.teil { scroll-margin-top: 16px; }
+  .t8 { --tf: var(--muted); }
+  .lektionen a small + .t { grid-column: 1 / -1; }
 </style>
 </head>
 <body>
@@ -130,6 +132,16 @@
     </ul>
   </section>
   <!-- /lernpfad -->
+
+  <section class="card teil t8" id="tabellenkalkulation" aria-labelledby="calc">
+    <h2 id="calc"><span class="t">Tabellenkalkulation</span> <span class="chip">Klasse 8–10</span></h2>
+    <p class="lead">Rechnen, Listen und Diagramme mit LibreOffice Calc – im eigenen Calc-Kurs. Dort hat jede Klasse einen Block „Wirtschaft &amp; Büro“.</p>
+    <ul class="lektionen">
+      <li><a href="https://calc.herrseibert.de/#k8-wik"><small>Calc-Kurs</small><span class="t">Klasse 8: Wirtschaft &amp; Büro ↗</span></a></li>
+      <li><a href="https://calc.herrseibert.de/#k9-wik"><small>Calc-Kurs</small><span class="t">Klasse 9: Wirtschaft &amp; Büro ↗</span></a></li>
+      <li><a href="https://calc.herrseibert.de/#k10-wik"><small>Calc-Kurs</small><span class="t">Klasse 10: Wirtschaft &amp; Büro ↗</span></a></li>
+    </ul>
+  </section>
 </main>
 
 <footer>
