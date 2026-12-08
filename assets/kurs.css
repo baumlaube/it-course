@@ -567,3 +567,29 @@ kbd { font: 600 14px/1 ui-monospace, "Liberation Mono", monospace; padding: 2px 
 .pruef { margin: 6px 0 0; padding-inline-start: 22px; }
 @media print { .sd-leiste, .sd-chips, .sd-dialog { display: none; } }
 .sd-blatt.din p { margin: 0; }   /* eine Zeile = ein Absatz, damit die Leerzeilen nach DIN 5008 stimmen */
+
+/* ---------- Themenseite: Lernweg und Stufen-Karten (tools/themen.py) ---------- */
+.lernweg { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.lw { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: start; height: 100%;
+  box-sizing: border-box; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--line); border-inline-start: 6px solid var(--tf);
+  background: var(--surface); color: var(--text); text-decoration: none; box-shadow: var(--shadow); transition: transform .15s; }
+a.lw:hover, a.lw:focus-visible { transform: translateY(-2px); border-color: var(--tf); }
+.lw-nr { grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 19px;
+  background: var(--tf); color: var(--surface); }
+.lw-text { display: flex; flex-direction: column; gap: 3px; }
+.lw-text b { font-size: 18px; color: var(--tf); }
+.lw-text small { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.lw-ueben { font-size: 14px; font-weight: 600; }
+.lw .jg { grid-column: 2; margin-top: 8px; justify-self: start; }
+.lw.geplant { border-style: dashed; border-inline-start-style: solid; box-shadow: none; --tf: var(--muted); }
+.stufen { display: grid; gap: 12px; margin-top: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.stufe-karte { padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.stufe-karte h3 { margin: 0 0 6px; font-size: 17px; color: var(--tf); }
+.stufe-karte p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+.stufe-karte ul { margin: 0; padding-inline-start: 18px; }
+.stufe-karte li { margin: 5px 0; line-height: 1.35; }
+.stufe-karte li a { font-weight: 600; color: var(--tf); }
+.stufe-karte li.geplant { color: var(--muted); list-style-type: circle; }
+.stufe-karte .kl { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.lw-stern { grid-column: 2; color: var(--muted); font-size: 12px; font-weight: 700; }
