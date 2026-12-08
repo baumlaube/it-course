@@ -633,3 +633,13 @@ a.mod:hover, a.mod:focus-visible { transform: translateY(-2px); border-color: va
 .paket.geplant h3 { color: var(--muted); }
 .paket-leben { margin: 8px 0 0; font-size: 14.5px; }
 .paket-leben::before { content: "💡 "; }
+/* Übungspakete in den Farben des Calc-Kurses: Pflicht grün, Für Schnelle orange, Freiwillig lila */
+.paket.pflicht { --tf: var(--basis); }
+.paket.schnell { --tf: var(--plus); }
+.paket.frei { --tf: var(--expedition); }
+.paket.geplant.pflicht, .paket.geplant.schnell, .paket.geplant.frei { border-inline-start-color: var(--tf); }
+.paket.geplant .paket-nr { background: var(--muted); }
+.paket h3 .badge { margin-inline-start: 4px; font-size: 11.5px; }
+.paket-legende { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.dl.anleitung { grid-template-columns: 1fr; }
+.dl.anleitung .ico { background: #c62828; }
