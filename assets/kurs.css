@@ -485,3 +485,20 @@ details > summary { cursor: pointer; font-weight: 700; color: var(--tf, var(--ac
 /* Kacheln ohne Bild: Beschriftung oben, Titel darunter über die ganze Breite */
 .lektionen :is(a, .bald) > small:first-child, .lektionen :is(a, .bald) > small:first-child ~ .t { grid-column: 1 / -1; }
 .lektionen :is(a, .bald) > small:first-child ~ .t { margin-top: 2px; }
+
+/* Klassenkacheln (Tabellenkalkulation): die Klasse groß in Weiß auf Bereichsgrün, darunter die Themen.
+   Grün fest dunkel (auch im Dunkelmodus), damit Weiß gut lesbar bleibt. */
+.klassenkacheln { list-style: none; padding: 0; margin: 14px 0 4px; display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.klassenkacheln a { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; border-radius: var(--radius);
+  overflow: hidden; text-decoration: none; color: var(--text); background: var(--surface); border: 2px solid #2e7d32;
+  box-shadow: var(--shadow); transition: transform .15s; }
+.klassenkacheln a:hover, .klassenkacheln a:focus-visible { transform: translateY(-3px); }
+.kk-kopf { display: flex; align-items: baseline; justify-content: center; gap: 10px; padding: 14px 10px 10px;
+  background: #2e7d32; color: #fff; }
+.kk-kopf small { font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+.kk-kopf b { font-size: 64px; line-height: 1; font-weight: 800; }
+.kk-text { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 14px; flex: 1; }
+.kk-text .t { font-weight: 700; font-size: 18px; }
+.kk-text .was { color: var(--muted); line-height: 1.4; flex: 1; }
+.kk-weiter { color: var(--tf); font-weight: 700; font-size: 15px; }
