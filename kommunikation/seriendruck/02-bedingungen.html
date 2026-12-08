@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedingungen · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Bedingungen: Seriendruck in LibreOffice Writer, Schritt für Schritt. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 9 und 10.">
+<link rel="canonical" href="https://it.herrseibert.de/kommunikation/seriendruck/02-bedingungen.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/kommunikation/seriendruck/02-bedingungen.html">
+<meta property="og:title" content="Bedingungen · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Bedingungen: Seriendruck in LibreOffice Writer, Schritt für Schritt. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 9 und 10.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=603440c133">
+<script src="../../assets/i18n.js?v=b4b28bf439" data-page="kommunikation-seriendruck-02-bedingungen" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<script src="../../assets/register.js?v=73cf85d454" defer></script>
+<script src="../../assets/seriendruck.js?v=45b42854d2" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Kommunikation</a></li><li><a href="index.html">Seriendruck</a></li><li aria-current="page">Modul 2: Bedingungen</li></ol></nav>
+  <section class="hero bereichskopf t3">
+    <div>
+      <h1>Modul 2: Bedingungen</h1>
+      <div class="meta"><span class="jg" role="img" aria-label="Klassen 9, 10"><i>7</i><i>8</i><i class="an">9</i><i class="an">10</i></span> <span class="chip">Vorwissen: <a href="01-seriendruckfelder.html">Modul 1</a></span></div>
+      <p class="lead">„Liebe Lena“, aber „Lieber Emir“: Die Anrede hängt davon ab, wer den Brief bekommt. Du gibst Writer eine Bedingung – und Writer entscheidet für jeden Brief selbst.</p>
+    </div>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">die Bedingung <small>die Bedingungen</small></th><td>eine Frage, auf die es nur Ja oder Nein gibt: Steht bei Geschlecht ein w?</td></tr><tr><th class="wort" lang="de">der Bedingte Text</th><td>ein Feld in Writer: Je nach Bedingung erscheint der eine oder der andere Text</td></tr><tr><th class="wort" lang="de">Dann</th><td>dieser Text erscheint, wenn die Bedingung stimmt</td></tr><tr><th class="wort" lang="de">Sonst</th><td>dieser Text erscheint, wenn sie nicht stimmt</td></tr><tr><th class="wort" lang="de"><code>==</code> gleich · <code>!=</code> ungleich</th><td>zwei Gleichheitszeichen vergleichen; ein Ausrufezeichen davor heißt „nicht“</td></tr><tr><th class="wort" lang="de">die Anführungszeichen</th><td><code>"w"</code> – Text in einer Bedingung steht immer dazwischen</td></tr><tr><th class="wort" lang="de">die Briefanrede</th><td>die Zeile über dem Text: „Sehr geehrte Frau Brandl,“</td></tr><tr><th class="wort" lang="de">die Mietpartei <small>die Mietparteien</small></th><td>alle, die zusammen in einer Wohnung wohnen und Miete zahlen</td></tr></tbody></table>
+  </details>
+
+  <div id="lernen">
+  <section class="card" id="start" data-tab="Start">
+    <h2><span class="step-no">1</span> Liebe oder Lieber?</h2>
+    <p class="lead">Im Brief steht ein Bedingter Text:</p>
+    <p class="kopiertext">Bedingung:  Geschlecht == "w"
+Dann:       Liebe
+Sonst:      Lieber</p>
+    <p><strong>Überleg:</strong> Was steht im Brief an Emir Kaya? In der Spalte Geschlecht steht bei ihm <code>m</code>.</p>
+    <div class="choices" id="vorhersage">
+      <button type="button" class="choice">Liebe Emir</button>
+      <button type="button" class="choice">Lieber Emir</button>
+      <button type="button" class="choice">Emir – ohne Anrede</button>
+    </div>
+    <p class="fb" id="fb-vorhersage" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="regeln" data-tab="So schreibst du sie">
+    <h2><span class="step-no">2</span> So schreibst du eine Bedingung</h2>
+    <div class="rule"><strong>Spaltenname</strong> · <strong>==</strong> · <strong>"Wert"</strong> &nbsp;→&nbsp; <code>Geschlecht == "w"</code></div>
+    <ul>
+      <li><strong>Zwei</strong> Gleichheitszeichen. Ein einzelnes = vergleicht nicht.</li>
+      <li>Text steht in <strong>Anführungszeichen</strong>: <code>"w"</code>. Gerade Zeichen (<kbd>Umschalt</kbd> + <kbd>2</kbd>), keine „schrägen“.</li>
+      <li>Groß und klein zählt – beim Spaltennamen und beim Wert: <code>W</code> ist nicht <code>w</code>.</li>
+      <li><code>!=</code> heißt „ist nicht“: <code>Ort != "Augsburg"</code> trifft auf alle zu, die nicht aus Augsburg kommen.</li>
+      <li><code>Ort == ""</code> (zwei Anführungszeichen, nichts dazwischen) fragt: Ist die Zelle leer?</li>
+    </ul>
+  </section>
+
+  <section class="card" id="training" data-tab="Ausprobieren">
+    <h2><span class="step-no">3</span> Ausprobieren</h2>
+    <p class="lead">Schreib die Bedingung so, dass jeder Gast die richtige Anrede bekommt. Die Tabelle zeigt sofort, was Writer schreiben würde.</p>
+    <div id="bed1"></div>
+  </section>
+
+  <section class="card" id="aufbau" data-tab="Der Brief">
+    <h2><span class="step-no">4</span> So sieht der Serienbrief aus</h2>
+    <p>Blättere durch die Briefe der Hausverwaltung. Schalte auf <strong>Feldnamen</strong>: Wo stecken Felder, wo Bedingte Texte?</p>
+    <div id="vorschau3"></div>
+    <ul>
+      <li>Anschriftfeld: <strong>Frau/Herrn</strong> · Vorname Nachname · Straße · PLZ Ort. Keine Leerzeile vor PLZ und Ort.</li>
+      <li>Nach „Herr“ in der Anrede kommt kein n: „Sehr geehrter Herr Krüger“, aber im Anschriftfeld „Herrn“.</li>
+      <li>Schreibst du an eine Firma ohne Ansprechperson, lautet die Anrede „Sehr geehrte Damen und Herren,“.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="training2" data-tab="Frau und Herrn">
+    <h2><span class="step-no">5</span> Beide Bedingungen</h2>
+    <p class="lead">Zuerst das Anschriftfeld, dann die Briefanrede.</p>
+    <h3 class="sub">Anschriftfeld, Zeile 1</h3>
+    <div id="bed-anschrift"></div>
+    <h3 class="sub">Briefanrede (danach folgen ein Leerzeichen, «Nachname» und ein Komma)</h3>
+    <div id="bed-anrede"></div>
+  </section>
+
+  <section class="card" id="detektiv" data-tab="Fehlerdetektiv">
+    <h2><span class="step-no">6</span> Fehlerdetektiv</h2>
+    <p class="lead">Vier Bedingungen, vier Fehler. In der Datenquelle steht bei Geschlecht immer genau <code>w</code> oder <code>m</code>.</p>
+    <div id="quiz2"></div>
+  </section>
+
+  <section class="card" id="writer" data-tab="In Writer">
+    <h2><span class="step-no">7</span> In Writer</h2>
+    <ol class="howto">
+      <li>Öffne dein Hauptdokument der Party-Einladung aus Modul 1. Lösch das Wort „Hallo“ vor «Vorname».</li>
+      <li><kbd>Strg</kbd> + <kbd>F2</kbd> → Register <span class="menue">Funktionen</span> → Typ <span class="menue">Bedingter Text</span>.</li>
+      <li>Rechts eintragen: <strong>Bedingung</strong> <code>Geschlecht == "w"</code>, <strong>Dann</strong> <code>Liebe</code>, <strong>Sonst</strong> <code>Lieber</code> → <span class="menue">Einfügen</span>.</li>
+      <li>Tipp danach ein <strong>Leerzeichen</strong>. Dann kommt das Feld «Vorname» und das Komma.</li>
+      <li>Mit den Pfeilen der Symbolleiste Serienbrief prüfst du jeden Brief.</li>
+      <li>Im Geschäftsbrief: Zeile 1 im Anschriftfeld ist ein Bedingter Text <code>Frau</code>/<code>Herrn</code>.
+          Die Anrede ist ein zweiter: <code>Sehr geehrte Frau</code>/<code>Sehr geehrter Herr</code>, dann Leerzeichen, «Nachname», Komma.</li>
+    </ol>
+    <p class="note">Steht in allen Briefen „Lieber“? Dann passt die Bedingung zu keiner Zeile. Prüf Groß und klein, Leerzeichen und die Anführungszeichen.</p>
+  </section>
+  <section class="card" id="check" data-tab="Kurz-Check">
+    <h2><span class="step-no">8</span> Kurz-Check</h2>
+    <div id="quiz3"></div>
+  </section>
+  </div>
+
+  <section class="card ueben-block t3" id="ueben">
+    <h2>Üben</h2>
+    <p>Jede Übung hat drei Dateien: Arbeitsauftrag, Vorlage und Datenquelle. Lade alle drei herunter.</p>
+    <div class="paket" id="m2-kehrwoche">
+      <h3><span class="paket-nr">Übung 1</span> Erinnerung an die Kehrwoche</h3>
+      <p>Sechs Mietparteien, zwei Bedingte Texte: Anschrift und Anrede.</p>
+      <div class="paket-dl">
+        <a href="../../downloads/seriendruck/m2-kehrwoche-auftrag.pdf" download><span class="ico pdf" aria-hidden="true">PDF</span><span><strong>Arbeitsauftrag</strong><small>m2-kehrwoche-auftrag.pdf</small></span></a>
+        <a href="../../downloads/seriendruck/m2-kehrwoche-vorlage.odt" download><span class="ico" aria-hidden="true">ODT</span><span><strong>Vorlage</strong><small>m2-kehrwoche-vorlage.odt</small></span></a>
+        <a href="../../downloads/seriendruck/kehrwoche-mieter.ods" download><span class="ico ods" aria-hidden="true">ODS</span><span><strong>Datenquelle</strong><small>kehrwoche-mieter.ods</small></span></a>
+      </div>
+    </div>
+    <div class="paket" id="m2-dank">
+      <h3><span class="paket-nr">Übung 2</span> Dankschreiben für eine Spende</h3>
+      <p>Firma mit Ansprechperson, Betrag aus der Datenquelle – den Text schreibst du selbst.</p>
+      <div class="paket-dl">
+        <a href="../../downloads/seriendruck/m2-dank-auftrag.pdf" download><span class="ico pdf" aria-hidden="true">PDF</span><span><strong>Arbeitsauftrag</strong><small>m2-dank-auftrag.pdf</small></span></a>
+        <a href="../../downloads/geschaeftsbrief-din5008.ott" download><span class="ico" aria-hidden="true">OTT</span><span><strong>Vorlage</strong><small>geschaeftsbrief-din5008.ott</small></span></a>
+        <a href="../../downloads/seriendruck/dankschreiben-spender.ods" download><span class="ico ods" aria-hidden="true">ODS</span><span><strong>Datenquelle</strong><small>dankschreiben-spender.ods</small></span></a>
+      </div>
+    </div>
+    <p class="note">Weitere Übungen folgen: Elternbrief zur Abschlussprüfung mit Rückantwort, Fehlerdetektiv Serienbrief.</p>
+    <h3 class="sub"><span class="badge plus">★</span> Freiwillig: Nur für alle, die nicht aus Augsburg kommen</h3>
+    <p>Wer von außerhalb kommt, bekommt einen Satz zur Anfahrt. Alle anderen bekommen nichts. Probier es hier – und dann in Writer.</p>
+    <div id="bed2"></div>
+  </section>
+
+  <section class="card merke print-keep" id="merke">
+    <h2>Merke</h2>
+    <ul>
+      <li>Bedingter Text: <kbd>Strg</kbd> + <kbd>F2</kbd> › Funktionen › Bedingter Text – mit <strong>Bedingung</strong>, <strong>Dann</strong>, <strong>Sonst</strong>.</li>
+      <li>Muster: <code>Geschlecht == "w"</code> – zwei Gleichheitszeichen, Text in geraden Anführungszeichen.</li>
+      <li>Groß und klein zählt. <code>!=</code> heißt „ist nicht“. <code>""</code> heißt „leer“.</li>
+      <li>Sonst darf leer bleiben. Dann erscheint im Brief nichts.</li>
+      <li>Geschäftsbrief: Anschriftfeld „Frau“ / „Herrn“, Anrede „Sehr geehrte Frau“ / „Sehr geehrter Herr“ – zwei Bedingte Texte.</li>
+      <li>Keine Ansprechperson: „Sehr geehrte Damen und Herren,“.</li>
+    </ul>
+    <div class="btn-row"><button class="btn secondary" type="button" onclick="window.print()">🖨 Merke drucken</button></div>
+  </section>
+  <nav class="pager">
+    <a href="01-seriendruckfelder.html">← Modul 1: Seriendruckfelder</a>
+    <a href="index.html">Übersicht Seriendruck →</a>
+  </nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const D = {"kopf": ["Geschlecht", "Vorname", "Nachname", "Strasse", "PLZ", "Ort", "Mitbringsel"], "zeilen": [["w", "Lena", "Hofmann", "Am Mühlbach 4", "86150", "Augsburg", "einen Nudelsalat"], ["m", "Emir", "Kaya", "Lindenweg 17", "86157", "Augsburg", "deine Musikbox"], ["w", "Sofia", "Novak", "Gartenstraße 2a", "86368", "Gersthofen", "Knabberzeug"], ["m", "Jonas", "Weber", "Schulstraße 9", "86356", "Neusäß", "zwei Flaschen Apfelschorle"], ["w", "Amira", "Haddad", "Bahnhofstraße 21", "86150", "Augsburg", "einen Kuchen"], ["m", "Luca", "Bianchi", "Am Anger 6", "86343", "Königsbrunn", "Pappbecher"]]};
+  const { pick, quiz } = window.Kurs;
+  pick(document.getElementById("vorhersage"), { right: 1, fb: document.getElementById("fb-vorhersage"),
+    miss: ["„Liebe“ kommt nur, wenn die Bedingung stimmt. Bei Emir steht aber m.", null, "Sonst ist nicht leer – dort steht „Lieber“."],
+    why: "Bei Emir steht m, nicht w. Die Bedingung stimmt nicht, also nimmt Writer den Sonst-Text: Lieber." });
+  Seriendruck.bedingung(document.getElementById("bed1"), { ...D, zeigen: ["Vorname", "Geschlecht"],
+    ziel: (r) => (r.Geschlecht === "w" ? "Liebe" : "Lieber"), start: { bed: "", dann: "", sonst: "" } });
+  Seriendruck.bedingung(document.getElementById("bed2"), { ...D, zeigen: ["Vorname", "Ort"],
+    ziel: (r) => (r.Ort !== "Augsburg" ? "Plan deine Anreise mit Bus oder Rad ein." : ""),
+    start: { bed: "", dann: "Plan deine Anreise mit Bus oder Rad ein.", sonst: "" },
+    gut: "✔ Genau: Mit != bekommen nur die Gäste von außerhalb den Satz. Sonst bleibt leer." });
+  quiz(document.getElementById("quiz2"), [
+    { q: "<code>Geschlecht = \"w\"</code>", options: ["Es fehlt ein Gleichheitszeichen.", "Die Anführungszeichen sind falsch.", "Da ist kein Fehler."], right: 0,
+      why: "Zum Vergleichen braucht Writer zwei: ==" },
+    { q: "<code>Geschlecht == w</code>", options: ["w muss großgeschrieben werden.", "Die Anführungszeichen um w fehlen.", "Es fehlt ein Leerzeichen."], right: 1,
+      why: "Text steht in einer Bedingung immer in Anführungszeichen: \"w\"." },
+    { q: "<code>geschlecht == \"w\"</code>", options: ["Der Spaltenname ist kleingeschrieben – die Spalte heißt Geschlecht.", "w muss in einfache Anführungszeichen.", "Da ist kein Fehler."], right: 0,
+      why: "Groß und klein zählt auch beim Spaltennamen. So findet Writer die Spalte nicht." },
+    { q: "<code>Geschlecht == \"W\"</code> – was passiert?", options: ["Alle Frauen bekommen „Liebe“.", "Alle bekommen „Lieber“.", "Writer meldet einen Fehler."], right: 1,
+      why: "In der Liste steht w, nicht W. Die Bedingung stimmt nie – also bekommt jeder den Sonst-Text." },
+  ]);
+  const D2 = {"kopf": ["Geschlecht", "Vorname", "Nachname", "Strasse", "PLZ", "Ort", "Wohnung"], "zeilen": [["w", "Helga", "Brandl", "Lindenstraße 12", "86154", "Augsburg", "EG links"], ["m", "Tobias", "Krüger", "Lindenstraße 12", "86154", "Augsburg", "EG rechts"], ["w", "Mariya", "Petrenko", "Lindenstraße 12", "86154", "Augsburg", "1. OG links"], ["m", "Kemal", "Yilmaz", "Lindenstraße 12", "86154", "Augsburg", "1. OG rechts"], ["w", "Julia", "Schneider", "Lindenstraße 12", "86154", "Augsburg", "2. OG links"], ["m", "Ferdinand", "Huber", "Lindenstraße 12", "86154", "Augsburg", "2. OG rechts"]]};
+  Seriendruck.vorschau(document.getElementById("vorschau3"), { ...D2, tabelle: false, klasse: "din",
+    vorlage: '<p class="klein">Hausverwaltung Sonnenhof GmbH · Marktplatz 3 · 86150 Augsburg</p>'
+      + '<p>{?Geschlecht == "w"|Frau|Herrn}<br>«Vorname» «Nachname»<br>«Strasse»<br>«PLZ» «Ort»</p><p>&nbsp;</p><p>&nbsp;</p>'
+      + "<p><b>Kehrwoche in der Lindenstraße 12</b></p><p>&nbsp;</p><p>&nbsp;</p>"
+      + '<p>{?Geschlecht == "w"|Sehr geehrte Frau|Sehr geehrter Herr} «Nachname»,</p><p>&nbsp;</p>'
+      + "<p>im Treppenhaus der Lindenstraße 12 hängt der Plan für die Kehrwoche. …</p>" });
+  Seriendruck.bedingung(document.getElementById("bed-anschrift"), { ...D2, zeigen: ["Nachname", "Geschlecht"],
+    ziel: (r) => (r.Geschlecht === "w" ? "Frau" : "Herrn") });
+  Seriendruck.bedingung(document.getElementById("bed-anrede"), { ...D2, zeigen: ["Nachname", "Geschlecht"],
+    ziel: (r) => (r.Geschlecht === "w" ? "Sehr geehrte Frau" : "Sehr geehrter Herr") });
+  quiz(document.getElementById("quiz3"), [
+    { q: "Was steht im Anschriftfeld in Zeile 1 für Tobias Krüger?", options: ["Herr", "Herrn", "Sehr geehrter Herr"], right: 1,
+      why: "Im Anschriftfeld steht „Herrn“, in der Anrede „Sehr geehrter Herr“." },
+    { q: "Kommt im Anschriftfeld eine Leerzeile vor PLZ und Ort?", options: ["Ja, immer", "Nein, PLZ und Ort folgen direkt auf die Straße"], right: 1,
+      why: "Nach DIN 5008 gibt es im Anschriftfeld keine Leerzeile vor dem Ort." },
+    { q: "Du schreibst an eine Firma und kennst keinen Namen. Welche Anrede?", options: ["Sehr geehrte Damen und Herren,", "Sehr geehrte Firma,", "Hallo zusammen,"], right: 0,
+      why: "Ohne Ansprechperson schreibst du an alle: „Sehr geehrte Damen und Herren,“." },
+    { q: "Du öffnest die Kursvorlage mit einem Doppelklick. Was passiert?", options: ["Die Vorlage selbst öffnet sich und wird beim Speichern überschrieben.", "Es entsteht ein neues Dokument. Die Vorlage bleibt, wie sie ist."], right: 1,
+      why: "Eine .ott-Datei ist eine Vorlage. Daraus entsteht immer ein neues, unbenanntes Dokument." },
+  ]);
+  new Register(document.getElementById("lernen"), { key: "sd-m2", after: "ueben", nr: "Seriendruck 2" });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht Seriendruck</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

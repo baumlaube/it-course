@@ -593,3 +593,21 @@ a.lw:hover, a.lw:focus-visible { transform: translateY(-2px); border-color: var(
 .stufe-karte li.geplant { color: var(--muted); list-style-type: circle; }
 .stufe-karte .kl { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .lw-stern { grid-column: 2; color: var(--muted); font-size: 12px; font-weight: 700; }
+
+/* Übungspaket: Titel, ein Satz, drei Downloads (Arbeitsauftrag, Vorlage, Datenquelle) */
+.paket { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--line); border-inline-start: 6px solid var(--tf, var(--accent));
+  border-radius: var(--radius); background: var(--surface); }
+.paket h3 { margin: 0 0 4px; font-size: 19px; }
+.paket-nr { display: inline-block; margin-inline-end: 6px; padding: 1px 9px; border-radius: 999px; font-size: 13px; vertical-align: 2px;
+  background: var(--tf, var(--accent)); color: var(--surface); }
+.paket > p { margin: 0 0 10px; color: var(--muted); }
+.paket-dl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); }
+.paket-dl a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--text); text-decoration: none; }
+.paket-dl a:hover, .paket-dl a:focus-visible { border-color: var(--tf, var(--accent)); }
+.paket-dl .ico { flex: none; width: 42px; height: 42px; border-radius: 8px; display: grid; place-items: center; font: 800 12px/1 system-ui, sans-serif;
+  background: #1d4ed8; color: #fff; }
+.paket-dl .ico.pdf { background: #c62828; }
+.paket-dl .ico.ods { background: #2e7d32; }
+.paket-dl strong { display: block; }
+.paket-dl small { color: var(--muted); font-size: 12.5px; word-break: break-all; }
