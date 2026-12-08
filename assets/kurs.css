@@ -516,3 +516,54 @@ details > summary { cursor: pointer; font-weight: 700; color: var(--tf, var(--ac
 .barke .lampe { animation: blinken 1.2s steps(1) infinite; }
 @keyframes blinken { 50% { fill: #6b4a00; } }
 @media (prefers-reduced-motion: reduce) { .barke .lampe { animation: none; } }
+
+/* ---------- Seriendruck (assets/seriendruck.js) ---------- */
+.sd-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; }
+.sd-leiste .btn { padding: 6px 12px; }
+.sd-zahl { min-width: 7.5em; text-align: center; font-weight: 700; }
+.sd-namen { margin-inline-start: auto; }
+.sd-blatt { background: #fff; color: #1a1a1a; border: 1px solid var(--line); border-radius: 6px; padding: 22px 26px;
+  box-shadow: var(--shadow); font: 16px/1.55 "Liberation Sans", Arial, sans-serif; max-width: 640px; }
+.sd-blatt.din { min-height: 0; }
+.sd-blatt .klein { font-size: 11px; color: #555; }
+.sd-blatt .rechts { float: right; text-align: right; font-size: 13px; color: #444; }
+.sd-feld { background: #d9d9d9; border-radius: 2px; padding: 0 2px; }
+.sd-feld.wert { background: #e8f0fe; }
+.sd-feld.bed { background: #f3e1f7; }
+.sd-quelle { margin-top: 12px; }
+.sd-quelle-titel { margin: 0 0 4px; font-weight: 700; color: var(--muted); font-size: 14px; }
+.sd-tab { border-collapse: collapse; font-size: 14px; }
+.sd-tab th, .sd-tab td { border: 1px solid var(--line); padding: 4px 8px; text-align: start; white-space: nowrap; }
+.sd-tab th { background: var(--surface-2); }
+.sd-tab tr.an td { background: color-mix(in srgb, var(--tf, var(--accent)) 16%, var(--surface)); font-weight: 600; }
+.sd-tab tr.ok td:last-child { color: var(--ok-fg); font-weight: 700; }
+.sd-tab tr.nein td { background: var(--hint-bg); }
+.sd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.sd-chip { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--line); background: #d9d9d9;
+  color: #1a1a1a; cursor: pointer; }
+.sd-chip.an { border-color: var(--tf, var(--accent)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tf, var(--accent)) 30%, transparent); }
+.sd-luecke { font: inherit; font-size: 15px; min-width: 6em; padding: 1px 8px; margin: 2px 0; border: 2px dashed #999; border-radius: 6px;
+  background: #fafafa; color: #555; cursor: pointer; }
+.sd-luecke.voll { border-style: solid; background: #d9d9d9; color: #1a1a1a; }
+.sd-luecke.richtig { border-color: #2e7d32; }
+.sd-luecke.falsch { border-color: #c62828; background: #fde7e7; }
+.sd-hinweis { margin: 0; color: var(--muted); }
+.sd-dialog { display: grid; gap: 8px; max-width: 520px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface-2); }
+.sd-dialog-titel { margin: 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.sd-dialog label { display: grid; grid-template-columns: 7em 1fr; align-items: center; gap: 8px; font-weight: 600; }
+.sd-dialog input { font: 16px/1.3 ui-monospace, "Liberation Mono", monospace; padding: 6px 8px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--surface); color: var(--text); min-width: 0; }
+.sd-bedingung .tabelle-scroll { margin-top: 10px; }
+.menue { font-weight: 600; white-space: nowrap; }
+kbd { font: 600 14px/1 ui-monospace, "Liberation Mono", monospace; padding: 2px 6px; border: 1px solid var(--line); border-bottom-width: 2px;
+  border-radius: 5px; background: var(--surface-2); }
+.schema { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
+.schema > div { flex: 1 1 150px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); }
+.schema > div b { display: block; color: var(--tf, var(--accent)); }
+.schema > span { font-size: 26px; font-weight: 800; color: var(--muted); }
+.kopiertext { white-space: pre-wrap; font: 15px/1.5 "Liberation Sans", Arial, sans-serif; background: var(--surface-2); border-radius: 8px;
+  padding: 12px 14px; user-select: all; }
+.pruef { margin: 6px 0 0; padding-inline-start: 22px; }
+@media print { .sd-leiste, .sd-chips, .sd-dialog { display: none; } }
+.sd-blatt.din p { margin: 0; }   /* eine Zeile = ein Absatz, damit die Leerzeilen nach DIN 5008 stimmen */

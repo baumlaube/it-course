@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein erster Serienbrief · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Dein erster Serienbrief: Seriendruck in LibreOffice Writer, Schritt für Schritt. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 9 und 10.">
+<link rel="canonical" href="https://it.herrseibert.de/kommunikation/seriendruck/01-party-einladung.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/kommunikation/seriendruck/01-party-einladung.html">
+<meta property="og:title" content="Dein erster Serienbrief · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Dein erster Serienbrief: Seriendruck in LibreOffice Writer, Schritt für Schritt. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 9 und 10.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=4439e6f9f0">
+<script src="../../assets/i18n.js?v=b4b28bf439" data-page="kommunikation-seriendruck-01-party-einladung" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<script src="../../assets/register.js?v=73cf85d454" defer></script>
+<script src="../../assets/seriendruck.js?v=45b42854d2" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Kommunikation</a></li><li><a href="index.html">Seriendruck</a></li><li aria-current="page">Lektion 1: Dein erster Serienbrief</li></ol></nav>
+  <section class="hero bereichskopf t3">
+    <div>
+      <h1>Dein erster Serienbrief: die Party-Einladung</h1>
+      <div class="meta"><span class="jg" role="img" aria-label="Klassen 9, 10"><i>7</i><i>8</i><i class="an">9</i><i class="an">10</i></span> <span class="chip">Vorwissen: <a href="https://calc.herrseibert.de/wik/05-datenliste.html">Saubere Datenliste</a></span></div>
+      <p class="lead">Du lädst sechs Leute zu deiner Party ein. Sechsmal fast derselbe Brief – nur Name, Adresse und Mitbringsel ändern sich. Mit dem Seriendruck schreibst du den Brief nur einmal. Writer macht daraus sechs Briefe.</p>
+    </div>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für diese Lektion</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">der Serienbrief</th><td>ein Brief, der an viele Menschen geht – jeder bekommt seinen eigenen</td></tr><tr><th class="wort" lang="de">das Hauptdokument</th><td>der Brief in Writer, mit Feldern statt Namen</td></tr><tr><th class="wort" lang="de">die Datenquelle</th><td>die Tabelle mit den Angaben zu allen Empfängern</td></tr><tr><th class="wort" lang="de">das Seriendruckfeld <small>die Seriendruckfelder</small></th><td>ein Platzhalter im Brief, z. B. «Vorname». Writer setzt den Inhalt aus der Tabelle ein</td></tr><tr><th class="wort" lang="de">der Datensatz <small>die Datensätze</small></th><td>eine Zeile in der Tabelle: alle Angaben zu einer Person</td></tr><tr><th class="wort" lang="de">verbinden</th><td>Writer sagen, aus welcher Tabelle die Felder kommen</td></tr></tbody></table>
+  </details>
+
+  <div id="lernen">
+  <section class="card" id="start" data-tab="Start">
+    <h2><span class="step-no">1</span> Ein Brief, viele Empfänger</h2>
+    <p class="lead">In deiner Gästeliste stehen sechs Personen – eine Kopfzeile und darunter sechs Zeilen. Du schreibst den Brief einmal.</p>
+    <p><strong>Überleg:</strong> Wie viele Briefe macht Writer daraus?</p>
+    <div class="choices" id="vorhersage">
+      <button type="button" class="choice">1</button>
+      <button type="button" class="choice">6</button>
+      <button type="button" class="choice">7</button>
+    </div>
+    <p class="fb" id="fb-vorhersage" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="prinzip" data-tab="So geht's">
+    <h2><span class="step-no">2</span> So funktioniert der Seriendruck</h2>
+    <div class="schema">
+      <div><b>Hauptdokument</b>der Brief mit Feldern wie «Vorname»</div><span>+</span>
+      <div><b>Datenquelle</b>die Tabelle mit allen Gästen</div><span>=</span>
+      <div><b>Serienbriefe</b>ein eigener Brief für jede Zeile</div>
+    </div>
+    <p>Blättere mit ◀ ▶ durch die Briefe. Achte darauf, was sich ändert – und was gleich bleibt.
+       Mit <strong>Feldnamen zeigen</strong> siehst du das Hauptdokument.</p>
+    <div id="vorschau1"></div>
+  </section>
+
+  <section class="card" id="felder" data-tab="Felder einsetzen">
+    <h2><span class="step-no">3</span> Felder einsetzen</h2>
+    <p class="lead">Wohin gehört welches Feld? Ein Feld bleibt übrig.</p>
+    <div id="einsetzen1"></div>
+  </section>
+
+  <section class="card" id="writer" data-tab="In Writer">
+    <h2><span class="step-no">4</span> In Writer: Schritt für Schritt</h2>
+    <ol class="howto">
+      <li>Lade die Datenquelle herunter (unten bei Üben). Öffne sie in Calc, schau sie an und <strong>schließe</strong> sie wieder.</li>
+      <li>Öffne ein neues Textdokument in Writer.</li>
+      <li><span class="menue">Bearbeiten › Datenbank austauschen …</span> → <span class="menue">Durchsuchen …</span> → die Datei wählen.
+          In der Liste die Datei aufklappen ▸, das Blatt <strong>Gaeste</strong> anklicken → <span class="menue">Festlegen</span>.</li>
+      <li>Feld einfügen: <kbd>Strg</kbd> + <kbd>F2</kbd> → Register <span class="menue">Datenbank</span> → Typ
+          <span class="menue">Seriendruck-Feld</span> → rechts aufklappen ▸ bis zum Feld, z. B. <strong>Vorname</strong> → <span class="menue">Einfügen</span>.</li>
+      <li>Das Fenster bleibt offen. Klick in den Brief, tipp ein <strong>Leerzeichen</strong>, dann das nächste Feld.
+          Leerzeichen und Zeilen tippst du immer selbst.</li>
+      <li><kbd>Strg</kbd> + <kbd>F9</kbd> wechselt zwischen Feldnamen und Inhalten. So prüfst du jeden Brief.</li>
+      <li><span class="menue">Ansicht › Symbolleisten › Serienbrief</span>: Mit den Pfeilen blätterst du durch die Empfänger.</li>
+      <li>Speichere dein Hauptdokument, z. B. als <strong>party-einladung.odt</strong>.</li>
+      <li>Alle Briefe ausgeben: <span class="menue">Datei › Drucken …</span> → Frage „Serienbrief drucken?“ → <span class="menue">Ja</span>.
+          Im Fenster <span class="menue">Seriendruck</span>: Ausgabe <strong>Datei</strong>, <strong>Als einzelnes Dokument speichern</strong>,
+          Dateiformat <strong>PDF</strong> → <span class="menue">OK</span>.</li>
+    </ol>
+    <p class="note">Nimm nicht den Serienbrief-Assistenten. Der Weg hier ist kürzer und macht weniger Fehler.</p>
+  </section>
+
+  <section class="card" id="check" data-tab="Kurz-Check">
+    <h2><span class="step-no">5</span> Kurz-Check</h2>
+    <div id="quiz1"></div>
+  </section>
+  </div>
+
+  <section class="card ueben-block" id="ueben">
+    <h2>Üben</h2>
+    <h3 class="sub"><span class="badge basis">●</span> Party-Einladung mit Mitbringsel</h3>
+    <p>Du feierst deinen Geburtstag. Schreib eine Einladung an alle sechs Gäste aus der Liste.</p>
+    <div class="dl"><a href="../../downloads/seriendruck/party-gaeste.ods" download><span class="ico" aria-hidden="true">ODS</span><span><strong>Datenquelle: Gästeliste</strong><small>party-gaeste.ods · Blatt „Gaeste“</small></span></a></div>
+    <ol class="tasks-nr">
+      <li>Verbinde ein neues Textdokument mit der Datenquelle.</li>
+      <li>Schreib oben die Anschrift mit den Feldern Vorname, Nachname, Strasse, PLZ und Ort.</li>
+      <li>Schreib Betreff, Anrede „Hallo «Vorname»,“ und einen kurzen Einladungstext: Wann? Wo? Ab wann?</li>
+      <li>Erinnere jeden Gast an sein Mitbringsel: „Du hast versprochen, «Mitbringsel» mitzubringen.“</li>
+      <li>Gestalte die Einladung, wie du willst: Schrift, Farbe, ein Bild.</li>
+      <li>Speichere das Hauptdokument und gib alle Briefe als <strong>eine PDF</strong> aus.</li>
+    </ol>
+    <p><strong>Prüf selbst:</strong></p>
+    <ul class="pruef">
+      <li>Hat deine PDF genau <strong>6</strong> Briefe?</li>
+      <li>Brief 3: Geht er an Sofia Novak in <strong>Gersthofen</strong>, und bringt sie <strong>Knabberzeug</strong> mit?</li>
+      <li>Steht überall ein Leerzeichen zwischen Vorname und Nachname und zwischen PLZ und Ort?</li>
+    </ul>
+    <h3 class="sub"><span class="badge plus">★</span> Freiwillig: deine eigene Gästeliste</h3>
+    <p>Leg in Calc eine eigene Liste mit fünf erfundenen Gästen an – nach den Regeln der sauberen Datenliste. Ergänze eine Spalte
+       <strong>Uhrzeit</strong>, weil nicht alle zur selben Zeit kommen. Verbinde deinen Brief neu mit deiner Liste.</p>
+  </section>
+
+  <section class="card merke print-keep" id="merke">
+    <h2>Merke</h2>
+    <ul>
+      <li><strong>Hauptdokument + Datenquelle = Serienbriefe.</strong> Aus jeder Zeile der Tabelle wird ein Brief.</li>
+      <li>Verbinden: <span class="menue">Bearbeiten › Datenbank austauschen</span>.</li>
+      <li>Felder: <kbd>Strg</kbd> + <kbd>F2</kbd> › Datenbank › Seriendruck-Feld. Leerzeichen tippst du selbst.</li>
+      <li><kbd>Strg</kbd> + <kbd>F9</kbd>: Feldnamen oder Inhalte zeigen.</li>
+      <li>Alle Briefe: <span class="menue">Datei › Drucken</span> → Serienbrief → Ausgabe Datei, als PDF.</li>
+    </ul>
+    <div class="btn-row"><button class="btn secondary" type="button" onclick="window.print()">🖨 Merke drucken</button></div>
+  </section>
+  <nav class="pager">
+    <a href="index.html">← Übersicht Seriendruck</a>
+    <a href="02-bedingter-text.html">Lektion 2: Die richtige Anrede →</a>
+  </nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const D = {"kopf": ["Geschlecht", "Vorname", "Nachname", "Strasse", "PLZ", "Ort", "Mitbringsel"], "zeilen": [["w", "Lena", "Hofmann", "Am Mühlbach 4", "86150", "Augsburg", "einen Nudelsalat"], ["m", "Emir", "Kaya", "Lindenweg 17", "86157", "Augsburg", "deine Musikbox"], ["w", "Sofia", "Novak", "Gartenstraße 2a", "86368", "Gersthofen", "Knabberzeug"], ["m", "Jonas", "Weber", "Schulstraße 9", "86356", "Neusäß", "zwei Flaschen Apfelschorle"], ["w", "Amira", "Haddad", "Bahnhofstraße 21", "86150", "Augsburg", "einen Kuchen"], ["m", "Luca", "Bianchi", "Am Anger 6", "86343", "Königsbrunn", "Pappbecher"]]};
+  const { pick, quiz } = window.Kurs;
+  pick(document.getElementById("vorhersage"), { right: 1, fb: document.getElementById("fb-vorhersage"),
+    miss: ["Du schreibst den Brief einmal – gedruckt wird er für jede Person.", null, "Die Kopfzeile ist keine Person. Sie liefert nur die Namen der Felder."],
+    why: "Aus jeder Zeile unter der Kopfzeile wird ein eigener Brief: 6 Gäste, 6 Briefe." });
+  Seriendruck.vorschau(document.getElementById("vorschau1"), { ...D, tabelle: true,
+    vorlage: "<p>«Vorname» «Nachname»<br>«Strasse»<br>«PLZ» «Ort»</p><p><b>Einladung zu meiner Party</b></p>"
+      + "<p>Hallo «Vorname»,</p><p>am Samstag feiere ich meinen Geburtstag, und du bist eingeladen! Wir treffen uns um 18 Uhr bei mir im Garten.</p>"
+      + "<p>Du hast versprochen, «Mitbringsel» mitzubringen. Danke dir!</p><p>Bis Samstag<br>Mia</p>" });
+  Seriendruck.einsetzen(document.getElementById("einsetzen1"), { kopf: D.kopf,
+    text: "[[Vorname]] [[Nachname]]\n[[Strasse]]\n[[PLZ]] [[Ort]]\n\nHallo [[Vorname]],\nam Samstag feiere ich meinen Geburtstag. Du hast versprochen, [[Mitbringsel]] mitzubringen.",
+    gut: "✔ Alle Felder sitzen. Geschlecht bleibt übrig – das brauchst du in Lektion 2 für die Anrede." });
+  quiz(document.getElementById("quiz1"), [
+    { q: "Was ist das Hauptdokument?", options: ["der Brief mit den Feldern", "die Tabelle mit den Adressen", "der Stapel mit allen fertigen Briefen"], right: 0,
+      why: "Im Hauptdokument stehen Text und Felder. Die Tabelle ist die Datenquelle." },
+    { q: "Im Brief steht «Vorname»«Nachname» – ohne Leerzeichen. Was steht im Brief an Lena Hofmann?", options: ["Lena Hofmann", "LenaHofmann", "Writer meldet einen Fehler"], right: 1,
+      why: "Writer setzt nur die Inhalte ein. Das Leerzeichen dazwischen musst du selbst tippen." },
+    { q: "Mit welcher Tastenkombination wechselst du zwischen Feldnamen und Inhalten?", options: ["Strg + F2", "Strg + F9", "Strg + P"], right: 1,
+      why: "Strg + F9 zeigt Feldnamen oder Inhalte. Strg + F2 öffnet das Fenster Feldbefehle." },
+    { q: "Du willst alle Briefe in einer Datei abgeben. Wie geht das?", options: ["Datei › Drucken → Serienbrief → Ausgabe Datei als PDF", "Datei › Exportieren als PDF", "Sechsmal speichern"], right: 0,
+      why: "Exportieren speichert nur das Hauptdokument mit einem Datensatz. Der Seriendruck macht alle Briefe." },
+  ]);
+  new Register(document.getElementById("lernen"), { key: "sd-01", after: "ueben", nr: "Seriendruck 1" });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht Seriendruck</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
