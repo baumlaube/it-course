@@ -611,3 +611,25 @@ a.lw:hover, a.lw:focus-visible { transform: translateY(-2px); border-color: var(
 .paket-dl .ico.ods { background: #2e7d32; }
 .paket-dl strong { display: block; }
 .paket-dl small { color: var(--muted); font-size: 12.5px; word-break: break-all; }
+
+/* Einstiegsseite mit Modulen (z. B. Seriendruck): untereinander, vor dem Wechsel der Klasse mehr Abstand */
+.module { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 12px; }
+.module li.neue-stufe { margin-top: 26px; }
+.mod { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 16px; padding: 14px 18px;
+  border-radius: var(--radius); border: 1px solid var(--line); border-inline-start: 6px solid var(--tf); background: var(--surface);
+  color: var(--text); text-decoration: none; box-shadow: var(--shadow); transition: transform .15s; }
+a.mod:hover, a.mod:focus-visible { transform: translateY(-2px); border-color: var(--tf); }
+.mod-nr { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 14px; background: var(--tf); color: var(--surface);
+  font-size: 28px; font-weight: 800; line-height: 1; }
+.mod-nr small { font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+.mod-text { display: flex; flex-direction: column; gap: 3px; }
+.mod-text b { font-size: 20px; color: var(--tf); }
+.mod-text small { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.mod-ueb { font-size: 13.5px; font-weight: 700; }
+.mod.geplant { --tf: var(--muted); border-style: dashed; border-inline-start-style: solid; box-shadow: none; }
+@media (max-width: 560px) { .mod { grid-template-columns: auto 1fr; } .mod .jg { grid-column: 2; margin-top: 8px; justify-self: start; } }
+/* Übungspaket: geplant und „fürs Leben“ */
+.paket.geplant { border-style: dashed; border-inline-start-style: solid; --tf: var(--muted); background: transparent; }
+.paket.geplant h3 { color: var(--muted); }
+.paket-leben { margin: 8px 0 0; font-size: 14.5px; }
+.paket-leben::before { content: "💡 "; }
