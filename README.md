@@ -4,7 +4,7 @@
 
 A free course in **business and communication** ("Wirtschaft und Kommunikation", WiK), made for Bavarian middle schools
 (Mittelschule), grades 7 to 10. Eight areas, each with its own learning path: touch typing, document design, communication (letters to German DIN 5008),
-images (GIMP), presenting, spreadsheets, money and bookkeeping, digital practice (Linux Mint). Lots of practice.
+image editing (GIMP), presenting, spreadsheets, money and bookkeeping, digital practice (Linux Mint). Lots of practice.
 
 **Online:** https://it.herrseibert.de (in German)
 

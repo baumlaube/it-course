@@ -3,7 +3,7 @@
 🇬🇧 [English version](README.md)
 
 Ein freier Kurs für **Wirtschaft und Kommunikation**, gemacht für die Mittelschule in Bayern, Klasse 7 bis 10.
-Acht Bereiche mit eigenem Lernpfad: Tastschreiben, Dokumentgestaltung, Kommunikation (Briefe nach DIN 5008), Bilder (GIMP), Präsentieren, Tabellenkalkulation,
+Acht Bereiche mit eigenem Lernpfad: Tastschreiben, Dokumentgestaltung, Kommunikation (Briefe nach DIN 5008), Bildbearbeitung (GIMP), Präsentieren, Tabellenkalkulation,
 Geld und Buchführung, Digitalpraxis (Linux Mint). Mit viel Training.
 
 **Online:** https://it.herrseibert.de
