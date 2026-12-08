@@ -413,6 +413,10 @@ details.woerter td { text-align: start; }
 .bereich h2 { margin: 0; font-size: 22px; color: var(--tf); }
 .bereich p { margin: 0; line-height: 1.45; }
 .bereich .jg { justify-self: start; margin-top: 8px; }
+/* Themenkarte noch in Planung: grau, gestrichelt (Farbe kommt, sobald das Thema gebaut wird; AKTIV in tools/themen.py) */
+.bereich.geplant a { --tf: var(--muted); }   /* am Link setzen, damit es auch im Dunkelmodus greift */
+.bereich.geplant a { border-style: dashed; border-top-style: solid; box-shadow: none; }
+.bereich.geplant a:hover, .bereich.geplant a:focus-visible { transform: none; }
 /* Jahrgangsleiste 7–10 (wie herrseibert.de, dort 5–10): die passenden Klassen in der Bereichsfarbe gefüllt */
 .jg { display: inline-flex; gap: 3px; vertical-align: middle; }
 .jg i { font-style: normal; width: 24px; height: 24px; border-radius: 5px; display: grid; place-items: center; box-sizing: border-box;
