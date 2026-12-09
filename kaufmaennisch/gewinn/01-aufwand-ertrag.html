@@ -22,11 +22,11 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/kurs.css?v=448d1d2abc">
+<link rel="stylesheet" href="../../assets/kurs.css?v=ba967f1e6e">
 <script src="../../assets/i18n.js?v=b4b28bf439" data-page="kaufmaennisch-gewinn-01-aufwand-ertrag" data-langs="de"></script>
 <script src="../../assets/kurs.js?v=e63a3161b4"></script>
 <script src="../../assets/register.js?v=465807357d" defer></script>
-<script src="../../assets/spiel.js?v=65ef41af13" defer></script>
+<script src="../../assets/spiel.js?v=3dcae2cadc" defer></script>
 </head>
 <body>
 
@@ -112,8 +112,6 @@
     <h2>Üben: Werkstattkasse</h2>
     <p>Du hilfst Mira in der Werkstatt. Jede richtige Antwort bringt <strong>10 €</strong> in die Kasse, jede falsche kostet 10 €.
        Drei richtige in Folge bringen eine Prämie, zehn in Folge den Jackpot. Nach 10 richtigen geht es ins nächste Level.</p>
-    <img class="werkstatt-bild" src="bilder/werkstatt.webp" width="1200" height="675"
-         alt="Mira repariert in ihrer Werkstatt ein Fahrrad auf dem Montageständer.">
     <div class="spiel rahmen" id="spiel"></div>
   </section>
 
@@ -199,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ],
     begriffe: ["Schlau!", "Kluges Köpfchen", "Rechenmeisterin", "Buchhalter-Blick", "Volltreffer!", "Profi!", "Soll und Haben im Griff", "Bilanzprofi", "Finanzgenie", "Kassensturz bestanden"], jackpot: "JACKPOT!",
     bilder: { kasse: "bilder/kasse.webp", automat: "bilder/automat.webp",
-              level: ["bilder/level-1.webp", "bilder/level-2.webp", "bilder/level-3.webp"], muenzen: "bilder/muenzen.webp",
+              level: ["bilder/level-1.webp", "bilder/level-2.webp", "bilder/level-3.webp"], muenzen: "bilder/muenzen.webp", banner: "bilder/werkstatt.webp",
               abzeichen: [1, 2, 3, 4, 5, 6].map((n) => `bilder/abzeichen-${n}.webp`) },
     fenster: { kasse: [21.6, 12.4, 57.9, 10.3], automat: [20.4, 38.0, 48.8, 24.0] },
     titel: [[-10000, "Verlustjahr – probier's nochmal"], [100, "Lehrling"], [250, "Kassenwart"], [400, "Buchhaltungsprofi"], [520, "Finanzprofi"], [600, "Finanzgenie"]],

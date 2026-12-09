@@ -18,7 +18,7 @@
    *  praemien: { 3: 1, 5: 2, 8: 3, 10: 5 } (Vielfache von betrag), begriffe: [...], jackpot: "JACKPOT!"
    *  titel: [[ab, "Name"], …] aufsteigend, abrechnung(r) → HTML (optional)
    *  q.fest: Antworten nicht mischen (feste Kategorien, aufsteigende Zahlen)
-   *  bilder (optional): { kasse, automat, level: [url je Level], muenzen (Jackpot), abzeichen: [url je Titel] }; fenster: { kasse: [links, oben, breite, höhe] in %, automat: […] }
+   *  bilder (optional): { kasse, automat, level: [url je Level], muenzen (Jackpot), abzeichen: [url je Titel], banner (Start und Abrechnung) }; fenster: { kasse: [links, oben, breite, höhe] in %, automat: […] }
    *    – die Kasse zeigt den Kassenstand in ihrer Anzeige, der Automat die Walze in seinem Fenster
    */
   function Spiel(el, opts) {
@@ -38,7 +38,8 @@
       s.imLevel = 0; s.serie = 0;
       s.stapel = typeof L.fragen === "function" ? [] : mix(L.fragen);
       const bild = B.level && B.level[s.lv] ? `<img class="sp-level-bild" src="${B.level[s.lv]}" alt="">` : "";
-      zeigeKarte(`<div class="sp-level">${bild}<div><p class="sp-level-nr">${T("Level")} ${s.lv + 1}</p><h3>${esc(L.titel)}</h3><p>${L.satz || ""}</p></div></div>`,
+      const banner = s.lv === 0 && B.banner ? `<img class="sp-banner" src="${B.banner}" alt="">` : "";
+      zeigeKarte(`${banner}<div class="sp-level">${bild}<div><p class="sp-level-nr">${T("Level")} ${s.lv + 1}</p><h3>${esc(L.titel)}</h3><p>${L.satz || ""}</p></div></div>`,
         s.lv === 0 ? T("Los geht's") : T("Weiter zu Level") + " " + (s.lv + 1), naechste, s.lv > 0);
     }
 
@@ -151,7 +152,7 @@
       const titel = stufe >= 0 ? o.titel[stufe][1] : "";
       const abz = stufe >= 0 && B.abzeichen && B.abzeichen[stufe] ? `<img class="sp-abzeichen" src="${B.abzeichen[stufe]}" alt="">` : "";
       const zeilen = o.abrechnung ? o.abrechnung(s, geld) : `<p>${geld(s.kasse)}</p>`;
-      zeigeKarte(`<h3>${T("Abrechnung")}</h3>${zeilen}${titel ? `<div class="sp-ehrung">${abz}<p class="sp-titel">${esc(titel)}</p></div>` : ""}
+      zeigeKarte(`${B.banner ? `<img class="sp-banner" src="${B.banner}" alt="">` : ""}<h3>${T("Abrechnung")}</h3>${zeilen}${titel ? `<div class="sp-ehrung">${abz}<p class="sp-titel">${esc(titel)}</p></div>` : ""}
         <p class="sp-klein">${T("Zeig dein Ergebnis deinem Nachbarn – oder spiel noch eine Runde. Die Fragen kommen neu gemischt.")}</p>`,
         T("↻ Neue Runde"), () => { neu(); el.scrollIntoView({ block: "start" }); }, true);
     }
