@@ -507,15 +507,8 @@ details > summary { cursor: pointer; font-weight: 700; color: var(--tf, var(--ac
 .kk-text .was { color: var(--muted); line-height: 1.4; flex: 1; }
 .kk-weiter { color: var(--tf); font-weight: 700; font-size: 15px; }
 
-/* Hinweis auf der Startseite, solange der Kurs entsteht – mit einer augenzwinkernden 90er-Baustellenbarke */
-.aufbau { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; padding: 10px 14px; border-radius: var(--radius);
-  border: 1px dashed var(--line); background: var(--surface); color: var(--muted); }
-.aufbau p { margin: 0; }
-.aufbau b { color: var(--text); }
-.barke { width: 84px; height: auto; flex: none; }
-.barke .lampe { animation: blinken 1.2s steps(1) infinite; }
-@keyframes blinken { 50% { fill: #6b4a00; } }
-@media (prefers-reduced-motion: reduce) { .barke .lampe { animation: none; } }
+/* Dezenter Hinweis unten auf der Startseite, solange der Kurs entsteht */
+.aufbau { margin: 24px 0 0; color: var(--muted); font-size: 14px; text-align: center; }
 
 /* ---------- Seriendruck (assets/seriendruck.js) ---------- */
 .sd-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; }
