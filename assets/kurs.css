@@ -802,3 +802,13 @@ details.lehrkraefte tr.offen td:nth-child(3) { color: var(--muted); }
 .werkstatt-bild { display: block; width: 100%; max-width: 760px; height: auto; border-radius: 14px; margin: 6px 0 14px; }
 @media (max-width: 520px) { .sp-registrierkasse { width: 96px; } .sp-anzeige .sp-kasse { font-size: 11px; } .sp-fort { order: 5; flex-basis: 100%; } .sp-level-bild { width: 120px; } .spiel.rahmen { padding: 10px; } }
 @media (prefers-reduced-motion: reduce) { .sp-walze.mit-bild.steht .sp-fenster { animation: none; } }
+.sp-walze { position: relative; }
+.sp-muenzen { position: absolute; left: 50%; top: 50%; width: 520px; max-width: 140%; transform: translate(-50%, -50%) scale(.3);
+  opacity: 0; pointer-events: none; z-index: 2; animation: sp-regen 1.8s ease-out .5s forwards; }
+@keyframes sp-regen { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(0); }
+  25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25) rotate(20deg); } }
+.sp-ehrung { display: flex; align-items: center; gap: 14px; margin: 10px 0 4px; }
+.sp-ehrung .sp-titel { margin: 0; }
+.sp-abzeichen { width: 96px; height: auto; flex: none; animation: sp-orden .6s ease-out; }
+@keyframes sp-orden { from { transform: scale(.4) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sp-muenzen { animation: none; opacity: .9; transform: translate(-50%, -50%) scale(.9); } .sp-abzeichen { animation: none; } }
