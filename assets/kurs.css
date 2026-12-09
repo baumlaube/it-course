@@ -842,3 +842,12 @@ details.lehrkraefte tr.offen td:nth-child(3) { color: var(--muted); }
 h2.gruppe { margin: 26px 0 10px; font-size: 22px; color: var(--tf, var(--accent)); }
 .bereich .modul-nr { display: block; font-size: 13px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 .bereich .modulnamen { font-size: 14px; color: var(--muted); }
+
+/* Merkblatt als eigener Download-Block (Geld und Buchführung) */
+.merkblatt-block { display: grid; grid-template-columns: 190px 1fr; gap: 22px; align-items: start; border-top: 6px solid var(--tf, var(--accent)); }
+.merkblatt-block h2 { margin-top: 0; color: var(--tf, var(--accent)); }
+.mb-vorschau img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.3); transform: rotate(-2deg); transition: transform .2s; background: #fff; }
+.mb-vorschau:hover img, .mb-vorschau:focus img { transform: rotate(0) scale(1.03); }
+.merkblatt-block ul { margin: 6px 0 10px; }
+@media (max-width: 560px) { .merkblatt-block { grid-template-columns: 1fr; } .mb-vorschau { width: 160px; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .mb-vorschau img { transform: none; transition: none; } }
