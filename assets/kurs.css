@@ -691,5 +691,14 @@ details.hilfe li { margin: 4px 0; }
 details.lehrkraefte { margin-top: 36px; }
 details.lehrkraefte > summary { cursor: pointer; font-weight: 700; color: var(--muted); }
 details.lehrkraefte .geplant { color: var(--muted); }
-details.lehrkraefte .offen { color: #b45309; font-weight: 700; }
-details.lehrkraefte tr.luecke td:nth-child(2) { color: var(--muted); }
+details.lehrkraefte td.stand { font-weight: 800; text-align: center; width: 1.5em; }
+details.lehrkraefte tr.geübt td.stand { color: var(--basis); }
+details.lehrkraefte tr.angerissen td.stand { color: #b45309; }
+details.lehrkraefte tr.offen td:nth-child(3) { color: var(--muted); }
+.lp-reiter > input { position: absolute; opacity: 0; pointer-events: none; }
+.lp-reiter > label { display: inline-block; padding: 8px 16px; margin: 6px 4px 0 0; border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 10px 10px 0 0; cursor: pointer; font-weight: 700; color: var(--muted); background: var(--surface-2); }
+.lp-reiter > input:checked + label { background: var(--surface); color: var(--text); box-shadow: inset 0 3px 0 var(--tf, var(--accent)); }
+.lp-reiter > input:focus-visible + label { outline: 2px solid var(--accent); }
+.lp-panels { border: 1px solid var(--line); border-radius: 0 10px 10px 10px; padding: 4px 14px 10px; }
+.lp-panel { display: none; }
