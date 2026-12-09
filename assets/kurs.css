@@ -688,3 +688,8 @@ details.hilfe li { margin: 4px 0; }
 .schritt .fehler { font-size: 15px; color: var(--muted); }
 
 .bereich .werkzeuge { margin: 0; }
+details.lehrkraefte { margin-top: 36px; }
+details.lehrkraefte > summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+details.lehrkraefte .geplant { color: var(--muted); }
+details.lehrkraefte .offen { color: #b45309; font-weight: 700; }
+details.lehrkraefte tr.luecke td:nth-child(2) { color: var(--muted); }
