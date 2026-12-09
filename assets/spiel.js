@@ -77,7 +77,7 @@
       s.frage = f;
       s.zuletzt = [f.q].concat(s.zuletzt).slice(0, 8);
       const idx = f.fest ? f.options.map((_, i) => i) : mix(f.options.map((_, i) => i));
-      el.innerHTML = kopf() + `<div class="sp-karte">${f.nochmal ? `<p class="sp-nochmal">🔁 ${T("Diese Frage hattest du falsch. Noch ein Versuch:")}</p>` : ""}<p class="sp-frage">${f.q}</p><div class="sp-antworten">${
+      el.innerHTML = kopf() + `<div class="sp-karte">${f.nochmal ? `<p class="sp-nochmal">🔁 ${T("Diese Frage hattest du falsch. Noch ein Versuch:")}</p>` : ""}<div class="sp-frage">${f.q}</div><div class="sp-antworten">${
         idx.map((i) => `<button type="button" class="choice" data-i="${i}">${f.options[i]}</button>`).join("")}</div>
         <div class="sp-rueck" aria-live="polite"></div></div>`;
       el.querySelectorAll(".sp-antworten .choice").forEach((b) => b.addEventListener("click", () => antwort(+b.dataset.i, b)));

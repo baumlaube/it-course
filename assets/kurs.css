@@ -813,3 +813,5 @@ details.lehrkraefte tr.offen td:nth-child(3) { color: var(--muted); }
 @keyframes sp-orden { from { transform: scale(.4) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sp-muenzen { animation: none; opacity: .9; transform: translate(-50%, -50%) scale(.9); } .sp-abzeichen { animation: none; } }
 .sp-nochmal { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #e0a100; }
+.sp-faelle { margin: 8px 0; padding-inline-start: 22px; font-weight: 400; }
+.sp-faelle li { margin: 3px 0; }
