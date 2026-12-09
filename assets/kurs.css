@@ -180,6 +180,8 @@ kbd {
 :root[data-theme="dark"] .btn { color: #0d1520; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #0d1520; } }
 .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
+:root[data-theme="dark"] .btn.secondary { color: var(--text); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.secondary { color: var(--text); } }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
@@ -636,3 +638,53 @@ a.mod:hover, a.mod:focus-visible { transform: translateY(-2px); border-color: va
 .paket-legende { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .dl.anleitung { grid-template-columns: 1fr; }
 .dl.anleitung .ico { background: #c62828; }
+
+/* ---------- Gestaltungsaufgaben (Dokumentgestaltung, assets/gestaltung.js) ---------- */
+.werkzeuge { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 0; }
+.werkzeuge .t { font-weight: 700; color: var(--muted); font-size: 14px; margin-inline-end: 4px; }
+.chip.werkzeug { background: var(--surface); border: 1px solid var(--line); color: var(--tf, var(--text)); }
+.hinweis { color: var(--muted); }
+.karte-druck { display: grid; gap: 18px; align-items: center; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.karte-druck img { width: 100%; height: auto; border-radius: 4px; }
+.karte-druck ul { margin: 0; padding-inline-start: 20px; }
+.karte-druck li { margin: 6px 0; }
+@media (max-width: 720px) { .karte-druck { grid-template-columns: 1fr; } }
+.versionen { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 14px 0; }
+.version { margin: 0; }
+.version img { width: 100%; height: auto; border-radius: 4px; box-shadow: var(--shadow); }
+.version figcaption { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.version figcaption strong { display: block; color: var(--text); font-size: 17px; }
+.sprueche { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); margin: 10px 0 18px; }
+.spruch { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.spruch .verse { margin: 0; font-family: "Liberation Serif", "Noto Serif", Georgia, serif; font-size: 17px; line-height: 1.45; flex: 1; }
+.spruch .quelle { margin: 0; font-size: 14px; color: var(--muted); }
+.spruch .erklaerung { margin: 0; font-size: 13.5px; color: var(--muted); }
+.spruch .erklaerung::before { content: "📖 "; }
+.spruch .btn { align-self: flex-start; padding: 6px 14px; }
+.btn.ok { background: var(--basis); color: #fff; border-color: var(--basis); }
+.baukasten { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); padding: 14px; border-radius: 12px; background: var(--surface-2); margin: 10px 0; }
+.baukasten label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.baukasten select { font: inherit; font-size: 16px; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.baukasten .auftrag { grid-column: 1 / -1; margin: 4px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--surface); border: 1px dashed var(--line); font-size: 16px; }
+.baukasten .btn { grid-column: 1 / -1; justify-self: start; }
+.tipps { padding-inline-start: 20px; }
+.tipps li { margin: 5px 0; }
+.kursbilder { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); margin: 10px 0; }
+.kursbilder a { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 12px; border: 2px solid var(--line); text-decoration: none; color: var(--text); background: #fff; }
+.kursbilder a:hover { border-color: var(--accent); }
+.kursbilder img { width: 96px; height: auto; flex: none; }
+.kursbilder small { display: block; color: #555; }
+.kursbilder strong { color: #111; }
+.schritte { display: grid; gap: 12px; margin-top: 12px; }
+.schritt { padding: 12px 16px; border: 1px solid var(--line); border-inline-start: 5px solid var(--tf, var(--accent)); border-radius: 12px; }
+.schritt h3 { margin: 0 0 6px; font-size: 19px; display: flex; gap: 10px; align-items: center; }
+.schritt .nr { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); font-size: 15px; flex: none; }
+.schritt > p { margin: 4px 0; }
+details.hilfe { margin: 8px 0 0; }
+details.hilfe > summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: 4px 0; }
+details.hilfe > summary::before { content: "💡 "; }
+details.hilfe ol, details.hilfe ul { margin: 6px 0; padding-inline-start: 22px; }
+details.hilfe li { margin: 4px 0; }
+.schritt .fehler { font-size: 15px; color: var(--muted); }
+h2.abschnitt { margin: 28px 0 4px; font-size: 22px; display: flex; gap: 10px; align-items: center; }
+.bereich .werkzeuge { margin: 0; }
