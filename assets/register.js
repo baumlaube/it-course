@@ -33,7 +33,7 @@
     const done = new Set((saved.done || []).filter((id) => wait.has(id)));
     panels.forEach((p) => { if (!wait.has(p.id)) done.add(p.id); });
     let reached = opts.offen ? panels.length - 1 : Math.min(Math.max(saved.reached || 0, 0), panels.length - 1);   // weitester Reiter
-    let cur = reached;
+    let cur = opts.offen ? 0 : reached;
 
     const save = () => opts.offen || store.set(key, JSON.stringify({ reached, done: [...done].filter((id) => wait.has(id)) }));
 
@@ -97,7 +97,7 @@
         const locked = i > reached;
         t.b.disabled = locked;
         t.b.classList.toggle("locked", locked);
-        t.b.classList.toggle("passed", i < reached);
+        t.b.classList.toggle("passed", !opts.offen && i < reached);
         t.b.classList.toggle("active", i === cur);
         t.b.setAttribute("aria-selected", i === cur ? "true" : "false");
         t.b.tabIndex = i === cur ? 0 : -1;
@@ -127,6 +127,24 @@
       done.add(id);
       save();
       refresh();
+    });
+
+    // Offene Reiter (Üben): Ampel an der Nummer. Grün = mind. 80 % beim ersten Versuch richtig, gelb = mind. 50 %,
+    // rot = weniger (meist nur durchgeklickt). Gelber Ring = angefangen. So sieht die Lehrkraft im Vorbeigehen den Stand.
+    if (opts.offen) tabs.forEach((t) => {
+      const ampel = () => {
+        const fragen = [...t.p.querySelectorAll(".choices")];
+        const fertig = fragen.filter((c) => [...c.querySelectorAll(".choice")].every((b) => b.disabled));
+        const richtig = fertig.filter((c) => !c.querySelector(".choice.wrong")).length;
+        const quote = fragen.length ? richtig / fragen.length : 0;
+        const stufe = !fertig.length ? "" : fertig.length < fragen.length ? "laeuft"
+          : quote >= 0.8 ? "gruen" : quote >= 0.5 ? "gelb" : "rot";
+        ["laeuft", "gruen", "gelb", "rot"].forEach((x) => t.b.classList.toggle("amp-" + x, x === stufe));
+        const name = t.b.querySelector(".reg-label").textContent.trim();
+        t.b.title = name + (stufe && stufe !== "laeuft" ? ` – ${richtig} von ${fragen.length} richtig` : stufe ? " – angefangen" : "");
+      };
+      new MutationObserver(ampel).observe(t.p, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "disabled"] });
+      ampel();
     });
 
     // Automatisch erkannte Schritte beobachten
