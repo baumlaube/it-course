@@ -3,7 +3,7 @@
    „Weiter“ erscheint sofort – außer bei Schritten mit data-wait: dort erst, wenn die Seite
    Register.done("id") meldet (Vorhersage gewählt, alle Stufen geschafft, Kurz-Check richtig …).
    Erreichte Reiter kann man jederzeit wieder anklicken. Der Stand bleibt im Browser gespeichert.
-   Nur der Lernblock ist gesperrt – der Übungsblock darunter ist immer offen (Kioskmodus: nach einem Neustart
+   Mit opts.offen (Übungsreiter) ist nichts gesperrt. Nur der Lernblock ist gesperrt – der Übungsblock darunter ist immer offen (Kioskmodus: nach einem Neustart
    soll niemand erst alle Lernschritte wiederholen müssen, um weiterzuüben).
    Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function () {
@@ -12,7 +12,8 @@
 
   /**
    * box: Element mit den Schritt-Abschnitten (section.card) als Kindern
-   * opts: { key: Speicher-Schlüssel, after: id des Abschnitts nach dem letzten Schritt, nr: Lektionsnummer, z. B. "9.3" }
+   * opts: { key: Speicher-Schlüssel, after: id des Abschnitts nach dem letzten Schritt, nr: Lektionsnummer, z. B. "9.3",
+   *         offen: true = alle Reiter frei anklickbar, nichts gesperrt, nichts gespeichert (Übungsreiter) }
    */
   function Register(box, opts = {}) {
     const store = window.Kurs.store;
@@ -28,12 +29,13 @@
       && [...p.querySelectorAll(".training")].every((t) => t.classList.contains("fertig"));
     let saved = {};
     try { saved = JSON.parse(store.get(key) || "{}"); } catch (e) { saved = {}; }
+    if (opts.offen) { auto.clear(); wait.clear(); saved = {}; }
     const done = new Set((saved.done || []).filter((id) => wait.has(id)));
     panels.forEach((p) => { if (!wait.has(p.id)) done.add(p.id); });
-    let reached = Math.min(Math.max(saved.reached || 0, 0), panels.length - 1);   // weitester Reiter
+    let reached = opts.offen ? panels.length - 1 : Math.min(Math.max(saved.reached || 0, 0), panels.length - 1);   // weitester Reiter
     let cur = reached;
 
-    const save = () => store.set(key, JSON.stringify({ reached, done: [...done].filter((id) => wait.has(id)) }));
+    const save = () => opts.offen || store.set(key, JSON.stringify({ reached, done: [...done].filter((id) => wait.has(id)) }));
 
     const bar = document.createElement("div");
     bar.className = "reg-tabs";
@@ -64,7 +66,7 @@
       const nb = document.createElement("button");
       nb.type = "button";
       nb.className = "btn";
-      nb.textContent = last ? (opts.weiterText ? T(opts.weiterText) : T("Weiter zum Üben ↓")) : T("Weiter →");
+      nb.textContent = last ? (opts.weiterText ? T(opts.weiterText) : T("Weiter zum Üben ↓")) : opts.offen ? T("Nächste Übung →") : T("Weiter →");
       nb.addEventListener("click", () => {
         if (last) {
           const after = opts.after && document.getElementById(opts.after);
@@ -76,7 +78,7 @@
         show(i + 1, true);
       });
       nav.appendChild(nb);
-      p.appendChild(nav);
+      if (!(opts.offen && last)) p.appendChild(nav);   // offene Reiter: nach der letzten Übung kein Knopf
       return { b, nav, p };
     });
     bar.append(...tabs.map((t) => t.b));
