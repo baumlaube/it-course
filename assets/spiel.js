@@ -29,7 +29,7 @@
     let s;
 
     function neu() {
-      s = { lv: 0, richtig: 0, falsch: 0, praemie: 0, kasse: 0, serie: 0, imLevel: 0, stapel: [], frage: null };
+      s = { lv: 0, richtig: 0, falsch: 0, praemie: 0, kasse: 0, serie: 0, imLevel: 0, stapel: [], frage: null, zuletzt: [] };
       levelStart();
     }
 
@@ -44,7 +44,13 @@
 
     function ziehe() {
       const L = o.level[s.lv];
-      if (typeof L.fragen === "function") return s.stapel.length && s.stapel[0].wieder <= 0 ? s.stapel.shift() : L.fragen();
+      if (typeof L.fragen === "function") {
+        if (s.stapel.length && s.stapel[0].wieder <= 0) return s.stapel.shift();
+        // Erzeugte Fragen: keine, die unter den letzten acht schon dran war
+        let f = L.fragen();
+        for (let n = 0; n < 20 && s.zuletzt.includes(f.q); n++) f = L.fragen();
+        return f;
+      }
       if (!s.stapel.length) s.stapel = mix(L.fragen);
       return s.stapel.shift();
     }
@@ -69,8 +75,9 @@
     function naechste() {
       const f = ziehe();
       s.frage = f;
+      s.zuletzt = [f.q].concat(s.zuletzt).slice(0, 8);
       const idx = f.fest ? f.options.map((_, i) => i) : mix(f.options.map((_, i) => i));
-      el.innerHTML = kopf() + `<div class="sp-karte"><p class="sp-frage">${f.q}</p><div class="sp-antworten">${
+      el.innerHTML = kopf() + `<div class="sp-karte">${f.nochmal ? `<p class="sp-nochmal">🔁 ${T("Diese Frage hattest du falsch. Noch ein Versuch:")}</p>` : ""}<p class="sp-frage">${f.q}</p><div class="sp-antworten">${
         idx.map((i) => `<button type="button" class="choice" data-i="${i}">${f.options[i]}</button>`).join("")}</div>
         <div class="sp-rueck" aria-live="polite"></div></div>`;
       el.querySelectorAll(".sp-antworten .choice").forEach((b) => b.addEventListener("click", () => antwort(+b.dataset.i, b)));
@@ -93,7 +100,7 @@
         knopf.classList.add("wrong");
         s.falsch++; s.serie = 0; s.kasse -= o.betrag;
         // Die Frage kommt später im Level noch einmal (nach 3–5 anderen)
-        const wieder = Object.assign({}, f, { wieder: 3 + Math.floor(Math.random() * 3) });
+        const wieder = Object.assign({}, f, { wieder: 3 + Math.floor(Math.random() * 3), nochmal: true });
         if (typeof o.level[s.lv].fragen === "function") s.stapel.push(wieder);
         else s.stapel.splice(Math.min(s.stapel.length, wieder.wieder), 0, wieder);
       }
