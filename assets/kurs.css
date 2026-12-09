@@ -733,3 +733,39 @@ details.lehrkraefte tr.offen td:nth-child(3) { color: var(--muted); }
 .reg-tab.amp-rot .reg-no { background: #c62828; color: #fff; }
 .ampel-legende { font-size: 15px; color: var(--muted); }
 .ampel-legende i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -1px; margin: 0 3px 0 8px; }
+
+/* Übungsspiel (spiel.js): Kasse, Level, Serie, Spielautomat */
+.spiel { max-width: 760px; }
+.sp-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 2px solid var(--line); font-weight: 800; }
+.sp-lv { color: var(--tf, var(--accent)); }
+.sp-fort { display: inline-flex; gap: 4px; flex: 1 1 120px; }
+.sp-fort i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); }
+.sp-fort i.an { background: var(--basis); border-color: var(--basis); }
+.sp-serie { color: var(--muted); }
+.sp-serie.heiss { color: #e06000; }
+.sp-kasse { margin-inline-start: auto; font-size: 22px; font-variant-numeric: tabular-nums; color: var(--basis); }
+.sp-kasse.minus { color: #c62828; }
+.sp-karte { margin-top: 10px; padding: 16px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); }
+.sp-karte h3 { margin: 0 0 6px; font-size: 24px; color: var(--tf, var(--accent)); }
+.sp-level-nr { margin: 0; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.sp-frage { font-size: 19px; font-weight: 700; margin: 0 0 12px; }
+.sp-antworten { display: grid; gap: 8px; }
+.sp-antworten .choice { text-align: start; }
+.sp-titel { font-size: 26px; font-weight: 900; color: var(--tf, var(--accent)); margin: 10px 0 4px; }
+.sp-klein { color: var(--muted); font-size: 15px; }
+.sp-feier { border-color: var(--tf, var(--accent)); }
+.sp-walze { margin: 12px 0 4px; text-align: center; }
+.sp-fenster { display: inline-block; min-width: 230px; padding: 10px 18px; border-radius: 12px; border: 4px solid #e0a100;
+  background: #1b1b1b; box-shadow: inset 0 6px 12px rgba(0,0,0,.6); overflow: hidden; }
+.sp-band { display: block; font-size: 26px; font-weight: 900; color: #ffd54a; letter-spacing: .03em; white-space: nowrap; }
+.sp-walze.dreht .sp-band { filter: blur(1px); }
+.sp-walze.steht .sp-fenster { animation: sp-blink .5s ease 2; }
+.sp-walze.jackpot .sp-fenster { border-color: #c62828; }
+.sp-walze.jackpot .sp-band { font-size: 32px; color: #ff5252; }
+.sp-plus { margin: 6px 0 0; font-size: 17px; }
+@keyframes sp-blink { 50% { box-shadow: 0 0 0 6px rgba(224,161,0,.45), inset 0 6px 12px rgba(0,0,0,.6); } }
+.sp-guv { border-collapse: collapse; margin: 6px 0; font-size: 17px; }
+.sp-guv td { padding: 3px 10px; }
+.sp-guv td:last-child { text-align: end; font-variant-numeric: tabular-nums; font-weight: 700; }
+.sp-guv tr.summe td { border-top: 2px solid var(--text); font-weight: 900; }
+@media (prefers-reduced-motion: reduce) { .sp-walze.steht .sp-fenster { animation: none; } }
