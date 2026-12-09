@@ -58,10 +58,17 @@
 
     function kopf() {
       const punkte = Array.from({ length: o.ziel }, (_, i) => `<i class="${i < s.imLevel ? "an" : ""}"></i>`).join("");
+      const imZiel = s.lv >= o.level.length;
+      const schild = imZiel ? `<span class="sp-schild"><b>🏁</b><span>${T("Ziel")}</span></span>`
+        : `<span class="sp-schild"><small>${T("Level")}</small><b>${s.lv + 1}</b><span>/${o.level.length}</span></span>`;
       return `<div class="sp-kopf">
-        <span class="sp-lv">${s.lv < o.level.length ? T("Level") + " " + (s.lv + 1) + "/" + o.level.length : "🏁 " + T("Ziel")}</span>
-        <span class="sp-fort" role="img" aria-label="${s.imLevel} ${T("von")} ${o.ziel}">${punkte}</span>
-        <span class="sp-serie${s.serie >= 3 ? " heiss" : ""}" title="${T("richtige in Folge")}">🔥 ${s.serie}</span>
+        <div class="sp-status">
+          <div class="sp-zeile">${schild}<span class="sp-lvname">${imZiel ? T("Alle Level geschafft") : esc(o.level[s.lv].titel)}</span></div>
+          <div class="sp-zeile">
+            <span class="sp-fort" role="img" aria-label="${s.imLevel} ${T("von")} ${o.ziel}">${punkte}</span>
+            <span class="sp-serie${s.serie >= 3 ? " heiss" : ""}" title="${T("richtige in Folge")}">🔥 ${s.serie}</span>
+          </div>
+        </div>
         ${B.kasse
           ? `<span class="sp-registrierkasse" style="${lage(F.kasse)}"><img src="${B.kasse}" alt=""><span class="sp-anzeige"><b class="sp-kasse${s.kasse < 0 ? " minus" : ""}">${geld(s.kasse)}</b></span></span>`
           : `<span class="sp-kasse${s.kasse < 0 ? " minus" : ""}">${geld(s.kasse)}</span>`}

@@ -818,3 +818,22 @@ details.lehrkraefte tr.offen td:nth-child(3) { color: var(--muted); }
 .sp-banner { display: block; width: 100%; height: 140px; object-fit: cover; object-position: 60% 30%; border-radius: 10px; margin: 0 0 12px; }
 @media (max-width: 520px) { .sp-banner { height: 110px; object-position: 62% 30%; } }
 .bildnachweis { margin: 6px 0 0; font-size: 13px; color: var(--muted); text-align: end; }
+/* Spielleiste links: Messingschild mit Level, Levelname, Münzen für den Fortschritt, Serie als Plakette */
+.sp-status { display: grid; gap: 14px; flex: 1 1 220px; min-width: 0; }
+.sp-zeile { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sp-schild { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 12px 5px; border-radius: 8px; color: #1e2a3a;
+  background: linear-gradient(180deg, #f6dc8a, #c9952f); box-shadow: inset 0 1px 0 #fff4c8, 0 2px 0 #7a5a17; font-weight: 900; }
+.sp-schild small { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.sp-schild b { font-size: 34px; line-height: 1; }
+.sp-schild span { font-size: 17px; opacity: .75; }
+.sp-lvname { font-size: 21px; font-weight: 800; color: var(--text); min-width: 0; }
+.spiel.rahmen .sp-lvname { color: #f3e6c4; }
+.sp-fort { flex: 0 1 auto; gap: 5px; }
+.sp-fort i { width: 20px; height: 20px; }
+.sp-fort i.an { background: radial-gradient(circle at 35% 35%, #fff2b0, #e0a100 60%, #a8740a); border-color: #a8740a; }
+.sp-serie { display: inline-flex; align-items: center; gap: 4px; padding: 3px 12px; border-radius: 999px; font-size: 18px;
+  border: 2px solid currentColor; }
+.spiel.rahmen .sp-serie { color: #9aa6b8; }
+.spiel.rahmen .sp-serie.heiss { color: #ff9a45; background: rgba(255,154,69,.12); }
+@media (max-width: 520px) { .sp-fort { order: 0; flex-basis: auto; } .sp-fort i { width: 14px; height: 14px; } .sp-lvname { font-size: 16px; } .sp-schild b { font-size: 26px; } }
+@media (max-width: 520px) { .sp-kopf { flex-wrap: nowrap; align-items: center; padding: 8px 10px; gap: 8px; } .sp-status { flex: 1 1 0; gap: 8px; } .sp-registrierkasse { width: 88px; } }
