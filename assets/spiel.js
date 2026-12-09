@@ -18,9 +18,13 @@
    *  praemien: { 3: 1, 5: 2, 8: 3, 10: 5 } (Vielfache von betrag), begriffe: [...], jackpot: "JACKPOT!"
    *  titel: [[ab, "Name"], …] aufsteigend, abrechnung(r) → HTML (optional)
    *  q.fest: Antworten nicht mischen (feste Kategorien, aufsteigende Zahlen)
+   *  bilder (optional): { kasse, automat, level: [url je Level] }; fenster: { kasse: [links, oben, breite, höhe] in %, automat: […] }
+   *    – die Kasse zeigt den Kassenstand in ihrer Anzeige, der Automat die Walze in seinem Fenster
    */
   function Spiel(el, opts) {
     const o = Object.assign({ betrag: 10, ziel: 10, praemien: { 3: 1, 5: 2, 8: 3, 10: 5 }, jackpot: "JACKPOT!" }, opts);
+    const B = o.bilder || {}, F = o.fenster || {};
+    const lage = (f) => (f ? `--l:${f[0]}%;--t:${f[1]}%;--w:${f[2]}%;--h:${f[3]}%` : "");
     const geld = o.geld || ((x) => (x < 0 ? "−" : "") + Math.abs(x).toLocaleString("de-DE") + " €");
     let s;
 
@@ -33,7 +37,8 @@
       const L = o.level[s.lv];
       s.imLevel = 0; s.serie = 0;
       s.stapel = typeof L.fragen === "function" ? [] : mix(L.fragen);
-      zeigeKarte(`<p class="sp-level-nr">${T("Level")} ${s.lv + 1}</p><h3>${esc(L.titel)}</h3><p>${L.satz || ""}</p>`,
+      const bild = B.level && B.level[s.lv] ? `<img class="sp-level-bild" src="${B.level[s.lv]}" alt="">` : "";
+      zeigeKarte(`<div class="sp-level">${bild}<div><p class="sp-level-nr">${T("Level")} ${s.lv + 1}</p><h3>${esc(L.titel)}</h3><p>${L.satz || ""}</p></div></div>`,
         s.lv === 0 ? T("Los geht's") : T("Weiter zu Level") + " " + (s.lv + 1), naechste, s.lv > 0);
     }
 
@@ -50,7 +55,9 @@
         <span class="sp-lv">${T("Level")} ${s.lv + 1}/${o.level.length}</span>
         <span class="sp-fort" role="img" aria-label="${s.imLevel} ${T("von")} ${o.ziel}">${punkte}</span>
         <span class="sp-serie${s.serie >= 3 ? " heiss" : ""}" title="${T("richtige in Folge")}">🔥 ${s.serie}</span>
-        <span class="sp-kasse${s.kasse < 0 ? " minus" : ""}">${geld(s.kasse)}</span>
+        ${B.kasse
+          ? `<span class="sp-registrierkasse" style="${lage(F.kasse)}"><img src="${B.kasse}" alt=""><span class="sp-anzeige"><b class="sp-kasse${s.kasse < 0 ? " minus" : ""}">${geld(s.kasse)}</b></span></span>`
+          : `<span class="sp-kasse${s.kasse < 0 ? " minus" : ""}">${geld(s.kasse)}</span>`}
       </div>`;
     }
 
@@ -111,8 +118,9 @@
     function walze(serie, praemie) {
       const jackpot = serie >= 10;
       const wort = jackpot ? o.jackpot : o.begriffe[Math.floor(Math.random() * o.begriffe.length)];
-      return `<div class="sp-walze${jackpot ? " jackpot" : ""}" role="status">
-        <div class="sp-fenster"><span class="sp-band" data-wort="${esc(wort)}">${esc(wort)}</span></div>
+      const fenster = `<div class="sp-fenster"><span class="sp-band" data-wort="${esc(wort)}">${esc(wort)}</span></div>`;
+      return `<div class="sp-walze${jackpot ? " jackpot" : ""}${B.automat ? " mit-bild" : ""}" role="status">
+        ${B.automat ? `<div class="sp-automat" style="${lage(F.automat)}"><img src="${B.automat}" alt="">${fenster}</div>` : fenster}
         <p class="sp-plus">${serie} ${T("richtige in Folge")}: <b>+${geld(praemie)} ${T("Prämie")}</b></p></div>`;
     }
 
