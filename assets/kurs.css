@@ -454,9 +454,31 @@ details.woerter td { text-align: start; }
 .pfad + .hero { padding-top: 10px !important; }
 
 /* Tastschreiben: Ziele und Auswertung der 10-Minuten-Abschrift */
-table.ziele { border-collapse: collapse; margin-top: 10px; min-width: min(100%, 420px); }
-table.ziele th, table.ziele td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: start; }
-table.ziele td { font-variant-numeric: tabular-nums; font-weight: 700; }
+/* Ziele als Notizzettel (Tastschreiben) */
+.notizzettel { --nz-papier: #fff6b8; --nz-linie: #e6d77a; --nz-text: #3b3413; --nz-band: rgba(255,255,255,.55);
+  position: relative; max-width: 440px; margin: 18px auto 8px; padding: 26px 26px 18px;
+  background: var(--nz-papier); color: var(--nz-text);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--nz-linie) 31px 32px);
+  background-position: 0 14px; transform: rotate(-1.2deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 22px -8px rgba(0,0,0,.28); border-radius: 2px 2px 14px 2px; }
+.notizzettel::before { content: ""; position: absolute; top: -11px; left: 50%; width: 110px; height: 24px;
+  transform: translateX(-50%) rotate(2deg); background: var(--nz-band); border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.notizzettel p { margin: 0; line-height: 32px; }
+.notizzettel .nz-kopf { font-weight: 700; }
+.notizzettel .nz-liste { list-style: none; margin: 0; padding: 0; }
+.notizzettel .nz-liste li { display: grid; grid-template-columns: 5.2em 1fr auto; gap: 0 10px; align-items: baseline;
+  line-height: 32px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.notizzettel b { font-size: 1.15em; }
+.notizzettel small { opacity: .75; text-align: end; }
+.notizzettel .nz-fuss { font-style: italic; }
+@media (max-width: 520px) {
+  .notizzettel { padding: 24px 18px 14px; }
+  .notizzettel .nz-liste li { grid-template-columns: 5.2em 1fr; }
+  .notizzettel .nz-liste small { grid-column: 2; text-align: start; }
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .notizzettel { --nz-papier: #574c1f; --nz-linie: #6b5f2e; --nz-text: #fbf3c8; --nz-band: rgba(255,255,255,.18); } }
+:root[data-theme="dark"] .notizzettel { --nz-papier: #574c1f; --nz-linie: #6b5f2e; --nz-text: #fbf3c8; --nz-band: rgba(255,255,255,.18); }
 .lektionen img.bild { padding: 0; grid-row: 1 / span 3; }
 .abschrift-einzeln, .abschrift-kopf { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; margin: 14px 0; }
 .abschrift-einzeln label, .abschrift-kopf label { display: grid; gap: 4px; font-weight: 600; font-size: 15px; }
