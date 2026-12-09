@@ -702,3 +702,11 @@ details.lehrkraefte tr.offen td:nth-child(3) { color: var(--muted); }
 .lp-reiter > input:focus-visible + label { outline: 2px solid var(--accent); }
 .lp-panels { border: 1px solid var(--line); border-radius: 0 10px 10px 10px; padding: 4px 14px 10px; }
 .lp-panel { display: none; }
+.bereiche > .bereich.breit { grid-column: 1 / -1; }
+.werkzeuge .stufe { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+  color: #fff; background: var(--st, var(--basis)); margin-inline-end: 2px; }
+.werkzeuge .stufe.s1 { --st: var(--basis); } .werkzeuge .stufe.s2 { --st: var(--plus); }
+.werkzeuge .stufe.s3 { --st: var(--expedition); } .werkzeuge .stufe.s4 { --st: var(--mehr); }
+:root[data-theme="dark"] .werkzeuge .stufe { color: #111; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .werkzeuge .stufe { color: #111; } }
+.bereich.geplant .werkzeuge .stufe { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--line); }
