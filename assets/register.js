@@ -92,6 +92,43 @@
     box.prepend(bar);
     box.classList.add("register");
 
+    // Übungsblock (opts.after) erst nach dem Kurz-Check offen – sonst weichen Schüler nach unten aus.
+    // Nur mit opts.sperre (Seriendruck, Lehrkraft 16.12.2026; Vorbild Calc-Kurs). „Trotzdem öffnen“ geht immer,
+    // färbt den Block aber in Warnfarbe: Die Lehrkraft sieht es vom Pult aus. Die Freischaltung hat einen eigenen
+    // Speicher, „Lernblock neu starten“ löscht sie nicht.
+    const ueben = opts.sperre && wait.has("check") && opts.after ? document.getElementById(opts.after) : null;
+    const freiKey = "ueben-frei:" + (opts.key || location.pathname);
+    const trotzKey = "ueben-trotzdem:" + (opts.key || location.pathname);
+    const istFrei = () => store.get(freiKey) === "1";
+    function uebenZeigen() {
+      if (!ueben) return;
+      if (done.has("check") && !istFrei()) { store.set(freiKey, "1"); store.set(trotzKey, ""); }
+      const frei = istFrei();
+      const trotz = !frei && store.get(trotzKey) === "1";
+      ueben.classList.toggle("ue-zu", !frei && !trotz);
+      ueben.classList.toggle("ue-warn", trotz);
+    }
+    if (ueben) {
+      const sperre = document.createElement("div");
+      sperre.className = "ue-sperre";
+      sperre.innerHTML = `<p class="ue-sperre-titel">🔒 ${T("Mach zuerst den Lernblock oben fertig.")}</p>` +
+        `<p>${T("Die Übungen gehen auf, sobald du den Kurz-Check geschafft hast.")}</p>` +
+        `<button type="button" class="btn secondary ue-trotzdem">${T("Trotzdem öffnen")}</button>`;
+      const warn = document.createElement("div");   // mit Knopf zurück: wer nur schauen wollte, klappt wieder zu
+      warn.className = "ue-warnung";
+      warn.innerHTML = `<span>⚠ ${T("Der Lernblock oben ist noch nicht fertig.")}</span>` +
+        `<button type="button" class="btn secondary ue-wieder-zu">${T("Wieder zuklappen")}</button>`;
+      warn.querySelector(".ue-wieder-zu").addEventListener("click", () => {
+        store.set(trotzKey, "");
+        uebenZeigen();
+        if (ueben.getBoundingClientRect().top < 0) ueben.scrollIntoView({ block: "start" });
+      });
+      const h2 = ueben.querySelector("h2");
+      if (h2) h2.after(sperre, warn); else ueben.prepend(sperre, warn);
+      sperre.querySelector(".ue-trotzdem").addEventListener("click", () => { store.set(trotzKey, "1"); uebenZeigen(); });
+      uebenZeigen();
+    }
+
     function refresh() {
       tabs.forEach((t, i) => {
         const locked = i > reached;
@@ -127,6 +164,7 @@
       done.add(id);
       save();
       refresh();
+      uebenZeigen();
     });
 
     // Offene Reiter (Üben): Ampel an der Nummer. Grün = mind. 80 % beim ersten Versuch richtig, gelb = mind. 50 %,

@@ -22,10 +22,10 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/kurs.css?v=e6eacf8051">
+<link rel="stylesheet" href="../../assets/kurs.css?v=e1e3c4e978">
 <script src="../../assets/i18n.js?v=b4b28bf439" data-page="kommunikation-seriendruck-02-bedingungen" data-langs="de"></script>
 <script src="../../assets/kurs.js?v=e63a3161b4"></script>
-<script src="../../assets/register.js?v=465807357d" defer></script>
+<script src="../../assets/register.js?v=2dc2d773ad" defer></script>
 <script src="../../assets/seriendruck.js?v=1eb93c9ccb" defer></script>
 </head>
 <body>
@@ -259,7 +259,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { q: "Du öffnest die Kursvorlage mit einem Doppelklick. Was passiert?", options: ["Die Vorlage selbst öffnet sich und wird beim Speichern überschrieben.", "Es entsteht ein neues Dokument. Die Vorlage bleibt, wie sie ist."], right: 1,
       why: "Eine .ott-Datei ist eine Vorlage. Daraus entsteht immer ein neues, unbenanntes Dokument." },
   ]);
-  new Register(document.getElementById("lernen"), { key: "sd-m2", after: "ueben", nr: "Seriendruck 2" });
+  new Register(document.getElementById("lernen"), { key: "sd-m2", after: "ueben", sperre: true, nr: "Seriendruck 2" });
 });
 </script>
 

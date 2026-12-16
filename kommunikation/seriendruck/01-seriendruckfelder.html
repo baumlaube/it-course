@@ -22,10 +22,10 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/kurs.css?v=e6eacf8051">
+<link rel="stylesheet" href="../../assets/kurs.css?v=e1e3c4e978">
 <script src="../../assets/i18n.js?v=b4b28bf439" data-page="kommunikation-seriendruck-01-seriendruckfelder" data-langs="de"></script>
 <script src="../../assets/kurs.js?v=e63a3161b4"></script>
-<script src="../../assets/register.js?v=465807357d" defer></script>
+<script src="../../assets/register.js?v=2dc2d773ad" defer></script>
 <script src="../../assets/seriendruck.js?v=1eb93c9ccb" defer></script>
 </head>
 <body>
@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { q: "Du willst alle Briefe in einer Datei abgeben. Wie geht das?", options: ["Datei › Drucken → Serienbrief → Ausgabe Datei als PDF", "Datei › Exportieren als PDF", "Sechsmal speichern"], right: 0,
       why: "Exportieren speichert nur das Hauptdokument mit einem Datensatz. Der Seriendruck macht alle Briefe." },
   ]);
-  new Register(document.getElementById("lernen"), { key: "sd-m1", after: "ueben", nr: "Seriendruck 1" });
+  new Register(document.getElementById("lernen"), { key: "sd-m1", after: "ueben", sperre: true, nr: "Seriendruck 1" });
 });
 </script>
 
