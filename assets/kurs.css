@@ -909,3 +909,7 @@ h2.gruppe { margin: 26px 0 10px; font-size: 22px; color: var(--tf, var(--accent)
 @media (max-width: 560px) { .sd-bogen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sd-frow { grid-template-columns: 1fr 1fr; } .sd-fkopf { display: none; } .sd-verkn-leer { display: none; } }
 .sd-etiketten .sd-dialog label { grid-template-columns: 9.5em 1fr; }
+
+/* Tabellenkalkulation: Calc-Lektionen einzeln */
+.calc-lektionen { columns: 2 16em; column-gap: 2em; padding-left: 1.2em; margin: .3em 0 1em; }
+.calc-lektionen li { margin: .15em 0; break-inside: avoid; }
