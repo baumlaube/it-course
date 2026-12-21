@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auswählen, Sortieren, Etiketten · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Auswählen, Sortieren, Etiketten: Seriendruck in LibreOffice Writer, Schritt für Schritt. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 10.">
+<link rel="canonical" href="https://it.herrseibert.de/kommunikation/seriendruck/04-auswaehlen-sortieren.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/kommunikation/seriendruck/04-auswaehlen-sortieren.html">
+<meta property="og:title" content="Auswählen, Sortieren, Etiketten · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Auswählen, Sortieren, Etiketten: Seriendruck in LibreOffice Writer, Schritt für Schritt. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 10.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=1206e02350">
+<script src="../../assets/i18n.js?v=b4b28bf439" data-page="kommunikation-seriendruck-04-auswaehlen-sortieren" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<script src="../../assets/register.js?v=2dc2d773ad" defer></script>
+<script src="../../assets/seriendruck.js?v=d94b0f5c6e" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Kommunikation</a></li><li><a href="index.html">Seriendruck</a></li><li aria-current="page">Modul 4: Auswählen, Sortieren, Etiketten</li></ol></nav>
+  <section class="hero bereichskopf t3">
+    <div>
+      <h1>Modul 4: Auswählen, Sortieren, Etiketten</h1>
+      <div class="meta"><span class="jg" role="img" aria-label="Klasse 10"><i>7</i><i>8</i><i>9</i><i class="an">10</i></span> <span class="chip">Vorwissen: <a href="03-grosse-datenquellen.html">Modul 3</a> · <a href="https://calc.herrseibert.de/wik/05-datenliste.html">Saubere Datenliste</a></span></div>
+      <p class="lead">Nicht jeder in der Liste soll Post bekommen. Du wählst in Calc genau die Richtigen aus, bringst die Liste in die passende Reihenfolge und druckst Adressen und Namensschilder auf Etiketten.</p>
+    </div>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">der Filter <small>die Filter</small></th><td>zeigt nur die Zeilen, die eine Bedingung erfüllen</td></tr><tr><th class="wort" lang="de">der Standardfilter</th><td>Filter in Calc mit Feldname, Bedingung und Wert – das Ergebnis kann in ein eigenes Blatt</td></tr><tr><th class="wort" lang="de">die Verknüpfung</th><td><b>UND</b>: beide Bedingungen müssen stimmen · <b>ODER</b>: eine reicht</td></tr><tr><th class="wort" lang="de">das Blatt <small>die Blätter</small></th><td>eine Tabelle in der Calc-Datei, unten als Reiter – Writer sieht jedes Blatt als eigene Tabelle</td></tr><tr><th class="wort" lang="de">sortieren</th><td>in eine Reihenfolge bringen: A bis Z oder kleine bis große Zahlen (aufsteigend)</td></tr><tr><th class="wort" lang="de">der Sortierschlüssel</th><td>die Spalte, nach der sortiert wird – Schlüssel 2 gilt, wenn Schlüssel 1 gleich ist</td></tr><tr><th class="wort" lang="de">das Etikett <small>die Etiketten</small></th><td>ein Aufkleber, viele davon auf einem Bogen</td></tr><tr><th class="wort" lang="de">der Rückruf <small>die Rückrufe</small></th><td>eine Firma holt ein Produkt zurück, weil es gefährlich sein kann</td></tr></tbody></table>
+  </details>
+
+  <div id="lernen">
+  <section class="card" id="start" data-tab="Start">
+    <h2><span class="step-no">1</span> Nur an die Richtigen</h2>
+    <p class="lead">Der Strom im Tarif Basis wird teurer. 426 von 1000 Kunden haben diesen Tarif. Nur sie dürfen den Brief bekommen.</p>
+    <p><strong>Überleg:</strong> Du verbindest Writer mit der ganzen Kundenliste und druckst. Wie viele Briefe kommen heraus?</p>
+    <div class="choices" id="vorhersage">
+      <button type="button" class="choice">426 – Writer weiß, wer gemeint ist</button>
+      <button type="button" class="choice">1000 – für jede Zeile einer</button>
+      <button type="button" class="choice">Keiner – Writer fragt erst nach</button>
+    </div>
+    <p class="fb" id="fb-vorhersage" aria-live="polite"></p>
+    <ul>
+      <li>Writer druckt <strong>jede Zeile</strong> der Tabelle, mit der er verbunden ist.</li>
+      <li>Darum wählst du <strong>vorher in Calc</strong> aus: Die Richtigen kommen in ein eigenes Blatt. Mit diesem Blatt verbindest du Writer.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="falle" data-tab="Ausblenden reicht nicht">
+    <h2><span class="step-no">2</span> Ausblenden reicht nicht</h2>
+    <p>In Calc kannst du Zeilen mit dem AutoFilter (die kleinen Pfeile in der Kopfzeile) ausblenden. Auf dem Bildschirm sieht die Liste dann richtig aus.</p>
+    <div class="rule">⚠ Ausgeblendet ist nicht gelöscht. Writer sieht <strong>alle</strong> Zeilen – auch die versteckten – und druckt allen einen Brief.</div>
+    <p>Wir haben es ausprobiert: 300 Kunden, 153 davon im Tarif Basis, die anderen ausgeblendet. Writer hat trotzdem 300 Zeilen gefunden.</p>
+    <p><strong>Überleg:</strong> Woran erkennst du in Calc, dass Zeilen nur ausgeblendet sind?</p>
+    <div class="choices" id="ausgeblendet">
+      <button type="button" class="choice">Die Zeilennummern links springen, zum Beispiel 2, 4, 9.</button>
+      <button type="button" class="choice">Die Zellen werden grau.</button>
+      <button type="button" class="choice">Gar nicht.</button>
+    </div>
+    <p class="fb" id="fb-ausgeblendet" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="standardfilter" data-tab="Standardfilter">
+    <h2><span class="step-no">3</span> Der Standardfilter</h2>
+    <p>Klick in die Liste. Dann <span class="menue">Daten › Weitere Filter › Standardfilter …</span>. Eine Bedingung hat drei Teile:</p>
+    <div class="rule"><strong>Feldname</strong> · <strong>Bedingung</strong> · <strong>Wert</strong> &nbsp;→&nbsp; Tarif · = · Basis</div>
+    <ul>
+      <li>Der Feldname ist die Überschrift der Spalte.</li>
+      <li>Groß und klein ist beim Standardfilter egal. Leerzeichen und Tippfehler aber nicht.</li>
+      <li><code>&lt;&gt;</code> heißt „ungleich“ – anders als in Writer (<code>!=</code>).</li>
+    </ul>
+    <p class="lead">Ausprobieren: Nur Kunden im Tarif Basis sollen ins Blatt Auswahl.</p>
+    <div id="filter-strom"></div>
+  </section>
+
+  <section class="card" id="und" data-tab="Zwei Bedingungen">
+    <h2><span class="step-no">4</span> Zwei Bedingungen: UND</h2>
+    <p>Rückruf: Betroffen sind nur <strong>Wasserkocher WK 20</strong> mit einer Seriennummer <strong>ab 52000</strong>.
+       Andere Geräte haben auch hohe Nummern. Eine Bedingung reicht darum nicht.</p>
+    <ul>
+      <li>In der zweiten Zeile wählst du links die <strong>Verknüpfung</strong>.</li>
+      <li><strong>UND</strong>: Beide Bedingungen müssen stimmen. <strong>ODER</strong>: Eine reicht.</li>
+      <li>„Ab 52000“ heißt: 52000 gehört dazu. Also <code>&gt;=</code>.</li>
+    </ul>
+    <div id="filter-rueckruf"></div>
+  </section>
+
+  <section class="card" id="auswahl" data-tab="Ins neue Blatt">
+    <h2><span class="step-no">5</span> Das Ergebnis in ein neues Blatt</h2>
+    <ol class="howto">
+      <li>Leg das Blatt an: unten auf das <strong>Plus</strong> neben dem Blattreiter klicken. Doppelklick auf den neuen Reiter, Name <strong>Auswahl</strong>. Zurück zum ersten Blatt.</li>
+      <li>Klick in die Liste. <span class="menue">Daten › Weitere Filter › Standardfilter …</span> › Bedingung eintragen.</li>
+      <li>Unten <strong>Optionen</strong> aufklappen. Häkchen bei <strong>Ergebnisse ausgeben nach</strong>, ins Feld <code>$Auswahl.$A$1</code> tippen › <span class="menue">OK</span>.</li>
+      <li>Im Blatt Auswahl stehen jetzt die Kopfzeile und nur die Richtigen. Speichern (Format beibehalten), Calc schließen.</li>
+      <li>In Writer: <span class="menue">Bearbeiten › Datenbank austauschen</span> › Datei aufklappen › Blatt <strong>Auswahl</strong> wählen › Festlegen.</li>
+    </ol>
+    <p class="note">Die ganze Liste bleibt im ersten Blatt, wie sie war. Du kannst jederzeit neu filtern.</p>
+  </section>
+
+  <section class="card" id="sortieren" data-tab="Sortieren">
+    <h2><span class="step-no">6</span> Sortieren</h2>
+    <p>Writer druckt in der Reihenfolge der Tabelle. Soll die Post geordnet sein, sortierst du vorher in Calc:
+       Klick in die Liste › <span class="menue">Daten › Sortieren …</span> › Sortierschlüssel wählen › OK.</p>
+    <ul>
+      <li><strong>Sortierschlüssel 1</strong> ist das Wichtigste. Schlüssel 2 zählt nur, wenn Schlüssel 1 gleich ist.</li>
+      <li>Calc lässt die Kopfzeile oben stehen.</li>
+    </ul>
+    <p class="lead">Die Einladungen zur U18-Wahl werden je Wahlraum verteilt. Im Stapel liegen sie nach dem Namen.</p>
+    <div id="sort-u18"></div>
+  </section>
+
+  <section class="card" id="etiketten" data-tab="Etiketten">
+    <h2><span class="step-no">7</span> Etiketten</h2>
+    <p>Adressen für Umschläge, Namensschilder, Karten: Writer setzt die Felder auf einen ganzen Bogen Etiketten – auf jedes Etikett der nächste Datensatz.</p>
+    <ol class="howto">
+      <li><span class="menue">Datei › Neu › Etiketten</span>. Register <strong>Etiketten</strong>: rechts Datenbank und Tabelle wählen.</li>
+      <li>Aufschrift bauen: Datenbankfeld wählen › auf den <strong>Pfeil</strong> klicken. Leerzeichen und <kbd>Enter</kbd> tippst du selbst.</li>
+      <li>Format: <strong>Bogen</strong>. Marke und Typ wie auf der Etikettenpackung. Auf normalem Papier: Vorauswahl lassen.</li>
+      <li>Register <strong>Zusätze</strong>: <strong>Ganze Seite</strong>. Willst du das Etikett danach gestalten: Häkchen bei <strong>Inhalte synchronisieren</strong>.</li>
+      <li><span class="menue">Neues Dokument</span>. Gestalte das erste Etikett, dann <span class="menue">Etiketten synchronisieren</span>.</li>
+      <li>Drucken wie ein Serienbrief: <span class="menue">Datei › Drucken</span> › Serienbrief drucken? <strong>Ja</strong>.</li>
+    </ol>
+    <p class="note">Steht auf allen Etiketten derselbe Name? Dann hast du bei „Serienbrief drucken?“ Nein geklickt.</p>
+  </section>
+
+  <section class="card" id="writer" data-tab="In Calc und Writer">
+    <h2><span class="step-no">8</span> Der ganze Weg</h2>
+    <ol class="howto">
+      <li>Calc: <span class="menue">Daten › Sortieren</span>, wenn die Reihenfolge zählt. Sortier vor dem Filtern – dann ist auch das Ergebnis sortiert.</li>
+      <li>Calc: Blatt <strong>Auswahl</strong> anlegen.</li>
+      <li>Calc: <span class="menue">Standardfilter</span> › Bedingung(en) › Optionen › Ergebnisse ausgeben nach <code>$Auswahl.$A$1</code>. Speichern, schließen.</li>
+      <li>Writer: Brief mit dem Blatt Auswahl verbinden – oder <span class="menue">Datei › Neu › Etiketten</span>.</li>
+      <li>Prüfen: Stimmt die Zahl der Briefe? Ist keiner dabei, der nichts bekommen darf?</li>
+    </ol>
+    <div class="dl anleitung"><a href="04-auswaehlen-sortieren-merkblatt.pdf" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">PDF</span><span><strong>Infoblatt Modul 4 mit Anleitung</strong><small>Öffne es in einem zweiten Fenster und geh beim Arbeiten Schritt für Schritt mit.</small></span></a></div>
+  </section>
+
+  <section class="card" id="check" data-tab="Kurz-Check">
+    <h2><span class="step-no">9</span> Kurz-Check</h2>
+    <div id="quiz4"></div>
+  </section>
+  </div>
+
+  <section class="card ueben-block t3" id="ueben">
+    <h2>Üben</h2>
+    <p>Lade zu jeder Übung alle Dateien herunter. Bei den Etiketten gibt es keine Vorlage: Writer legt das Dokument selbst an.
+       Die komplexe Aufgabe am Ende löst du allein.</p>
+    <div class="dl anleitung"><a href="04-auswaehlen-sortieren-merkblatt.pdf" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">PDF</span><span><strong>Infoblatt Modul 4 mit Anleitung</strong><small>Öffne es in einem zweiten Fenster und geh beim Arbeiten Schritt für Schritt mit.</small></span></a></div>
+    <p class="paket-legende"><span class="badge basis">Pflicht</span> machen alle · <span class="badge plus">Für Schnelle</span> wenn du mit Pflicht fertig bist · <span class="badge expedition">Freiwillig</span> für alle, die mehr wollen</p>
+    <div class="paket pflicht" id="m4-strom">
+      <h3><span class="paket-nr">Übung 1</span> Preiserhöhung beim Stromanbieter <span class="badge basis">Pflicht</span></h3>
+      <p>1000 Kunden in einer Datei, aber nur der Tarif Basis wird teurer. Du filterst in Calc und schreibst nur diesen Kunden.</p>
+      <div class="paket-dl">
+        <a href="../../downloads/seriendruck/m4-strom-auftrag.pdf" download><span class="ico pdf" aria-hidden="true">PDF</span><span><strong>Arbeitsauftrag</strong><small>m4-strom-auftrag.pdf</small></span></a>
+        <a href="../../downloads/seriendruck/m4-strom-vorlage.odt" download><span class="ico" aria-hidden="true">ODT</span><span><strong>Vorlage</strong><small>m4-strom-vorlage.odt</small></span></a>
+        <a href="../../downloads/seriendruck/strom-kunden.ods" download><span class="ico ods" aria-hidden="true">ODS</span><span><strong>Datenquelle</strong><small>strom-kunden.ods</small></span></a>
+      </div>
+      <p class="paket-leben">Preiserhöhung heißt: Du darfst sofort kündigen (Sonderkündigungsrecht) – vergleichen lohnt sich.</p>
+    </div>
+    <div class="paket pflicht" id="m4-rueckruf">
+      <h3><span class="paket-nr">Übung 2</span> Produktrückruf <span class="badge basis">Pflicht</span></h3>
+      <p>Nur wer einen Wasserkocher WK 20 ab Seriennummer 52000 gekauft hat, bekommt Post. Zwei Bedingungen mit UND.</p>
+      <div class="paket-dl">
+        <a href="../../downloads/seriendruck/m4-rueckruf-auftrag.pdf" download><span class="ico pdf" aria-hidden="true">PDF</span><span><strong>Arbeitsauftrag</strong><small>m4-rueckruf-auftrag.pdf</small></span></a>
+        <a href="../../downloads/seriendruck/m4-rueckruf-vorlage.odt" download><span class="ico" aria-hidden="true">ODT</span><span><strong>Vorlage</strong><small>m4-rueckruf-vorlage.odt</small></span></a>
+        <a href="../../downloads/seriendruck/rueckruf-kaeufe.ods" download><span class="ico ods" aria-hidden="true">ODS</span><span><strong>Datenquelle</strong><small>rueckruf-kaeufe.ods</small></span></a>
+      </div>
+      <p class="paket-leben">Rückrufe ernst nehmen: Es geht um deine Sicherheit – und du bekommst dein Geld zurück.</p>
+    </div>
+    <div class="paket schnell" id="m4-u18">
+      <h3><span class="paket-nr">Übung 3</span> U18-Wahl: Adressetiketten nach Wahlraum <span class="badge plus">Für Schnelle</span></h3>
+      <p>240 Einladungen für drei Wahlräume. Du sortierst nach Wahlraum und Name und druckst Adressetiketten für die Umschläge.</p>
+      <div class="paket-dl">
+        <a href="../../downloads/seriendruck/m4-u18-auftrag.pdf" download><span class="ico pdf" aria-hidden="true">PDF</span><span><strong>Arbeitsauftrag</strong><small>m4-u18-auftrag.pdf</small></span></a>
+        <a href="../../downloads/seriendruck/u18-waehlende.ods" download><span class="ico ods" aria-hidden="true">ODS</span><span><strong>Datenquelle</strong><small>u18-waehlende.ods</small></span></a>
+      </div>
+      <p class="paket-leben">Wählen üben: Bei der U18-Wahl stimmen Jugendliche ab – die Stimmen werden gezählt und veröffentlicht.</p>
+    </div>
+    <div class="paket geplant schnell">
+      <h3><span class="paket-nr">Übung 4</span> Partnerfirmen anschreiben <span class="badge plus">Für Schnelle</span></h3>
+      <p>Titel, zweiter Titel, fehlende Ansprechperson: Kein Brief darf schief aussehen. <em>Folgt.</em></p>
+      <p class="paket-leben">Geschäftspartner gewinnen – der erste Brief ist die Visitenkarte.</p>
+    </div>
+    <div class="paket frei" id="m4-namensschilder">
+      <h3><span class="paket-nr">Übung 5</span> Namensschilder für die Abschlussfeier <span class="badge expedition">Freiwillig</span></h3>
+      <p>60 Gäste, acht Tische: Namensschilder auf Etiketten, sortiert nach Tisch. Du gestaltest das Schild selbst.</p>
+      <div class="paket-dl">
+        <a href="../../downloads/seriendruck/m4-namensschilder-auftrag.pdf" download><span class="ico pdf" aria-hidden="true">PDF</span><span><strong>Arbeitsauftrag</strong><small>m4-namensschilder-auftrag.pdf</small></span></a>
+        <a href="../../downloads/seriendruck/abschluss-gaeste.ods" download><span class="ico ods" aria-hidden="true">ODS</span><span><strong>Datenquelle</strong><small>abschluss-gaeste.ods</small></span></a>
+      </div>
+      <p class="paket-leben">Eine Feier gut vorbereiten: Jede und jeder findet den eigenen Platz – und man kennt sich beim Namen.</p>
+    </div>
+    <div class="paket pflicht" id="m4-versicherung">
+      <h3><span class="paket-nr">Übung 6</span> Komplexe Aufgabe: Kundenpost einer Versicherung <span class="badge basis">Pflicht</span></h3>
+      <p>Sechs Anträge kommen als Text. Du baust die Datenquelle, bestätigst nur die vollständigen Anträge und druckst Versicherungskarten.</p>
+      <div class="paket-dl">
+        <a href="../../downloads/seriendruck/m4-versicherung-auftrag.pdf" download><span class="ico pdf" aria-hidden="true">PDF</span><span><strong>Arbeitsauftrag</strong><small>m4-versicherung-auftrag.pdf</small></span></a>
+        <a href="../../downloads/geschaeftsbrief-din5008.ott" download><span class="ico" aria-hidden="true">OTT</span><span><strong>Vorlage</strong><small>geschaeftsbrief-din5008.ott</small></span></a>
+        <a href="../../downloads/seriendruck/versicherung-antraege.pdf" download><span class="ico pdf" aria-hidden="true">PDF</span><span><strong>Anträge (Text)</strong><small>versicherung-antraege.pdf</small></span></a>
+      </div>
+      <p class="paket-leben">Eine Privathaftpflicht zahlt, wenn du aus Versehen etwas kaputt machst – sie gehört zu den wichtigsten Versicherungen.</p>
+    </div>
+  </section>
+
+  <section class="card merkblatt-block t3" id="merkblatt">
+    <a class="mb-vorschau" href="04-auswaehlen-sortieren-merkblatt.pdf"><img src="04-auswaehlen-sortieren-merkblatt.webp" width="496" height="702" loading="lazy"
+       alt="Vorschau des Infoblatts: Liste filtern, Ergebnis ins Blatt Auswahl, sortieren, Etiketten drucken – Schritte mit Bildern zum Abhaken, typische Fallen."></a>
+    <div>
+      <h2>📄 Infoblatt zum Mitnehmen</h2>
+      <p class="lead">Alles aus diesem Modul zum Nachschlagen: erst das Prinzip, dann jeder Schritt mit Bild. Leg es beim Arbeiten daneben, druck es aus und heft es ab. 2 Seiten – doppelseitig drucken.</p>
+      <ul>
+        <li>So funktioniert das Auswählen: ganze Liste → Filter → Blatt Auswahl → Briefe</li>
+        <li>Standardfilter, Sortieren und Etiketten Schritt für Schritt, zum Abhaken</li>
+        <li>Typische Fallen – und wie es richtig geht</li>
+      </ul>
+      <p>Mit QR-Codes: zum Üben und zurück zu Modul 3.</p>
+      <div class="btn-row"><a class="btn" href="04-auswaehlen-sortieren-merkblatt.pdf">Infoblatt öffnen</a><a class="btn secondary" href="04-auswaehlen-sortieren-merkblatt.pdf" download>Herunterladen</a></div>
+    </div>
+  </section>
+  <nav class="pager">
+    <a href="03-grosse-datenquellen.html">← Modul 3: Große Datenquellen</a>
+    <a href="index.html">Übersicht Seriendruck →</a>
+  </nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const STROM = {"kopf": ["Vorname", "Nachname", "Tarif"], "zeilen": [["Renate", "Kastner", "Basis"], ["Kevin", "Brunner", "Natur"], ["Ali", "Demir", "Basis"], ["Ivana", "Kovač", "Fix24"], ["Tobias", "Lang", "Fix24"], ["Jonas", "Klein", "Natur"], ["Niklas", "Zimmermann", "Natur"], ["Julia", "Kaya", "Natur"], ["Daniela", "Weber", "Basis"], ["Ursula", "Brandl", "Natur"]]};
+  const RUECK = {"kopf": ["Vorname", "Nachname", "Artikel", "Seriennummer"], "zeilen": [["Hanna", "Lehner", "Wasserkocher WK 20", 52418], ["Omar", "Haddad", "Wasserkocher WK 30", 53107], ["Georg", "Seidl", "Wasserkocher WK 20", 51999], ["Elif", "Aydin", "Wasserkocher WK 20", 52000], ["Simon", "Graf", "Toaster TS 4", 52761], ["Paul", "Keller", "Wasserkocher WK 30", 52701], ["Vanessa", "Zimmermann", "Toaster TS 4", 53759], ["Kevin", "Haddad", "Wasserkocher WK 20", 53987], ["Jana", "Moser", "Wasserkocher WK 20", 53606], ["Nadine", "Weber", "Wasserkocher WK 20", 50475]]};
+  const U18 = {"kopf": ["Vorname", "Nachname", "Wahlraum"], "zeilen": [["Mia", "Wagner", "Stadtteilbücherei"], ["Can", "Öztürk", "Jugendtreff Lechhausen"], ["Lea", "Bauer", "Jugendtreff Lechhausen"], ["Maria", "Aydin", "Jugendtreff Lechhausen"], ["Ben", "Krause", "Mittelschule am Park"], ["Hanna", "Aydin", "Jugendtreff Lechhausen"], ["Sara", "Demir", "Mittelschule am Park"], ["Leon", "Brandl", "Stadtteilbücherei"], ["Elif", "Kaya", "Stadtteilbücherei"]]};
+  const { pick, quiz } = window.Kurs;
+  pick(document.getElementById("vorhersage"), { right: 1, fb: document.getElementById("fb-vorhersage"),
+    miss: ["Writer weiß nichts vom Tarif. Er nimmt jede Zeile der Tabelle.", null, "Writer fragt nicht. Er druckt für jede Zeile einen Brief."],
+    why: "1000 Briefe – auch an alle, die gar nicht betroffen sind. Darum wählst du vorher in Calc aus." });
+  pick(document.getElementById("ausgeblendet"), { right: 0, fb: document.getElementById("fb-ausgeblendet"),
+    miss: [null, "Ausgeblendete Zeilen siehst du gar nicht – sie werden nicht grau.", "Doch: an den Zeilennummern."],
+    why: "Fehlen Zeilennummern, sind Zeilen ausgeblendet. Writer druckt sie trotzdem." });
+  Seriendruck.filter(document.getElementById("filter-strom"), { ...STROM, zeigen: ["Vorname", "Nachname", "Tarif"],
+    ziel: (r) => r.Tarif === "Basis" });
+  Seriendruck.filter(document.getElementById("filter-rueckruf"), { ...RUECK, zeilenFilter: 2, zeigen: ["Vorname", "Nachname", "Artikel", "Seriennummer"],
+    ziel: (r) => r.Artikel === "Wasserkocher WK 20" && r.Seriennummer >= 52000,
+    gut: "✔ Genau die betroffenen Geräte – keins zu viel, keins zu wenig." });
+  Seriendruck.etiketten(document.getElementById("sort-u18"), { ...U18, aufschrift: "«Wahlraum»\n«Vorname» «Nachname»",
+    soll: ["Wahlraum", "Nachname", "Vorname"], tipp1: "Verteilt wird je Wahlraum. Das ist das Wichtigste – also Sortierschlüssel 1." });
+  quiz(document.getElementById("quiz4"), [
+    { q: "Du blendest in Calc mit dem AutoFilter alle aus, die nicht im Tarif Basis sind. Dann verbindest du Writer mit dem Blatt. Was druckt Writer?",
+      options: ["Nur die Kunden im Tarif Basis", "Alle Kunden – auch die ausgeblendeten", "Gar nichts"], right: 1,
+      why: "Ausgeblendet ist nicht gelöscht. Writer liest alle Zeilen des Blatts." },
+    { q: "Wohin gibt der Standardfilter das Ergebnis aus?", options: ["Nach $Auswahl.$A$1 – in ein eigenes Blatt", "Nirgends, er blendet nur aus", "Direkt in Writer"], right: 0,
+      why: "Mit „Ergebnisse ausgeben nach“ landen die Richtigen in einem eigenen Blatt. Damit verbindest du Writer." },
+    { q: "Rückruf: Artikel = Wasserkocher WK 20 und Seriennummer ab 52000. Welche Verknüpfung?", options: ["UND", "ODER"], right: 0,
+      why: "Beides muss stimmen. Mit ODER kämen alle WK 20 und alle Geräte mit hoher Nummer." },
+    { q: "Die Umschläge sollen nach Wahlraum geordnet sein, im Wahlraum nach Nachname. Was kommt in Sortierschlüssel 1?", options: ["Wahlraum", "Nachname", "Vorname"], right: 0,
+      why: "Schlüssel 1 ist das Wichtigste. Der Nachname zählt erst innerhalb eines Wahlraums." },
+    { q: "Alle Etiketten zeigen denselben Namen. Was ist passiert?", options: ["Bei „Serienbrief drucken?“ wurde Nein geklickt.", "Die Etiketten sind zu klein.", "Die Tabelle ist leer."], right: 0,
+      why: "Erst mit Ja setzt Writer auf jedes Etikett den nächsten Datensatz." },
+  ]);
+  new Register(document.getElementById("lernen"), { key: "sd-m4", after: "ueben", sperre: true, nr: "Seriendruck 4" });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht Seriendruck</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

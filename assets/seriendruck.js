@@ -4,6 +4,8 @@
    - Seriendruck.bedingung(el, opts): Bedingter Text wie in Writer – Bedingung, Dann, Sonst eintippen, sofort für jede Zeile sehen,
      was herauskommt. Erklärt typische Fehler (ein =, fehlende Anführungszeichen, W statt w, falscher Spaltenname, "60" bei Zahlen,
      => statt >=, Grenze verfehlt …). Mit versteckt: true als Versteckter Absatz (Bedingung = wann der Absatz verschwindet).
+   - Seriendruck.filter(el, opts): Standardfilter wie in Calc (1–2 Bedingungen, UND/ODER) – welche Zeilen kommen ins Blatt Auswahl?
+   - Seriendruck.etiketten(el, opts): Sortierschlüssel wählen, die Etiketten erscheinen in dieser Reihenfolge auf dem Bogen.
    - In der Vorschau blendet {#Bedingung} in einem <p> diesen Absatz aus (wie das Feld Versteckter Absatz).
    Nichts wird gespeichert. Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function () {
@@ -184,5 +186,104 @@
     rechne();
   }
 
-  window.Seriendruck = { vorschau, einsetzen, bedingung, pruefe };
+  /* ---------- 4 · Standardfilter wie in Calc (Modul 4) ----------
+     o.kopf, o.zeilen, o.zeigen (Spalten in der Tabelle), o.ziel(r) → true, wenn die Zeile ins Blatt Auswahl soll,
+     o.zeilenFilter: 1 oder 2 Bedingungszeilen. Vergleich wie Calc: Text ohne Groß/klein, ganze Zelle; Zahlen als Zahl. */
+  const OPS = { "=": (a, b) => a === b, "<>": (a, b) => a !== b, ">": (a, b) => a > b, "<": (a, b) => a < b, ">=": (a, b) => a >= b, "<=": (a, b) => a <= b };
+  function filter(el, o) {
+    const daten = o.zeilen.map((w) => zeile(o.kopf, w));
+    const zahlen = zahlSpalten(o.kopf, daten);
+    const n = o.zeilenFilter || 1;
+    el.classList.add("training", "sd-filter");
+    const opt = (liste, wahl) => liste.map((x) => `<option${x === wahl ? " selected" : ""}>${esc(x)}</option>`).join("");
+    const reihe = (i) => `<div class="sd-frow">
+        ${i ? `<select class="sd-verkn" aria-label="${T("Verknüpfung")}">${opt(["– keine –", "UND", "ODER"], "UND")}</select>` : `<span class="sd-verkn-leer"></span>`}
+        <select class="sd-feld-w" aria-label="${T("Feldname")}">${opt(["– keine –", ...o.kopf], "– keine –")}</select>
+        <select class="sd-op" aria-label="${T("Bedingung")}">${opt(Object.keys(OPS), "=")}</select>
+        <input class="sd-wert" aria-label="${T("Wert")}" spellcheck="false" autocomplete="off" autocapitalize="off"></div>`;
+    el.innerHTML = `<div class="sd-dialog sd-fdialog" role="group" aria-label="${T("Standardfilter")}">
+        <p class="sd-dialog-titel">${T("Daten › Weitere Filter › Standardfilter")}</p>
+        <div class="sd-frow sd-fkopf"><span>${T("Verknüpfung")}</span><span>${T("Feldname")}</span><span>${T("Bedingung")}</span><span>${T("Wert")}</span></div>
+        ${Array.from({ length: n }, (_, i) => reihe(i)).join("")}
+      </div>
+      <p class="fb show info sd-meldung" aria-live="polite"></p>
+      <div class="tabelle-scroll"><table class="sd-tab"><thead><tr>${o.zeigen.map((k) => `<th>${esc(k)}</th>`).join("")}<th>${T("Ins Blatt Auswahl?")}</th><th>${T("Soll")}</th><th></th></tr></thead><tbody></tbody></table></div>`;
+    const reihen = [...el.querySelectorAll(".sd-frow:not(.sd-fkopf)")], body = el.querySelector("tbody"), meld = el.querySelector(".sd-meldung");
+    const bedingungen = () => reihen.map((r, i) => ({
+      verkn: i ? r.querySelector(".sd-verkn").value : "", feld: r.querySelector(".sd-feld-w").value,
+      op: r.querySelector(".sd-op").value, wert: r.querySelector(".sd-wert").value.trim() }))
+      .filter((b) => b.feld !== "– keine –" && (b.verkn !== "– keine –"));
+    function trifft(b, r) {
+      const zahl = zahlen.includes(b.feld);
+      if (zahl) { const w = Number(b.wert.replace(",", ".")); return b.wert !== "" && !isNaN(w) && OPS[b.op](Number(r[b.feld]), w); }
+      return OPS[b.op](String(r[b.feld]).toLowerCase(), b.wert.toLowerCase());
+    }
+    function rechne() {
+      const bs = bedingungen();
+      let ok = 0, treffer = 0;
+      const test = (r) => bs.reduce((acc, b, i) => (i === 0 ? trifft(b, r) : b.verkn === "ODER" ? acc || trifft(b, r) : acc && trifft(b, r)), false);
+      body.innerHTML = daten.map((r) => {
+        const ist = bs.length ? test(r) : false, soll = o.ziel(r), r_ = bs.length && ist === soll;
+        if (r_) ok++;
+        if (ist) treffer++;
+        return `<tr class="${!bs.length ? "" : r_ ? "ok" : "nein"}${ist ? " an" : ""}">${o.zeigen.map((k) => `<td>${esc(r[k])}</td>`).join("")}`
+          + `<td><b>${bs.length ? (ist ? T("ja") : "–") : ""}</b></td><td>${soll ? T("ja") : "–"}</td><td>${bs.length ? (r_ ? "✔" : "✘") : ""}</td></tr>`;
+      }).join("");
+      if (!bs.length) { meld.className = "fb show info sd-meldung"; meld.innerHTML = T("Wähl einen Feldnamen und schreib einen Wert."); el.classList.remove("fertig"); return; }
+      if (ok === daten.length) {
+        meld.className = "fb show ok sd-meldung"; meld.innerHTML = o.gut || T("✔ Genau die Richtigen landen im Blatt Auswahl.");
+        el.classList.add("fertig"); return;
+      }
+      el.classList.remove("fertig");
+      meld.className = "fb show hint sd-meldung";
+      const zuViel = daten.some((r) => test(r) && !o.ziel(r)), zuWenig = daten.some((r) => !test(r) && o.ziel(r));
+      const tipp = treffer === 0 ? T("Keine Zeile passt. Steht der Wert genau so in der Spalte? Leerzeichen, Tippfehler?")
+        : (zuViel && n > 1 && bs.length < 2) ? T("Zu viele! Hier reicht eine Bedingung nicht – nimm die zweite Zeile mit UND dazu.")
+        : zuViel ? T("Zu viele: Es kommen Zeilen mit, die keinen Brief bekommen dürfen.")
+        : zuWenig ? T("Zu wenige: Es fehlen Zeilen. Schau auf die Grenze – gehört der Wert selbst dazu? Dann >= statt >.")
+        : "";
+      meld.innerHTML = `${ok} ${T("von")} ${daten.length} ${T("Zeilen stimmen.")} ${tipp}`;
+    }
+    el.querySelectorAll("select, input").forEach((x) => x.addEventListener("input", rechne));
+    rechne();
+  }
+
+  /* ---------- 5 · Sortieren und Etiketten (Modul 4) ----------
+     o.kopf, o.zeilen, o.aufschrift: Text mit «Feld» und \n, o.soll: Spalten in der richtigen Sortier-Reihenfolge. */
+  function etiketten(el, o) {
+    const daten = o.zeilen.map((w) => zeile(o.kopf, w));
+    const vgl = (a, b) => String(a).localeCompare(String(b), "de", { numeric: true });
+    const sortiert = (keys) => daten.slice().sort((a, b) => { for (const k of keys) { const c = vgl(a[k], b[k]); if (c) return c; } return 0; });
+    const soll = sortiert(o.soll);
+    el.classList.add("training", "sd-etiketten");
+    const opt = ["– keine –", ...o.kopf].map((x) => `<option>${esc(x)}</option>`).join("");
+    el.innerHTML = `<div class="sd-dialog" role="group" aria-label="${T("Sortieren")}">
+        <p class="sd-dialog-titel">${T("Daten › Sortieren …")}</p>
+        ${o.soll.map((_, i) => `<label>${T("Sortierschlüssel")} ${i + 1} <select class="sd-key">${opt}</select></label>`).join("")}
+      </div>
+      <p class="fb show info sd-meldung" aria-live="polite"></p>
+      <p class="sd-quelle-titel">${T("So kommen die Etiketten aus dem Drucker")}</p>
+      <div class="sd-bogen"></div>`;
+    const keys = [...el.querySelectorAll(".sd-key")], bogen = el.querySelector(".sd-bogen"), meld = el.querySelector(".sd-meldung");
+    function zeig() {
+      const k = keys.map((s) => s.value).filter((v) => v !== "– keine –");
+      const liste = sortiert(k);
+      bogen.innerHTML = liste.map((r, i) => `<div class="sd-etikett${liste[i] === soll[i] ? "" : " falsch"}"><span class="sd-etikett-nr">${i + 1}</span>`
+        + esc(o.aufschrift.replace(/«([^»]+)»/g, (a, f) => r[f] ?? "")).replace(/\n/g, "<br>") + "</div>").join("");
+      const gleich = liste.every((r, i) => r === soll[i]);
+      if (gleich && k.length) {
+        meld.className = "fb show ok sd-meldung"; meld.innerHTML = o.gut || T("✔ Die Etiketten liegen in der richtigen Reihenfolge.");
+        el.classList.add("fertig"); return;
+      }
+      el.classList.remove("fertig");
+      meld.className = `fb show ${k.length ? "hint" : "info"} sd-meldung`;
+      meld.innerHTML = !k.length ? T("Ohne Sortieren kommen die Etiketten so, wie sie in der Liste stehen. Wähl einen Sortierschlüssel.")
+        : k[0] !== o.soll[0] ? T(o.tipp1 || "Was ist am wichtigsten? Das kommt in Sortierschlüssel 1.")
+        : T(`Schon besser! Rot markiert: Innerhalb der Gruppe stimmt die Reihenfolge noch nicht – nimm Sortierschlüssel ${k.length + 1} dazu.`);
+    }
+    keys.forEach((s) => s.addEventListener("input", zeig));
+    zeig();
+  }
+
+  window.Seriendruck = { vorschau, einsetzen, bedingung, filter, etiketten, pruefe };
 })();

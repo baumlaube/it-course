@@ -891,3 +891,21 @@ h2.gruppe { margin: 26px 0 10px; font-size: 22px; color: var(--tf, var(--accent)
   :root:not([data-theme="light"]) .ue-warn .ue-warnung { background: #19202a; color: #ffab91; } }
 :root[data-theme="dark"] .ue-warn { background: repeating-linear-gradient(135deg, #3d1a10 0 26px, #4a2014 26px 52px); }
 :root[data-theme="dark"] .ue-warn .ue-warnung { background: #19202a; color: #ffab91; }
+
+/* Seriendruck Modul 4: Standardfilter und Etiketten-Bogen (seriendruck.js) */
+.sd-fdialog { max-width: 640px; }
+.sd-frow { display: grid; grid-template-columns: 6.5em 1.1fr 4.5em 1.5fr; gap: 6px; align-items: center; }
+.sd-fkopf span { font-size: 13px; font-weight: 700; color: var(--muted); }
+.sd-frow select, .sd-dialog select { font: inherit; font-size: 15px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--text); min-width: 0; }
+.sd-frow input { font: 16px/1.3 ui-monospace, "Liberation Mono", monospace; padding: 5px 8px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--surface); color: var(--text); min-width: 0; }
+.sd-filter .tabelle-scroll, .sd-etiketten .sd-quelle-titel { margin-top: 10px; }
+.sd-bogen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; background: #fff; border: 1px solid var(--line);
+  border-radius: 6px; padding: 10px; }
+.sd-etikett { position: relative; color: #1a1a1a; font-size: 13px; line-height: 1.35; border: 1px dashed #aaa; border-radius: 6px; padding: 8px 8px 8px 26px; }
+.sd-etikett.falsch { background: #fde7e7; border-color: #c62828; }
+.sd-etikett-nr { position: absolute; left: 6px; top: 7px; font-size: 11px; color: #777; }
+@media (max-width: 560px) { .sd-bogen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sd-frow { grid-template-columns: 1fr 1fr; } .sd-fkopf { display: none; } .sd-verkn-leer { display: none; } }
+.sd-etiketten .sd-dialog label { grid-template-columns: 9.5em 1fr; }
