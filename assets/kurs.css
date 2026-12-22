@@ -742,6 +742,8 @@ details.lehrkraefte tr.offen td:nth-child(3) { color: var(--muted); }
 .tkonto figcaption { grid-column: 1 / -1; order: -1; font-weight: 800; margin-bottom: 4px; }
 .tkonto > div { padding: 4px 10px 6px; display: flex; flex-direction: column; }
 .tkonto > div:first-of-type { border-inline-end: 3px solid var(--text); }
+.tkonto > div { min-width: 0; }
+.tkonto li span { min-width: 0; hyphens: manual; overflow-wrap: break-word; }
 .tkonto h4 { margin: 2px 0 6px; font-size: 15px; color: var(--muted); }
 .tkonto ul { list-style: none; margin: 0 0 6px; padding: 0; }
 .tkonto li, .tkonto .summe { display: flex; justify-content: space-between; gap: 8px; font-size: 16px; padding: 2px 4px; }
