@@ -115,7 +115,8 @@
         <p>Die Bestände hat Noah richtig gerechnet. Trotzdem sind drei Zeilen falsch. Achte auf Datum, Vorzeichen und Schreibweise.</p>
         <div class="konto-klick" id="detektiv-klick"></div></section>
     </div>
-    <p>Weiter geht es mit dem <a href="https://calc.herrseibert.de/wik/13-haushaltsbuch.html">Haushaltsbuch in Calc ↗</a>.</p>
+    <p>Weiter geht es mit dem <a href="https://calc.herrseibert.de/wik/13-haushaltsbuch.html">Haushaltsbuch in Calc ↗</a>.
+      Freiwillig: <a href="sparen-notgroschen.html">★ Sparen und Notgroschen</a> – Noah spart, und dann geht sein Rad kaputt.</p>
   </section>
 
   <section class="card merkblatt-block t6" id="merkblatt">
@@ -162,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
     onDone() { document.getElementById("ziel").hidden = false; } });
 
   pick(document.getElementById("ziel-wahl"), { right: 1, fb: document.getElementById("fb-ziel"),
-    miss: ["Ein Vertrag läuft oft noch Monate weiter. Und das Handy braucht Noah.", "Ohne Plan bleibt meist wenig übrig. Im Oktober waren es nur 21 €."],
+    miss: ["Ein Vertrag läuft oft noch Monate weiter. Und das Handy braucht Noah.", "", "Ohne Plan bleibt meist wenig übrig. Im Oktober waren es nur 21 €."],
     why: "Bei den veränderlichen Ausgaben kann Noah sparen. 3 × 20 € = 60 €.",
     onDone() { document.getElementById("ziel-info").hidden = false; } });
 
