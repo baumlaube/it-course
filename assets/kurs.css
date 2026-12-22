@@ -926,3 +926,9 @@ table.kassenbuch td { hyphens: manual; }
   table.kassenbuch th { font-size: 12px; }
 }
 table.kassenbuch caption { caption-side: bottom; text-align: left; font-size: 13px; color: var(--muted); }
+.konto-klick td:nth-child(n+3), .konto-klick th:nth-child(n+3) { text-align: right; white-space: nowrap; }
+@media (max-width: 600px) {
+  .konto-klick table { font-size: 13px; }
+  .konto-klick th, .konto-klick td { padding: 5px 2px; }
+}
+@media (max-width: 600px) { .konto-klick .bs-tabelle th, .konto-klick .bs-tabelle td { padding: 5px 4px; } }
