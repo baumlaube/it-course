@@ -21,12 +21,12 @@
     const panels = Array.from(box.children).filter((e) => e.matches("section"));
     // Wartende Schritte: ausdrücklich (data-wait) oder automatisch erkannt – ein Schritt mit prüfbarem Labor,
     // Auswahlfragen oder einem Training ist erst fertig, wenn alles davon gelöst bzw. beantwortet ist.
-    const aufgabeDrin = (p) => p.querySelector(".labor.pruefbar, .choices, .training");
+    const aufgabeDrin = (p) => p.querySelector(".labor.pruefbar, .choices, .training, .schrittweise");
     const auto = new Set(panels.filter((p) => !p.hasAttribute("data-wait") && !p.hasAttribute("data-frei") && aufgabeDrin(p)).map((p) => p.id));
     const wait = new Set(panels.filter((p) => p.hasAttribute("data-wait") || auto.has(p.id)).map((p) => p.id));
     const erledigt = (p) => [...p.querySelectorAll(".labor.pruefbar")].every((l) => l.classList.contains("geloest") || l.closest(".training"))
       && [...p.querySelectorAll(".choices")].every((c) => [...c.querySelectorAll(".choice")].every((b) => b.disabled))
-      && [...p.querySelectorAll(".training")].every((t) => t.classList.contains("fertig"));
+      && [...p.querySelectorAll(".training, .schrittweise")].every((t) => t.classList.contains("fertig"));   // .schrittweise = Lernbaustein
     let saved = {};
     try { saved = JSON.parse(store.get(key) || "{}"); } catch (e) { saved = {}; }
     if (opts.offen) { auto.clear(); wait.clear(); saved = {}; }

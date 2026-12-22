@@ -59,7 +59,7 @@
 
   /* ---------- Texte im Dokument ersetzen ---------- */
   const UNIT = new Set(["H1", "H2", "H3", "P", "LI", "TH", "TD", "BUTTON", "LABEL", "SMALL", "FIGCAPTION", "A", "SUMMARY"]);   // OPTION nicht: ohne value-Attribut ist der Text der Wert
-  const SKIP = ".labor-code, .labor-tabelle, .labor-bausteine, pre.sql, code, script, style, svg, .lang-menu, .wort";
+  const SKIP = ".bs, .labor-code, .labor-tabelle, .labor-bausteine, pre.sql, code, script, style, svg, .lang-menu, .wort";
   const CONTROLS = "input, select, textarea, [id]";
   const BLOCK = "ul, ol, table, h1, h2, h3, div, p, pre";   // enthält Blöcke: Teile einzeln übersetzen
   // Der Logo-Link (.brand) ist keine Einheit: „WiK-Kurs“ bleibt, nur der Untertitel (<span>) wird übersetzt.
