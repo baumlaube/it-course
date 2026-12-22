@@ -920,6 +920,8 @@ h2.gruppe { margin: 26px 0 10px; font-size: 22px; color: var(--tf, var(--accent)
 .quittung .q-kopf { font-weight: 700; font-size: 18px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 2px solid #222; }
 table.kassenbuch td.num, table.kassenbuch th:nth-child(n+4) { text-align: right; white-space: nowrap; }
 table.kassenbuch td { hyphens: manual; }
+table.inventar { max-width: 520px; }
+table.inventar td.num { text-align: right; white-space: nowrap; }
 @media (max-width: 600px) {
   table.kassenbuch { font-size: 13px; }
   table.kassenbuch th, table.kassenbuch td { padding: 5px 2px; }
