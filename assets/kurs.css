@@ -440,6 +440,10 @@ details.woerter td { text-align: start; }
 /* Kopf einer Bereichsseite: Grafik neben Überschrift */
 .bereichskopf { display: flex; gap: 24px; align-items: center; padding-top: 24px; }
 .bereichskopf h1 { color: var(--tf); margin-top: 0; }
+.kopfbild { margin: 0; flex: none; text-align: center; }
+.kopfbild img { display: block; height: 250px; width: auto; max-width: min(330px, 100%); object-fit: contain; margin: 0 auto; }
+.kopfbild figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 720px) { .bereichskopf:has(.kopfbild) { flex-direction: column; align-items: stretch; gap: 8px; } .kopfbild img { height: 210px; } }
 @media (max-width: 520px) { .bereichskopf { flex-direction: column; align-items: flex-start; gap: 12px; }
   .bereichsbild.gross { width: 88px; height: 88px; padding: 10px; border-radius: 20px; } }
 .lektionen small.was { grid-column: 1 / -1; font-weight: 500; margin-top: 4px; }
