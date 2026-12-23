@@ -949,3 +949,13 @@ table.kassenbuch caption { caption-side: bottom; text-align: left; font-size: 13
   .konto-klick th, .konto-klick td { padding: 5px 2px; }
 }
 @media (max-width: 600px) { .konto-klick .bs-tabelle th, .konto-klick .bs-tabelle td { padding: 5px 4px; } }
+
+/* Nachricht oder Freigabe auf dem Handy (Sicher bezahlen) */
+.nachricht { max-width: 440px; margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; background: var(--surface-2); font-weight: 400; }
+.nachricht > b { display: block; font-size: 14px; color: var(--muted); }
+.nachricht p { margin: 4px 0 0; }
+.nachricht.freigabe { max-width: 380px; border: 2px solid var(--tf, var(--accent)); border-radius: 16px; }
+.nachricht dl { margin: 6px 0 0; }
+.nachricht dl > div { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 4px 0; border-top: 1px solid var(--line); }
+.nachricht dt { flex: 0 0 92px; color: var(--muted); }
+.nachricht dd { flex: 1 1 150px; margin: 0; font-weight: 700; }
