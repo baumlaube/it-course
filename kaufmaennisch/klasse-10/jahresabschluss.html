@@ -22,7 +22,7 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/kurs.css?v=82dce1ae47">
+<link rel="stylesheet" href="../../assets/kurs.css?v=77b827146a">
 <script src="../../assets/i18n.js?v=a631499461" data-page="kaufmaennisch-klasse-10-jahresabschluss" data-langs="de"></script>
 <script src="../../assets/kurs.js?v=e63a3161b4"></script>
 <link rel="stylesheet" href="../../assets/bausteine.css?v=55753a39aa">
@@ -55,7 +55,7 @@
 
   <details class="card woerter">
     <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
-    <table class="plain"><tbody><tr><th class="wort" lang="de">der Jahresabschluss</th><td>GuV und Schlussbilanz am Ende von einem Geschäftsjahr</td></tr><tr><th class="wort" lang="de">die offenen Rechnungen</th><td>Rechnungen, die Mira noch bezahlen muss (Fachwort: Verbindlichkeiten)</td></tr><tr><th class="wort" lang="de">erfolgswirksam</th><td>Das Eigenkapital wird größer oder kleiner.</td></tr><tr><th class="wort" lang="de">der Dauerauftrag</th><td>Die Bank überweist jeden Monat automatisch denselben Betrag.</td></tr><tr><th class="wort" lang="de">die Lastschrift</th><td>Jemand bucht Geld von deinem Konto ab, weil du es erlaubt hast.</td></tr><tr><th class="wort" lang="de">die Gutschrift</th><td>Geld kommt auf das Konto.</td></tr><tr><th class="wort" lang="de">der Kredit · das Darlehen</th><td>geliehenes Geld, das man zurückzahlen muss</td></tr></tbody></table>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">der Jahresabschluss</th><td>GuV und Schlussbilanz am Ende von einem Geschäftsjahr</td></tr><tr><th class="wort" lang="de">die offenen Rechnungen</th><td>Rechnungen, die Mira noch bezahlen muss (Fachwort: Verbindlichkeiten)</td></tr><tr><th class="wort" lang="de">erfolgswirksam</th><td>Aufwand oder Ertrag: Das Eigenkapital wird dadurch kleiner oder größer.</td></tr><tr><th class="wort" lang="de">der Dauerauftrag</th><td>Die Bank überweist jeden Monat automatisch denselben Betrag.</td></tr><tr><th class="wort" lang="de">die Lastschrift</th><td>Jemand bucht Geld von deinem Konto ab, weil du es erlaubt hast.</td></tr><tr><th class="wort" lang="de">die Gutschrift</th><td>Geld kommt auf das Konto.</td></tr><tr><th class="wort" lang="de">der Kredit · das Darlehen</th><td>geliehenes Geld, das man zurückzahlen muss</td></tr></tbody></table>
   </details>
 
   <section class="zettelplatz">
@@ -116,7 +116,8 @@
     </div>
     <p class="note">★ Freiwillig: Lass Calc selbst „Gewinn“ oder „Verlust“ unter die GuV schreiben. Das geht mit der Funktion WENN.
       Wie sie funktioniert, zeigt dir der <a href="https://calc.herrseibert.de/k9/03-wenn.html">Calc-Kurs</a>.</p>
-    <p class="note">Damit es übersichtlich bleibt, hat Mira in diesem Jahr kein Geld für sich selbst aus der Werkstatt genommen. In Wirklichkeit lebt sie von ihrem Gewinn.</p>
+    <p class="note">Damit es übersichtlich bleibt, hat Mira in diesem Jahr kein Geld für sich selbst aus der Werkstatt genommen. In Wirklichkeit lebt sie von ihrem Gewinn.
+      Auch den Wertverlust der Maschinen (Abschreibung) lassen wir weg. Mit ihm wäre der Gewinn kleiner.</p>
   </section>
 
   <section class="card">
@@ -150,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
   const kontrolle = (k, soll, gut, tipp) => {
   const pruef = () => {
-    // „29.000,00 €“, „29000“ und „29 000“ sind gleich gut
+    // „29.000,00 €“, „29000“ und „29 000“ sind gleich gut
     const roh = $(k + "-summe").value.replace(/[\s€]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
     const x = roh === "" ? NaN : Number(roh), fb = $(k + "-fb");
     const ok = x === soll;
