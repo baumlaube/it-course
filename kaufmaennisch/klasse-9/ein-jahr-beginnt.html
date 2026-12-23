@@ -83,7 +83,8 @@
       <li><strong>Rechne die Werte aus.</strong> Überleg, welche Menge und welcher Preis gelten. Das Rechnen macht eine Formel.</li>
       <li><strong>Schreib das Inventar</strong> (Blatt <em>Inventar</em>): Vermögen, Schulden, Reinvermögen. Such Bankguthaben und Schulden in den Unterlagen.
         Vorsicht: Nicht jede Rechnung ist noch offen.</li>
-      <li><strong>Stell die Eröffnungsbilanz auf.</strong> Die Ersatzteile kommen als „Ersatzteillager“ in eine Summe, ebenso alle „Werkzeuge und Maschinen“.</li>
+      <li><strong>Stell die Eröffnungsbilanz auf.</strong> Die Ersatzteile kommen als „Ersatzteillager“ in eine Summe, ebenso alle „Werkzeuge und Maschinen“.
+        Nimm für die Posten dieselben Namen wie im Blatt <em>Konten</em>.</li>
     </ol>
     <div class="note" id="kontrolle">
       <strong>Zwischenkontrolle:</strong> Ein Fehler hier zieht sich durch alles, was danach kommt. Prüf darum zuerst deine Bilanzsumme.
@@ -95,11 +96,11 @@
 
   <section class="card">
     <h2>📝 Teil 2: Der Januar</h2>
-    <p>Jetzt kommen die Belege A bis J auf Seite 3. Sie sind nicht sortiert.</p>
+    <p>Jetzt kommen die Belege A bis J auf Seite 3. Sie sind nicht sortiert. Ein ganzes Jahr wäre zu viel: Wir tun so, als wäre das Geschäftsjahr schon Ende Januar vorbei.</p>
     <ol start="5">
       <li><strong>Prüf jeden Beleg.</strong> Hat sich in der Werkstatt etwas geändert? Zwei Papiere sind kein Geschäftsfall. Schreib unten im Blatt <em>Buchungen</em> auf, warum.</li>
       <li><strong>Schreib die Buchungssätze</strong> nach Datum. Trag auch ein, welche der vier Bilanzveränderungen es ist.</li>
-      <li><strong>Führ die Konten</strong> (Blatt <em>Konten</em>): zuerst alle Anfangsbestände, dann die Buchungen. Neben jedem Betrag steht das andere Konto.</li>
+      <li><strong>Führ die Konten</strong> (Blatt <em>Konten</em>): zuerst alle Anfangsbestände, dann die Buchungen. Neben jedem Betrag steht das andere Konto. Nur beim ersten und beim letzten Eintrag schreibst du „Anfangsbestand“ und „Schlussbestand“.</li>
       <li><strong>Schließ alle Konten ab.</strong> Auch ein Konto, in dem nichts gebucht wurde.</li>
       <li><strong>Stell die Schlussbilanz auf.</strong> Sind beide Summen gleich? Wenn nicht: Such zuerst selbst den Fehler.</li>
       <li><strong>Vergleich beide Bilanzen.</strong> Beantworte die drei Fragen unter der Schlussbilanz in ganzen Sätzen.</li>
@@ -136,7 +137,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (id) => document.getElementById(id);
   const pruef = () => {
-    // „42.000,00 €“, „42000“ und „42 000“ sind gleich gut
+    // „42.000,00 €“, „42000“ und „42 000“ sind gleich gut
     const roh = $("k-summe").value.replace(/[\s€]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".");
     const x = roh === "" ? NaN : Number(roh), fb = $("k-fb");
     const ok = x === 42000;
