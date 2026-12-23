@@ -959,3 +959,11 @@ table.kassenbuch caption { caption-side: bottom; text-align: left; font-size: 13
 .nachricht dl > div { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 4px 0; border-top: 1px solid var(--line); }
 .nachricht dt { flex: 0 0 92px; color: var(--muted); }
 .nachricht dd { flex: 1 1 150px; margin: 0; font-weight: 700; }
+
+/* Preis kalkulieren: Rechenschema und Preisrechner */
+table.kalkulation { width: 100%; max-width: 520px; }
+table.kalkulation td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.kalkulation tr.summe td { font-weight: 700; border-top: 2px solid var(--tf, var(--accent)); background: var(--surface-2); }
+.preisrechner { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 16px; margin: 10px 0; }
+.preisrechner label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--muted); }
+.preisrechner input { width: 6.5em; font: inherit; font-size: 17px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
