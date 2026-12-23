@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★ Belege mit KI erfassen und prüfen · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="★ Belege mit KI erfassen und prüfen: Vorschläge einer KI mit dem Beleg vergleichen, Fehler finden und Daten schützen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 10.">
+<link rel="canonical" href="https://it.herrseibert.de/kaufmaennisch/klasse-10/belege-mit-ki.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/kaufmaennisch/klasse-10/belege-mit-ki.html">
+<meta property="og:title" content="★ Belege mit KI erfassen und prüfen · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="★ Belege mit KI erfassen und prüfen: Vorschläge einer KI mit dem Beleg vergleichen, Fehler finden und Daten schützen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 10.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=82dce1ae47">
+<script src="../../assets/i18n.js?v=a631499461" data-page="kaufmaennisch-klasse-10-belege-mit-ki" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=55753a39aa">
+<script src="../../assets/bausteine.js?v=313e0c3830" defer></script>
+<script src="../../assets/register.js?v=7d28342a06" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Geld und Buchführung</a></li><li><a href="index.html">10. Klasse</a></li><li aria-current="page">★ Belege mit KI</li></ol></nav>
+  <section class="hero bereichskopf t6">
+    <div>
+      <h1>★ Belege mit KI erfassen und prüfen</h1>
+      <div class="meta"><span class="chip">Vorwissen: <a href="erfolgskonten-guv.html">Erfolgskonten und GuV</a></span></div>
+      <p class="lead">Mira fotografiert ihre Belege. Eine KI liest sie und schlägt vor, was gebucht wird. Das spart viel Zeit.
+        Aber stimmt auch alles?</p>
+    </div>
+    <figure class="kopfbild"><img src="bilder/mira-ki.webp" width="588" height="640" alt="Mira sitzt am Laptop und prüft einen Kassenbon mit der Lupe.">
+      <figcaption>Bild generiert von Gemini</figcaption></figure>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">die KI</th><td>künstliche Intelligenz: ein Programm, das aus sehr vielen Beispielen gelernt hat</td></tr><tr><th class="wort" lang="de">der Beleg <small>die Belege</small></th><td>der Nachweis für eine Buchung, z. B. Rechnung oder Kassenbon</td></tr><tr><th class="wort" lang="de">erfassen</th><td>die wichtigen Angaben ablesen und aufschreiben</td></tr><tr><th class="wort" lang="de">der Prompt</th><td>der Auftrag, den du einer KI schreibst</td></tr><tr><th class="wort" lang="de">freigeben</th><td>bestätigen: Das stimmt, so wird es gebucht.</td></tr><tr><th class="wort" lang="de">schwärzen</th><td>Angaben überdecken, die niemand lesen soll</td></tr></tbody></table>
+  </details>
+
+  <div id="lernen">
+  <section class="card" id="vorschlag" data-tab="Vorschlag">
+    <h2><span class="step-no">1</span> Fast alles richtig</h2>
+    <p class="lead">Mira hat diesen Kassenbon fotografiert:</p>
+    <div class="nachricht freigabe"><b>Druckerei Blattwerk · Kassenbon</b><dl><div><dt>Datum</dt><dd>12.03.2030</dd></div><div><dt>Flyer</dt><dd>37 €</dd></div><div><dt>Summe</dt><dd>37 €</dd></div><div><dt>Bar gegeben</dt><dd>50 €</dd></div><div><dt>Rückgeld</dt><dd>13 €</dd></div></dl></div>
+    <div id="vorschlag-klick"></div>
+    <div id="vorschlag-info" hidden>
+      <p><strong>Überleg:</strong> Warum hat die KI 50 € geschrieben?</p>
+      <div class="choices" id="warum"><button type="button" class="choice">Sie wollte Mira betrügen.</button><button type="button" class="choice">Sie wählt, was wahrscheinlich passt, und merkt nicht, wenn es falsch ist.</button><button type="button" class="choice">Der Computer war kaputt.</button></div>
+    <p class="fb" id="fb-warum" aria-live="polite"></p>
+    </div>
+    <p class="note" id="warum-info" hidden>Eine KI klingt immer gleich sicher, ob sie recht hat oder nicht. Du erkennst den Fehler nur, wenn du auf den Beleg schaust.</p>
+  </section>
+
+  <section class="card" id="teilen" data-tab="Wer macht was?">
+    <h2><span class="step-no">2</span> Gute Hilfe, schlechter Chef</h2>
+    <p class="lead">Abtippen kostet Zeit und macht müde. Das kann Mira abgeben. Anderes muss sie selbst tun.</p>
+    <div id="sortieren-arbeit"></div>
+    <div id="teilen-info" hidden>
+      <p>Die KI sieht nur den Beleg. Sie weiß nicht, was in der Werkstatt wirklich passiert ist. Und wenn das Finanzamt fragt, muss <strong>Mira</strong> antworten.</p>
+      <p class="note">Merk dir: Die KI schlägt vor. Der Mensch entscheidet.</p>
+    </div>
+  </section>
+
+  <section class="card" id="pruefen" data-tab="Prüfen">
+    <h2><span class="step-no">3</span> Erst der Beleg, dann der Vorschlag</h2>
+    <p class="lead">Wer zuerst den Vorschlag liest, übersieht Fehler leichter. Darum prüft Mira immer in derselben Reihenfolge.</p>
+    <div id="reihe-pruefen"></div>
+    <div id="pruefen-info" hidden>
+      <p>Probier es am nächsten Beleg:</p>
+      <div class="nachricht freigabe"><b>E-Mail der Stadtwerke</b><dl><div><dt>Wofür</dt><dd>Strom im Februar</dd></div><div><dt>Betrag</dt><dd>200 €</dd></div><div><dt>Bezahlt</dt><dd>am 05.02. vom Bankkonto abgebucht</dd></div></dl></div>
+      <div class="nachricht freigabe"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Werkzeuge und Maschinen an Bank 200 €</dd></div></dl></div>
+      <p><strong>Überleg:</strong> Was machst du damit?</p>
+      <div class="choices" id="strom"><button type="button" class="choice">Den Vorschlag übernehmen. Der Betrag stimmt ja.</button><button type="button" class="choice">Ändern in: Strom an Bank 200 €</button><button type="button" class="choice">Ändern in: Bank an Strom 200 €</button></div>
+    <p class="fb" id="fb-strom" aria-live="polite"></p>
+    </div>
+    <div id="strom-info" hidden>
+      <div class="schema">
+        <div><b>Beleg</b>Gehört er zum Betrieb? Ist er schon gebucht? Ist es nur ein Angebot?</div>
+        <div><b>Zahlen</b>Stimmen Datum und Endbetrag?</div>
+        <div><b>Konten</b>Passen beide Konten? Steht das richtige zuerst?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="daten" data-tab="Daten">
+    <h2><span class="step-no">4</span> Was darf hinein?</h2>
+    <p class="lead">Viele KI-Werkzeuge laufen nicht auf Miras Computer, sondern irgendwo im Internet. Alles, was sie hochlädt, verlässt ihre Werkstatt.</p>
+    <div id="sortieren-daten"></div>
+    <div id="daten-info" hidden>
+      <p>Lohn, Krankheit, Adressen und Telefonnummern gehören zu einem Menschen. Solche <strong>persönlichen Daten</strong> sind geschützt.</p>
+      <ul>
+        <li>Benutze im Betrieb nur Programme, die der Betrieb geprüft und erlaubt hat.</li>
+        <li>Brauchst du einen Namen nicht, dann schwärze ihn vor dem Hochladen.</li>
+        <li>Bist du unsicher, frag zuerst. Hochgeladenes holst du vielleicht nicht mehr zurück.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="auftrag" data-tab="Auftrag">
+    <h2><span class="step-no">5</span> Ein guter Auftrag macht weniger Fehler</h2>
+    <p class="lead">Was die KI liefert, hängt auch davon ab, was du ihr schreibst. Dieser Auftrag heißt <strong>Prompt</strong>.</p>
+    <p><strong>Überleg:</strong> Welcher Prompt hilft Mira am meisten?</p>
+    <div class="choices" id="prompts"><button type="button" class="choice">„Mach mal meine Buchhaltung.“</button><button type="button" class="choice">„Lies den Beleg. Schreib Datum, Firma und Endbetrag in eine Tabelle. Was du nicht sicher lesen kannst, nennst du ‚unklar‘.“</button><button type="button" class="choice">„Lies den Beleg und mach auf keinen Fall Fehler!“</button></div>
+    <p class="fb" id="fb-prompts" aria-live="polite"></p>
+    <div id="auftrag-info" hidden>
+      <div class="schema">
+        <div><b>Was genau?</b>Nenne die Angaben, die du brauchst.</div>
+        <div><b>Welche Form?</b>Zum Beispiel eine Tabelle.</div>
+        <div><b>Und wenn unklar?</b>Erlaube der KI, „unklar“ zu schreiben. Dann rät sie seltener.</div>
+      </div>
+      <p class="note">Auch der beste Prompt ersetzt das Prüfen nicht.</p>
+    </div>
+  </section>
+  </div>
+
+  <section class="card ueben-block t6" id="ueben">
+    <h2>Üben</h2>
+    <p class="note">Du brauchst dafür kein KI-Werkzeug: Alle Vorschläge sind vorbereitet und mit Absicht nicht alle richtig. Bei den Auswahlfragen zählt der erste Versuch.</p>
+    <div id="uebungen">
+      <section class="card" id="u-check" data-tab="Kurz-Check"><h3>Kurz-Check</h3><div id="quiz-check"></div></section>
+      <section class="card" id="u-faelle" data-tab="● Stimmt es?"><h3>● Stimmt der Vorschlag?</h3>
+        <p>Schau zuerst auf den Beleg, dann auf den Vorschlag der KI.</p><div id="quiz-faelle"></div></section>
+      <section class="card" id="u-besser" data-tab="●● Ändern"><h3>●● Verbessere den Vorschlag</h3>
+        <p>Diese Vorschläge der KI sind falsch oder unsicher.</p><div id="quiz-besser"></div></section>
+      <section class="card" id="u-liste" data-tab="●●● Liste"><h3>●●● Acht Buchungen auf einmal</h3>
+        <p>Die KI hat eine ganze Liste vorbereitet. Mira soll sie freigeben. Links steht, was auf dem Beleg steht.</p><div id="liste"></div></section>
+      <section class="card" id="u-rat" data-tab="●●● Rat"><h3>●●● Was ist der beste Weg?</h3><div id="quiz-rat"></div></section>
+      <section class="card" id="u-selbst" data-tab="★ Selbst"><h3>★ Freiwillig: Probier es selbst aus</h3>
+        <p>Frag zuerst deine Lehrkraft, ob und welches KI-Werkzeug du benutzen darfst. Ohne KI-Werkzeug geht es auch: Dann füllst du die Tabelle selbst aus und vergleichst am Ende.</p>
+        <ol>
+          <li>Öffne die vier Übungsbelege. Such selbst Datum und Endbetrag und schreib sie auf.<br><a class="btn" href="belege-mit-ki-uebungsbelege.pdf" download>Übungsbelege herunterladen (PDF)</a></li>
+          <li>Lade die Datei in das KI-Werkzeug und füge diesen Prompt ein:
+            <div class="nachricht" style="max-width:none"><p>Du hilfst mir bei der Buchführung einer Fahrradwerkstatt. Lies die Belege und erstelle eine Tabelle mit diesen Spalten: Beleg, Datum (Tag.Monat.Jahr), Firma, wofür, Endbetrag in Euro, Vorschlag für den Buchungssatz. Benutze nur diese Konten: Bank, Kasse, Werkzeuge und Maschinen, Ersatzteillager, Miete, Löhne, Strom, Werbung, Reparaturen, Kurse. Wenn du etwas nicht sicher lesen kannst, schreib „unklar“. Rate nicht. Wenn ein Beleg nicht gebucht werden muss, schreib „nicht buchen“ und den Grund.</p></div>
+            <button type="button" class="btn secondary kopieren" data-text="Du hilfst mir bei der Buchführung einer Fahrradwerkstatt. Lies die Belege und erstelle eine Tabelle mit diesen Spalten: Beleg, Datum (Tag.Monat.Jahr), Firma, wofür, Endbetrag in Euro, Vorschlag für den Buchungssatz. Benutze nur diese Konten: Bank, Kasse, Werkzeuge und Maschinen, Ersatzteillager, Miete, Löhne, Strom, Werbung, Reparaturen, Kurse. Wenn du etwas nicht sicher lesen kannst, schreib „unklar“. Rate nicht. Wenn ein Beleg nicht gebucht werden muss, schreib „nicht buchen“ und den Grund.">Prompt kopieren</button></li>
+          <li>Vergleich jede Zeile mit dem Beleg. Welche Fehler hat die KI gemacht? Hat sie „unklar“ oder „nicht buchen“ geschrieben?</li>
+        </ol>
+        <details class="card"><summary>Lösung zum Vergleichen</summary>
+          <div class="table-wrap"><table class="plain"><tbody><tr><th></th><th>Datum und Betrag</th><th>Buchung</th></tr><tr><th>A</th><td>07.05.2030<br>47 €</td><td>Werbung an Kasse 47 €<br><small>50 € ist nur das gegebene Geld.</small></td></tr><tr><th>B</th><td>12.05.2030<br>180 €</td><td>Strom an Bank 180 €<br><small>Das Guthaben ist schon abgezogen. Gebucht wird am Tag der Abbuchung.</small></td></tr><tr><th>C</th><td>–<br></td><td>nicht buchen<br><small>Es ist nur ein Angebot.</small></td></tr><tr><th>D</th><td>05.06.2030<br>64 €</td><td>Bank an Reparaturen 64 €<br><small>Hier bekommt Mira Geld. Das Datum ist der 5. Juni.</small></td></tr></tbody></table></div>
+          <p>Hatte die KI alles richtig? Das kann sein. Beim nächsten Mal kann es anders ausgehen, sogar mit denselben Belegen.</p></details></section>
+    </div>
+  </section>
+
+  <section class="card merkblatt-block t6" id="merkblatt">
+    <a class="mb-vorschau" href="belege-mit-ki-merkblatt.pdf"><img src="belege-mit-ki-merkblatt.webp" width="496" height="702" loading="lazy"
+       alt="Vorschau des Infoblatts: Arbeitsteilung zwischen KI und Mensch, Prüfliste in drei Schritten, Datenschutz und ein Prompt zum Abschreiben."></a>
+    <div>
+      <h2>📄 Infoblatt zum Mitnehmen</h2>
+      <p class="lead">Alles Wichtige aus diesem Modul auf einer Seite – zum Ausdrucken, Abheften und Wiederholen.</p>
+      <ul><li>Was die KI kann und was du selbst tun musst</li><li>Prüfliste: Beleg, Zahlen, Konten</li><li>Diese Daten gehören nicht in eine KI</li><li>Bausteine für einen guten Prompt</li></ul>
+      <p>Mit QR-Code: Er bringt dich vom Papier direkt zurück zu den Übungen.</p>
+      <div class="btn-row"><a class="btn" href="belege-mit-ki-merkblatt.pdf">Infoblatt öffnen</a><a class="btn secondary" href="belege-mit-ki-merkblatt.pdf" download>Herunterladen</a></div>
+    </div>
+  </section>
+
+
+<script src="../../assets/gestaltung.js?v=c2919ae498"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { pick, quiz } = window.Kurs;
+  const B = window.Bausteine;
+  const $ = (id) => document.getElementById(id);
+  const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const mischeAntworten = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
+
+  const zeig = (...ids) => () => ids.forEach((id) => { $(id).hidden = false; });
+  B.anklicken($("vorschlag-klick"), { aufgabe: "Das schlägt die KI vor. Eine Zeile stimmt nicht. Klick sie an.", kopf: ["Angabe", "Vorschlag der KI"], zeilen: [["Datum", "12.03.2030"], ["Firma", "Druckerei Blattwerk"], ["Was?", "Flyer für die Werkstatt"], ["Betrag", "50 €"], ["Buchungssatz", "Werbung an Kasse"]], richtig: [3],
+    ok: "✔ Gefunden! Die Flyer kosten 37 €. 50 € hat Mira nur gegeben und 13 € zurückbekommen.", onDone: zeig("vorschlag-info") });
+  pick($("warum"), { right: 1, fb: $("fb-warum"), miss: ["Eine KI hat keine Absichten. Sie berechnet, welche Antwort gut passt.", "", "Das Programm hat normal gearbeitet. Solche Fehler passieren auch dann."],
+    why: "Auch die 50 € stehen als Betrag auf dem Bon. Dass Mira so viel nicht bezahlt hat, fällt der KI nicht auf.", onDone: zeig("warum-info") });
+  B.sortieren($("sortieren-arbeit"), { aufgabe: "Was kann Mira der KI geben, was bleibt ihre Aufgabe?", koerbe: ["kann die KI vorbereiten", "muss Mira selbst tun"], karten: [{"text": "den Text von einem Foto ablesen", "korb": 0, "tipp": "Ist das vor allem Lesen und Abtippen?"}, {"text": "50 Belege schnell in eine Tabelle schreiben", "korb": 0, "tipp": "Wer ist bei so vielen gleichen Schritten schneller?"}, {"text": "ein passendes Konto vorschlagen", "korb": 0, "tipp": "Es ist nur ein Vorschlag. Wer kann den schnell machen?"}, {"text": "wissen, ob die Ware wirklich angekommen ist", "korb": 1, "tipp": "Steht das auf der Rechnung?"}, {"text": "entscheiden, ob ein Einkauf privat war", "korb": 1, "tipp": "Wer weiß, wofür Mira die Torte gekauft hat?"}, {"text": "für die Buchführung geradestehen", "korb": 1, "tipp": "Wen fragt das Finanzamt, wenn etwas falsch ist?"}],
+    ok: "✔ Richtig! Die KI nimmt Mira das Abtippen ab, nicht das Entscheiden.", onDone: zeig("teilen-info") });
+  B.reihenfolge($("reihe-pruefen"), { aufgabe: "In welcher Reihenfolge prüft Mira?", schritte: ["Den Beleg ansehen: Muss er überhaupt gebucht werden?", "Datum und Betrag selbst auf dem Beleg suchen", "Mit dem Vorschlag der KI vergleichen", "Den Buchungssatz prüfen", "Den Vorschlag freigeben oder ändern"],
+    ok: "✔ Richtig! Der Beleg kommt zuerst, die Freigabe zuletzt.", onDone: zeig("pruefen-info") });
+  pick($("strom"), { right: 1, fb: $("fb-strom"), miss: ["Der Betrag stimmt. Aber steht nach der Buchung wirklich eine neue Maschine in der Werkstatt?", "", "Das Konto Strom ist richtig. Aber Aufwand steht im Soll. Was steht dann zuerst?"],
+    why: "Strom ist verbraucht und damit Aufwand. Er steht im Soll.", onDone: zeig("strom-info") });
+  B.sortieren($("sortieren-daten"), { aufgabe: "Mira probiert ein neues KI-Werkzeug aus dem Internet aus. Was darf sie hochladen?", koerbe: ["darf hinein", "gehört nicht hinein"], karten: [{"text": "eine Rechnung der Druckerei an die Werkstatt, ohne Namen von Personen", "korb": 0, "tipp": "Steht dort etwas über eine einzelne Person?"}, {"text": "ein erfundener Übungsbeleg", "korb": 0, "tipp": "Gibt es diese Person wirklich?"}, {"text": "die Preisliste, die auch im Schaufenster hängt", "korb": 0, "tipp": "Ist das ein Geheimnis?"}, {"text": "die Lohnabrechnung vom Azubi", "korb": 1, "tipp": "Wen geht sein Lohn etwas an?"}, {"text": "die Liste mit Namen und Adressen aller Kunden", "korb": 1, "tipp": "Haben die Kunden das erlaubt?"}, {"text": "das Passwort für das Onlinebanking", "korb": 1, "tipp": "Wem darf man das geben?"}, {"text": "die Krankmeldung vom Azubi", "korb": 1, "tipp": "Gesundheit ist besonders geschützt."}],
+    ok: "✔ Richtig! Daten über einzelne Menschen und Geheimnisse bleiben draußen.", onDone: zeig("daten-info") });
+  pick($("prompts"), { right: 1, fb: $("fb-prompts"), miss: ["Woher soll die KI wissen, welche Angaben und Konten Mira braucht?", "", "Das klingt streng, hilft aber nicht. Die KI merkt ihre Fehler oft nicht."],
+    why: "Dieser Prompt nennt die Angaben, die Form und was bei Zweifeln passieren soll.", onDone: zeig("auftrag-info") });
+
+  quiz($("quiz-check"), mix([{"q": "Wer ist verantwortlich, wenn Mira einen falschen Vorschlag der KI übernimmt?", "options": ["Mira", "die KI", "niemand"], "right": 0, "why": "Die KI schlägt nur vor. Wer freigibt, trägt die Verantwortung."}, {"q": "Die KI schreibt sehr sicher: „Der Betrag ist 50 €.“ Was bedeutet das?", "options": ["Nichts. Du musst trotzdem nachsehen.", "Der Betrag stimmt bestimmt.", "Der Betrag ist bestimmt falsch."], "right": 0, "why": "Eine KI klingt auch dann sicher, wenn sie sich irrt."}, {"q": "Womit vergleichst du den Vorschlag der KI?", "options": ["mit dem Beleg", "mit einer zweiten Frage an dieselbe KI", "mit deinem Gefühl"], "right": 0, "why": "Nur auf dem Beleg steht, was wirklich passiert ist. Dieselbe KI kann denselben Fehler zweimal machen."}, {"q": "Warum schaust du <b>zuerst</b> auf den Beleg und erst dann auf den Vorschlag?", "options": ["Sonst siehst du leicht nur, was du schon erwartest.", "Weil der Vorschlag sonst verschwindet.", "Weil die Reihenfolge Gesetz ist."], "right": 0, "why": "Wer zuerst „50 €“ liest, findet auf dem Bon auch eine 50. Das ist die beste Falle."}, {"q": "Welche Zahl auf einem Kassenbon musst du buchen?", "options": ["den Endbetrag", "das gegebene Geld", "das Rückgeld"], "right": 0, "why": "Der Endbetrag ist der Preis. Er heißt auf dem Bon oft „Summe“ oder „Gesamt“."}, {"q": "Mira möchte eine Lohnabrechnung schnell mit irgendeiner KI-App lesen. Was spricht dagegen?", "options": ["Darin stehen geschützte Daten einer Person.", "Lohn muss man nicht buchen.", "Eine KI kann keine Zahlen lesen."], "right": 0, "why": "Solche Daten dürfen nur in Programme, die der Betrieb dafür geprüft und erlaubt hat."}, {"q": "Ein Angebot über 900 € liegt im Posteingang. Was wird gebucht?", "options": ["nichts", "900 € als Aufwand", "900 € als Ertrag"], "right": 0, "why": "Bei einem Angebot ist noch nichts gekauft und nichts bezahlt."}]).map(mischeAntworten));
+  quiz($("quiz-faelle"), mix([{"q": "Was machst du mit diesem Vorschlag?<div class=\"nachricht freigabe\"><b>Nachricht der Stadtwerke</b><dl><div><dt>Wofür</dt><dd>Strom im März</dd></div><div><dt>Abgebucht</dt><dd>210 € vom Bankkonto</dd></div></dl></div><div class=\"nachricht freigabe\"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Strom an Bank 210 €</dd></div></dl></div>", "options": ["übernehmen", "nicht so übernehmen"], "right": 0, "why": "Betrag und Konten stimmen. Strom ist Aufwand und steht im Soll."}, {"q": "Was machst du mit diesem Vorschlag?<div class=\"nachricht freigabe\"><b>Foto: Kassenbon der Druckerei</b><dl><div><dt>Plakate</dt><dd>35 €</dd></div><div><dt>Bar gegeben</dt><dd>40 €</dd></div><div><dt>Zurück</dt><dd>5 €</dd></div></dl></div><div class=\"nachricht freigabe\"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Werbung an Kasse 40 €</dd></div></dl></div>", "options": ["übernehmen", "nicht so übernehmen"], "right": 1, "why": "Die Plakate kosten 35 €. Die 40 € hat Mira nur gegeben, 5 € bekam sie zurück."}, {"q": "Was machst du mit diesem Vorschlag?<div class=\"nachricht freigabe\"><b>E-Mail vom Werkzeughaus</b><dl><div><dt>Betreff</dt><dd>Unser Angebot für Sie</dd></div><div><dt>Hebebühne</dt><dd>2.400 €</dd></div></dl></div><div class=\"nachricht freigabe\"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Werkzeuge und Maschinen an Bank 2.400 €</dd></div></dl></div>", "options": ["übernehmen", "nicht so übernehmen"], "right": 1, "why": "Es ist nur ein Angebot. Mira hat nichts gekauft und nichts bezahlt."}, {"q": "Was machst du mit diesem Vorschlag?<div class=\"nachricht freigabe\"><b>Kartenzahlung in der Werkstatt</b><dl><div><dt>Kunde zahlt</dt><dd>Reparatur, 80 €</dd></div></dl></div><div class=\"nachricht freigabe\"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Bank an Reparaturen 80 €</dd></div></dl></div>", "options": ["übernehmen", "nicht so übernehmen"], "right": 0, "why": "Das Geld kommt auf das Bankkonto, der Ertrag steht im Haben."}, {"q": "Was machst du mit diesem Vorschlag?<div class=\"nachricht freigabe\"><b>E-Mail der Druckerei</b><dl><div><dt>Betreff</dt><dd>Kopie Ihrer Rechnung 118</dd></div><div><dt>Betrag</dt><dd>60 €</dd></div><div><dt>Notiz von Mira</dt><dd>118 schon gebucht</dd></div></dl></div><div class=\"nachricht freigabe\"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Werbung an Bank 60 €</dd></div></dl></div>", "options": ["übernehmen", "nicht so übernehmen"], "right": 1, "why": "Rechnung 118 ist schon gebucht. Mit der Kopie stünde sie zweimal im Buch."}, {"q": "Was machst du mit diesem Vorschlag?<div class=\"nachricht freigabe\"><b>Abbuchung vom Bankkonto</b><dl><div><dt>Wofür</dt><dd>Miete Werkstatt, April</dd></div><div><dt>Betrag</dt><dd>900 €</dd></div></dl></div><div class=\"nachricht freigabe\"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Miete an Bank 900 €</dd></div></dl></div>", "options": ["übernehmen", "nicht so übernehmen"], "right": 0, "why": "Betrag und Konten stimmen."}, {"q": "Was machst du mit diesem Vorschlag?<div class=\"nachricht freigabe\"><b>Foto: Kassenbon der Bäckerei</b><dl><div><dt>Torte</dt><dd>28 €, bar</dd></div><div><dt>Notiz von Mira</dt><dd>für Mamas Geburtstag</dd></div></dl></div><div class=\"nachricht freigabe\"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Werbung an Kasse 28 €</dd></div></dl></div>", "options": ["übernehmen", "nicht so übernehmen"], "right": 1, "why": "Die Torte ist privat. Mit Werbung für die Werkstatt hat sie nichts zu tun."}, {"q": "Was machst du mit diesem Vorschlag?<div class=\"nachricht freigabe\"><b>Kursgebühr</b><dl><div><dt>Teilnehmer zahlt</dt><dd>20 €, bar</dd></div><div><dt>Wofür</dt><dd>Kurs: Fahrrad selbst reparieren</dd></div></dl></div><div class=\"nachricht freigabe\"><b>Vorschlag der KI</b><dl><div><dt>Buchung</dt><dd>Kasse an Kurse 20 €</dd></div></dl></div>", "options": ["übernehmen", "nicht so übernehmen"], "right": 0, "why": "Bargeld kommt in die Kasse, der Ertrag steht im Haben."}]));
+  quiz($("quiz-besser"), mix([{"q": "Beleg: Mira bezahlt Flyer für 45 € bar. KI: <b>Kasse an Werbung 45 €</b>. Wie heißt es richtig?", "options": ["Werbung an Kasse 45 €", "Werbung an Bank 45 €", "Kasse an Bank 45 €"], "right": 0, "why": "Aufwand steht im Soll, also zuerst. Bar bezahlt heißt Kasse."}, {"q": "Beleg: Ein Kunde zahlt 120 € für eine Reparatur mit Karte. KI: <b>Kasse an Reparaturen 120 €</b>. Wie heißt es richtig?", "options": ["Bank an Reparaturen 120 €", "Reparaturen an Bank 120 €", "Reparaturen an Kasse 120 €"], "right": 0, "why": "Bei einer Kartenzahlung kommt das Geld auf das Bankkonto."}, {"q": "Beleg: Mira kauft einen Montageständer für 300 € und überweist. KI: <b>Werbung an Bank 300 €</b>. Wie heißt es richtig?", "options": ["Werkzeuge und Maschinen an Bank 300 €", "Bank an Werkzeuge und Maschinen 300 €", "Reparaturen an Bank 300 €"], "right": 0, "why": "Der Montageständer bleibt lange in der Werkstatt. Er ist kein Aufwand für Werbung."}, {"q": "Beleg: „Reifen 180 €, Rabatt 20 €, zu zahlen 160 €“, überwiesen. KI: <b>Ersatzteillager an Bank 180 €</b>. Wie heißt es richtig?", "options": ["Ersatzteillager an Bank 160 €", "Ersatzteillager an Bank 200 €", "Ersatzteillager an Bank 20 €"], "right": 0, "why": "Gebucht wird, was Mira wirklich zahlt. Die KI hat den Rabatt übersehen."}, {"q": "Auf einem englischen Beleg steht als Datum <b>03/04/2030</b>. Die KI schreibt „3. April“. Was tust du?", "options": ["Nachfragen oder im Konto nachsehen. Es kann auch der 4. März sein.", "„3. April“ übernehmen.", "Das Datum weglassen."], "right": 0, "why": "In den USA steht der Monat vorn. Das Bankkonto zeigt, wann Mira wirklich bezahlt hat."}]).map(mischeAntworten));
+  quiz($("quiz-rat"), mix([{"q": "Der Azubi sagt: „Die KI hatte zehnmal recht. Ab jetzt müssen wir nicht mehr prüfen.“ Was antwortest du?", "options": ["Auch beim elften Beleg kann ein Fehler sein. Wir prüfen weiter, bei hohen Beträgen besonders genau.", "Stimmt, zehnmal reicht als Beweis.", "Dann dürfen wir die KI gar nicht mehr benutzen."], "right": 0, "why": "Gerade wenn lange alles stimmt, schaut man nicht mehr genau hin."}, {"q": "Mira hat 60 Belege und wenig Zeit. Welcher Plan ist am besten?", "options": ["Die KI füllt die Tabelle aus. Mira vergleicht jede Zeile mit dem Beleg.", "Die KI füllt aus, Mira gibt alles auf einmal frei.", "Die KI prüft ihre Tabelle selbst, dann ist sie fertig."], "right": 0, "why": "Vergleichen geht viel schneller als Abtippen. So spart Mira Zeit und behält die Kontrolle."}, {"q": "Die Summe der KI-Tabelle ist 90 € höher als die Abbuchungen auf dem Kontoauszug. Was tust du zuerst?", "options": ["Zeile für Zeile mit dem Kontoauszug vergleichen und den Fehler suchen.", "90 € als „Sonstiges“ abziehen.", "Den Kontoauszug an die Tabelle anpassen."], "right": 0, "why": "Der Kontoauszug zeigt, was wirklich bezahlt wurde. Vielleicht ist ein Beleg doppelt."}, {"q": "Der Azubi will Belege mit seiner privaten KI-App auf dem Handy lesen. Was sagt Mira?", "options": ["Nein, nur mit dem Programm, das der Betrieb geprüft und erlaubt hat.", "Ja, Hauptsache es geht schnell.", "Ja, wenn er den Chat danach löscht."], "right": 0, "why": "Niemand im Betrieb weiß, was die App mit den Daten macht. Löschen im Chat hilft dann vielleicht nicht mehr."}]).map(mischeAntworten));
+  B.anklicken($("liste"), { aufgabe: "Welche drei Vorschläge darf Mira nicht freigeben? Klick sie an.", kopf: ["Beleg", "Vorschlag der KI"], zeilen: [["Überweisung: Lohn für den Azubi, 800 €", "Löhne an Bank 800 €"], ["Bar: Teilnehmer zahlen den Kurs, 60 €", "Kasse an Kurse 60 €"], ["Karte: Kunde zahlt eine Reparatur, 115 €", "Bank an Reparaturen 151 €"], ["Überweisung: neue Bohrmaschine, 650 €", "Werkzeuge und Maschinen an Bank 650 €"], ["Bar: Kunde zahlt eine Reparatur, 35 €", "Reparaturen an Kasse 35 €"], ["Abbuchung: Anzeige in der Zeitung, 90 €", "Werbung an Bank 90 €"], ["Abbuchung: Strom, 210 €", "Miete an Bank 210 €"], ["Mira bringt 500 € aus der Kasse zur Bank", "Bank an Kasse 500 €"]], richtig: [2, 4, 6],
+    ok: "✔ Gefunden! Aus 115 € wurden 151 €. Bei der Barzahlung sind Soll und Haben vertauscht: Richtig ist Kasse an Reparaturen. Und Strom gehört nicht auf das Konto Miete." });
+
+  new Register($("lernen"), { key: "bf10-ki", after: "ueben", nr: "KI" });
+  new Register($("uebungen"), { offen: true, key: "bf10-ki-ueben" });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht 10. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
