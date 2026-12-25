@@ -143,10 +143,13 @@
       });
     }
 
+    let gestartet = false;
     function show(i, scroll) {
       cur = i;
       refresh();
-      tabs[i].b.scrollIntoView({ block: "nearest", inline: "nearest" });
+      if (gestartet) tabs[i].b.scrollIntoView({ block: "nearest", inline: "nearest" });
+      else bar.scrollLeft = tabs[i].b.offsetLeft - tabs[0].b.offsetLeft;   // beim Laden nur den Balken schieben, nie die Seite (Kopf bleibt sichtbar)
+      gestartet = true;
       if (scroll && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 

@@ -1,0 +1,43 @@
+/* Probebühne: fester Schluss jedes Moduls im Bereich Präsentieren (probebuehne.js). CC BY-SA 4.0 · herrseibert.de */
+.pb { border-top: 6px solid var(--tf, var(--accent)); }
+.pb > h2 { color: var(--tf, var(--accent)); margin-top: 0; font-size: 26px; }
+.pb-schritte { list-style: none; margin: 16px 0; padding: 0; counter-reset: pb; }
+.pb-schritte > li { counter-increment: pb; position: relative; padding: 0 0 16px 54px; }
+.pb-schritte > li::before { content: counter(pb); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; background: var(--tf, var(--accent)); color: var(--surface); }
+.pb-schritte > li:not(:last-child)::after { content: ""; position: absolute; left: 17px; top: 40px; bottom: 4px; width: 2px; background: var(--line); }
+.pb-schritte h3 { margin: 0 0 4px; font-size: 19px; line-height: 36px; }
+.pb-schritte p { margin: 4px 0; }
+.pb-sagen { border-inline-start: 4px solid var(--tf, var(--accent)); background: var(--surface-2); border-radius: 0 10px 10px 0; padding: 8px 14px; }
+.pb-uhr { margin: 10px 0 4px; max-width: 520px; }
+.pb-balken { position: relative; height: 26px; border-radius: 13px; background: var(--surface-2); border: 2px solid var(--line); overflow: hidden; }
+.pb-balken > span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ch1); }
+.pb-balken > i { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--text); }
+.pb-uhr.reicht .pb-balken > span { background: var(--basis); }
+.pb-uhr.ende .pb-balken > span { background: var(--plus); }
+.pb-zeit { margin: 4px 0 0; color: var(--muted); font-size: .92em; }
+.pb-stand { min-height: 1.6em; margin: 6px 0; font-weight: 600; }
+/* Ansicht für den Beamer */
+.pb-beamer { position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--text); display: grid;
+  grid-template-rows: 1fr auto; padding: 3vh 5vw; overflow: auto; }
+.pb-beamer .pb-gross { align-self: center; font-size: clamp(20px, 3.4vw, 46px); line-height: 1.35; max-width: 32em; }
+.pb-beamer .pb-gross h3 { font-size: 1.5em; margin: 0 0 .4em; color: var(--tf, var(--accent)); line-height: 1.15; }
+.pb-beamer .pb-gross p { margin: .35em 0; }
+.pb-beamer .pb-uhr { max-width: none; }
+.pb-beamer .pb-balken { height: 1.3em; border-radius: .65em; }
+.pb-beamer .btn { font-size: clamp(15px, 1.5vw, 22px); }
+.pb-fuss { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-top: 2vh; }
+.pb-fuss .pb-zahl { margin-inline-start: auto; color: var(--muted); font-weight: 700; }
+[dir="rtl"] .pb-schritte > li { padding: 0 54px 16px 0; } [dir="rtl"] .pb-schritte > li::before { left: auto; right: 0; }
+@media print { .pb .btn-row, .pb-uhr { display: none; } }
+
+/* Vorträge zum Lesen und Zuklappen, Themenpakete */
+.vortrag { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 14px 18px; margin: 12px 0; font-size: 18px; }
+.vortrag p { margin: 6px 0; }
+.satzmuster td:first-child { font-weight: 700; }
+.pakete > details { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 10px 0; background: var(--surface); }
+.pakete > details > summary { font-size: 18px; }
+.pakete li { margin: 4px 0; }
+.pakete .quellen { font-size: 14px; color: var(--muted); }
+.muster-bild { display: block; max-width: 320px; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.zwei-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; align-items: start; }
