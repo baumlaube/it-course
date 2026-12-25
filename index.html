@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/kurs.css?v=67c0cd6f01">
+<link rel="stylesheet" href="assets/kurs.css?v=d7d7e69b32">
 <script src="assets/i18n.js?v=a631499461" data-page="index" data-langs="de"></script>
 <script src="assets/kurs.js?v=e63a3161b4"></script>
 </head>
@@ -47,6 +47,22 @@
       klare E-Mails und Briefe, gute Bilder und Folien. Dazu: wie Buchführung funktioniert und wie du dein eigenes Geld
       und deine Daten schützt.</p>
   </section>
+
+  <!-- Sommergruß: erscheint jedes Jahr vom 1. August bis 14. September von selbst. Vorschau: index.html?gruss=sommer -->
+  <figure class="sommergruss" id="sommergruss" hidden>
+    <img data-src="assets/sommerferien.webp" width="1152" height="288" alt="Mira sitzt am Strand im Liegestuhl und trinkt Limonade.">
+    <p><strong>Schöne Sommerferien!</strong><span>Erholt euch gut. Im September geht es weiter.</span></p>
+    <figcaption>Bild generiert von Gemini</figcaption>
+  </figure>
+  <script>
+  (function () {
+    const d = new Date(), tag = (d.getMonth() + 1) * 100 + d.getDate();
+    if ((tag < 801 || tag > 914) && !/[?&]gruss=sommer\b/.test(location.search)) return;
+    const g = document.getElementById("sommergruss"), b = g.querySelector("img");
+    b.src = b.dataset.src;
+    g.hidden = false;
+  })();
+  </script>
 
   <!-- lernpfad: erzeugt von tools/lernpfad.py -->
   <ul class="bereiche">
