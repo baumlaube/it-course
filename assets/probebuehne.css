@@ -41,3 +41,15 @@
 .pakete .quellen { font-size: 14px; color: var(--muted); }
 .muster-bild { display: block; max-width: 320px; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .zwei-spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; align-items: start; }
+
+/* Sprechen üben (sprechen.js) */
+.sw-text { line-height: 2.3; font-size: 18px; }
+.sw-wort { font: inherit; color: inherit; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; line-height: 1.3; cursor: pointer; }
+.sw-wort[aria-pressed="true"] { background: var(--tf, var(--accent)); border-color: var(--tf, var(--accent)); color: var(--surface); font-weight: 700; }
+.sw-zahl { color: var(--muted); }
+.sw-karte, .stichkarte { background: #fffdf4; color: #26323d; border: 1px solid #d8cfa8; border-radius: 8px; box-shadow: 0 2px 6px rgb(0 0 0 / .18); padding: 14px 18px; max-width: 380px; min-height: 110px; margin: 12px 0; font-size: 19px; }
+.sw-karte strong { font-size: 14px; color: #6b5f2e; } .sw-karte p, .stichkarte p { margin: 4px 0; }
+.stichkarte .zeichen { color: #b0390a; font-weight: 700; }
+.stichkarte.voll { font-size: 11.5px; line-height: 1.3; }
+.bt-feld { display: grid; place-content: center; gap: 8px; text-align: center; min-height: 170px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 18px; margin: 12px 0; }
+.bt-feld strong { font-size: 28px; line-height: 1.2; }
