@@ -968,3 +968,28 @@ table.kalkulation tr.summe td { font-weight: 700; border-top: 2px solid var(--tf
 .preisrechner { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 16px; margin: 10px 0; }
 .preisrechner label { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--muted); }
 .preisrechner input { width: 6.5em; font: inherit; font-size: 17px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
+
+/* Bilanzen aus drei Jahren (Geld und Buchführung, Kl. 9) */
+table.jahre { max-width: 620px; }
+table.jahre caption { text-align: start; font-weight: 800; margin-bottom: 4px; }
+table.jahre td:nth-child(n+2), table.jahre thead th:nth-child(n+2) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.jahre .teil th { padding-top: 12px; color: var(--tf, var(--accent)); }
+table.jahre .summe td { font-weight: 800; border-top: 2px solid var(--text); }
+.zitat { margin: 12px 0; padding: 10px 14px; border-inline-start: 4px solid var(--tf, var(--accent)); background: var(--surface-2); border-radius: 8px; }
+.tabelle-nochmal { margin: 10px 0; }
+.tabelle-nochmal summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+.saeulen { margin: 14px 0; max-width: 460px; --s0: #a16207; --s1: #1d4ed8; }
+:root[data-theme="dark"] .saeulen { --s0: #f2c14e; --s1: #8ab4ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .saeulen { --s0: #f2c14e; --s1: #8ab4ff; } }
+.saeulen figcaption { font-weight: 800; }
+.saeulen svg { display: block; width: 100%; height: auto; }
+.saeulen path { stroke: var(--text); stroke-width: 1.5; }
+.saeulen rect.s0 { fill: var(--s0); } .saeulen rect.s1 { fill: var(--s1); }
+.saeulen text { font-size: 13px; text-anchor: middle; fill: var(--text); }
+.saeulen text.jahr { font-weight: 700; font-size: 14px; }
+.saeulen .legende { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 8px; font-size: 15px; }
+.saeulen .legende span::before { content: ""; display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; }
+.saeulen .legende .s0::before { background: var(--s0); } .saeulen .legende .s1::before { background: var(--s1); }
+.saeulen .einheit { margin: 0; font-size: 14px; color: var(--muted); }
+.dreier { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 18px; }
+@media (max-width: 520px) { table.jahre { font-size: 14px; } table.jahre th, table.jahre td { padding: 6px 4px; } }
