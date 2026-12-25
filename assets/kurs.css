@@ -357,6 +357,11 @@ details.woerter td { text-align: start; }
 @media (max-width: 640px) {
   .reg-tab:not(.active) .reg-label { display: none; }
   .reg-tab { padding: 8px 10px 9px; }
+  /* Nummern nie zusammenschieben: Nur der offene Reiter darf seinen Text kürzen. Ab fünf Reitern nur Nummern, der Titel steht direkt darunter. */
+  .reg-tab { flex: none; }
+  .reg-tab.active { flex: 0 1 auto; }
+  .reg-tabs:has(> .reg-tab:nth-of-type(5)) .reg-tab { flex: 1 1 0; justify-content: center; padding-inline: 2px; }
+  .reg-tabs:has(> .reg-tab:nth-of-type(5)) .reg-tab .reg-label { display: none; }
 }
 
 /* Lektionsnummer rechts im Reiterbalken (nicht am Handy) */
