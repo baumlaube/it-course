@@ -132,7 +132,7 @@
       if (ok === luecken.length) {
         window.Kurs.feedback(fb, o.gut || T("✔ Alle Felder sitzen."), "ok");
         el.classList.add("fertig");
-      } else window.Kurs.feedback(fb, `${ok} ${T("von")} ${luecken.length} ${T("Lücken stimmen. Die roten noch einmal.")}`, "hint");
+      } else window.Kurs.feedback(fb, `${ok} ${T("von")} ${luecken.length} ${T("Lücken stimmen. Füll die leeren und verbessere die roten.")}`, "hint");
     });
   }
 
@@ -173,12 +173,16 @@
       } else {
         meld.className = "fb show hint sd-meldung";
         const keiner = daten.every((r) => !p.test(r)), alle = daten.every((r) => p.test(r));
-        const tipp = (o.versteckt && ok === 0) ? T("Genau verkehrt herum! Beim Versteckten Absatz sagt die Bedingung, wann der Absatz verschwindet.")
+        const ist = (r) => (p.test(r) ? dann.value : sonst.value), leerz = !o.versteckt && daten.some((r) => ist(r) !== o.ziel(r) && ist(r).trim() === o.ziel(r));
+        const tipp = (!o.versteckt && !dann.value && !sonst.value) ? T("Die Bedingung ist lesbar. Schreib jetzt, welcher Text bei Dann und welcher bei Sonst stehen soll.")
+          : leerz ? T("Bei Dann oder Sonst steht am Anfang oder Ende ein Leerzeichen zu viel. Lösch es hier. Das Leerzeichen tippst du später im Brief.")
+          : (!o.versteckt && ok === 0 && daten.every((r) => (p.test(r) ? sonst.value : dann.value) === o.ziel(r))) ? T("Genau verkehrt herum! Dreh die Bedingung um oder tausch Dann und Sonst.")
+          : (o.versteckt && ok === 0) ? T("Genau verkehrt herum! Beim Versteckten Absatz sagt die Bedingung, wann der Absatz verschwindet.")
           : grenze ? T(`Fast! Schau auf die Grenze: Was passiert genau bei ${p.wert}? > heißt „größer“, >= heißt „größer oder gleich“.`)
           : (keiner && p.op === "==") ? T(`Die Bedingung trifft auf keine Zeile zu. Steht „${p.wert}“ wirklich genau so in der Spalte ${p.feld}? Groß und klein, Leerzeichen!`)
           : (alle && p.op === "==") ? T("Die Bedingung trifft auf alle Zeilen zu.")
           : o.versteckt ? T("Prüf, bei welchen Zeilen der Absatz verschwinden soll.")
-          : T("Die Bedingung funktioniert. Schau, ob Dann und Sonst richtig herum stehen und ob ein Buchstabe fehlt.");
+          : T("Schau auf eine Zeile mit ✘: Stimmt deine Bedingung dort? Dann schreibt Writer den Dann-Text, sonst den Sonst-Text. Prüf auch die Buchstaben.");
         meld.innerHTML = `${ok} ${T("von")} ${daten.length} ${T("Briefen stimmen.")} ${tipp}`;
       }
     }
@@ -215,7 +219,7 @@
       .filter((b) => b.feld !== "– keine –" && (b.verkn !== "– keine –"));
     function trifft(b, r) {
       const zahl = zahlen.includes(b.feld);
-      if (zahl) { const w = Number(b.wert.replace(",", ".")); return b.wert !== "" && !isNaN(w) && OPS[b.op](Number(r[b.feld]), w); }
+      if (zahl) { const w = Number(b.wert.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return b.wert !== "" && !isNaN(w) && OPS[b.op](Number(r[b.feld]), w); }
       return OPS[b.op](String(r[b.feld]).toLowerCase(), b.wert.toLowerCase());
     }
     function rechne() {
@@ -240,7 +244,7 @@
       const tipp = treffer === 0 ? T("Keine Zeile passt. Steht der Wert genau so in der Spalte? Leerzeichen, Tippfehler?")
         : (zuViel && n > 1 && bs.length < 2) ? T("Zu viele! Hier reicht eine Bedingung nicht – nimm die zweite Zeile mit UND dazu.")
         : zuViel ? T("Zu viele: Es kommen Zeilen mit, die keinen Brief bekommen dürfen.")
-        : zuWenig ? T("Zu wenige: Es fehlen Zeilen. Schau auf die Grenze – gehört der Wert selbst dazu? Dann >= statt >.")
+        : zuWenig ? T("Zu wenige: Es fehlen Zeilen. Schau auf die Grenze: Gehört der Wert selbst dazu? Prüf Zeichen und Zahl.")
         : "";
       meld.innerHTML = `${ok} ${T("von")} ${daten.length} ${T("Zeilen stimmen.")} ${tipp}`;
     }
@@ -277,8 +281,9 @@
       }
       el.classList.remove("fertig");
       meld.className = `fb show ${k.length ? "hint" : "info"} sd-meldung`;
-      meld.innerHTML = !k.length ? T("Ohne Sortieren kommen die Etiketten so, wie sie in der Liste stehen. Wähl einen Sortierschlüssel.")
+      meld.innerHTML = !k.length ? T("Ohne Sortieren kommen die Etiketten so, wie sie in der Liste stehen. Rot heißt: Dieses Etikett liegt noch am falschen Platz. Wähl einen Sortierschlüssel.")
         : k[0] !== o.soll[0] ? T(o.tipp1 || "Was ist am wichtigsten? Das kommt in Sortierschlüssel 1.")
+        : k.some((x, i) => x !== o.soll[i]) ? T(`Sortierschlüssel 1 stimmt. Bei gleichem ${o.soll[0]} zählt als Nächstes: ${o.soll[1]}. Schau auf Sortierschlüssel 2.`)
         : T(`Schon besser! Rot markiert: Innerhalb der Gruppe stimmt die Reihenfolge noch nicht – nimm Sortierschlüssel ${k.length + 1} dazu.`);
     }
     keys.forEach((s) => s.addEventListener("input", zeig));

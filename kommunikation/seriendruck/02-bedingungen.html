@@ -26,7 +26,7 @@
 <script src="../../assets/i18n.js?v=a631499461" data-page="kommunikation-seriendruck-02-bedingungen" data-langs="de"></script>
 <script src="../../assets/kurs.js?v=e63a3161b4"></script>
 <script src="../../assets/register.js?v=7d28342a06" defer></script>
-<script src="../../assets/seriendruck.js?v=d94b0f5c6e" defer></script>
+<script src="../../assets/seriendruck.js?v=2af6339b7b" defer></script>
 </head>
 <body>
 
@@ -49,7 +49,7 @@
   </section>
   <details class="card woerter">
     <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
-    <table class="plain"><tbody><tr><th class="wort" lang="de">die Bedingung <small>die Bedingungen</small></th><td>eine Frage, auf die es nur Ja oder Nein gibt: Steht bei Geschlecht ein w?</td></tr><tr><th class="wort" lang="de">der Bedingte Text</th><td>ein Feld in Writer: Je nach Bedingung erscheint der eine oder der andere Text</td></tr><tr><th class="wort" lang="de">Dann</th><td>dieser Text erscheint, wenn die Bedingung stimmt</td></tr><tr><th class="wort" lang="de">Sonst</th><td>dieser Text erscheint, wenn sie nicht stimmt</td></tr><tr><th class="wort" lang="de"><code>==</code> gleich · <code>!=</code> ungleich</th><td>zwei Gleichheitszeichen vergleichen; ein Ausrufezeichen davor heißt „nicht“</td></tr><tr><th class="wort" lang="de">die Anführungszeichen</th><td><code>"w"</code> – Text in einer Bedingung steht immer dazwischen</td></tr><tr><th class="wort" lang="de">die Briefanrede</th><td>die Zeile über dem Text: „Sehr geehrte Frau Brandl,“</td></tr><tr><th class="wort" lang="de">die Mietpartei <small>die Mietparteien</small></th><td>alle, die zusammen in einer Wohnung wohnen und Miete zahlen</td></tr></tbody></table>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">die Bedingung <small>die Bedingungen</small></th><td>eine Frage, auf die es nur Ja oder Nein gibt: Steht bei Geschlecht ein w?</td></tr><tr><th class="wort" lang="de">der Bedingte Text</th><td>ein Feld in Writer: Je nach Bedingung erscheint der eine oder der andere Text</td></tr><tr><th class="wort" lang="de">Dann</th><td>dieser Text erscheint, wenn die Bedingung stimmt</td></tr><tr><th class="wort" lang="de">Sonst</th><td>dieser Text erscheint, wenn sie nicht stimmt</td></tr><tr><th class="wort" lang="de"><code>==</code> gleich · <code>!=</code> ungleich</th><td><code>==</code> heißt „ist gleich“, <code>!=</code> heißt „ist nicht gleich“</td></tr><tr><th class="wort" lang="de">die Anführungszeichen</th><td><code>"w"</code> – Text in einer Bedingung steht immer dazwischen</td></tr><tr><th class="wort" lang="de">die Briefanrede</th><td>die Zeile über dem Text: „Sehr geehrte Frau Brandl,“</td></tr><tr><th class="wort" lang="de">die Mietpartei <small>die Mietparteien</small></th><td>alle, die zusammen in einer Wohnung wohnen und Miete zahlen</td></tr><tr><th class="wort" lang="de">die Kehrwoche</th><td>die Woche, in der eine Mietpartei das Treppenhaus putzt</td></tr><tr><th class="wort" lang="de">das Anschriftfeld</th><td>der Platz für Name und Adresse oben im Brief</td></tr><tr><th class="wort" lang="de">die Ansprechperson <small>die Ansprechpersonen</small></th><td>die Person in einer Firma, an die du schreibst</td></tr></tbody></table>
   </details>
 
   <div id="lernen">
@@ -72,7 +72,7 @@ Sonst:      Lieber</p>
     <h2><span class="step-no">2</span> So schreibst du eine Bedingung</h2>
     <div class="rule"><strong>Spaltenname</strong> · <strong>==</strong> · <strong>"Wert"</strong> &nbsp;→&nbsp; <code>Geschlecht == "w"</code></div>
     <ul>
-      <li><strong>Zwei</strong> Gleichheitszeichen. Ein einzelnes = vergleicht nicht.</li>
+      <li><strong>Zwei</strong> Gleichheitszeichen. Ein einzelnes = vergleicht in Writer nicht – anders als in Calc.</li>
       <li>Text steht in <strong>Anführungszeichen</strong>: <code>"w"</code>. Gerade Zeichen (<kbd>Umschalt</kbd> + <kbd>2</kbd>), keine „schrägen“.</li>
       <li>Groß und klein zählt – beim Spaltennamen und beim Wert: <code>W</code> ist nicht <code>w</code>.</li>
       <li><code>!=</code> heißt „ist nicht“: <code>Ort != "Augsburg"</code> trifft auf alle zu, die nicht aus Augsburg kommen.</li>
@@ -101,30 +101,35 @@ Sonst:      Lieber</p>
 
   <section class="card" id="training2" data-tab="Frau und Herrn">
     <h2><span class="step-no">5</span> Beide Bedingungen</h2>
-    <p class="lead">Zuerst das Anschriftfeld, dann die Briefanrede.</p>
+    <p class="lead">Füll die Felder so aus, dass Writer in jeder Zeile dasselbe schreibt wie in der Spalte Soll. Zuerst das Anschriftfeld, dann die Briefanrede.</p>
     <h3 class="sub">Anschriftfeld, Zeile 1</h3>
     <div id="bed-anschrift"></div>
-    <h3 class="sub">Briefanrede (danach folgen ein Leerzeichen, «Nachname» und ein Komma)</h3>
+    <h3 class="sub">Briefanrede (nur bis „Frau“ oder „Herr“ – der Name kommt danach als Feld)</h3>
     <div id="bed-anrede"></div>
   </section>
 
   <section class="card" id="detektiv" data-tab="Fehlerdetektiv">
     <h2><span class="step-no">6</span> Fehlerdetektiv</h2>
-    <p class="lead">Vier Bedingungen, vier Fehler. In der Datenquelle steht bei Geschlecht immer genau <code>w</code> oder <code>m</code>.</p>
+    <p class="lead">Schau dir jede Bedingung genau an. In der Datenquelle steht bei Geschlecht immer genau <code>w</code> oder <code>m</code>.</p>
     <div id="quiz2"></div>
   </section>
 
   <section class="card" id="writer" data-tab="In Writer">
     <h2><span class="step-no">7</span> In Writer</h2>
     <ol class="howto">
-      <li>Öffne dein Hauptdokument der Party-Einladung aus Modul 1. Lösch das Wort „Hallo“ vor «Vorname».</li>
+      <li>Öffne dein Hauptdokument der Party-Einladung aus Modul 1. Lösch das Wort „Hallo“ vor «Vorname» und lass den Cursor dort stehen.</li>
       <li><kbd>Strg</kbd> + <kbd>F2</kbd> → Register <span class="menue">Funktionen</span> → Typ <span class="menue">Bedingter Text</span>.</li>
       <li>Rechts eintragen: <strong>Bedingung</strong> <code>Geschlecht == "w"</code>, <strong>Dann</strong> <code>Liebe</code>, <strong>Sonst</strong> <code>Lieber</code> → <span class="menue">Einfügen</span>.</li>
-      <li>Tipp danach ein <strong>Leerzeichen</strong>. Dann kommt das Feld «Vorname» und das Komma.</li>
+      <li>Zwischen der Anrede und «Vorname» muss genau ein <strong>Leerzeichen</strong> stehen. Fehlt es, tipp es dazu.</li>
       <li>Mit den Pfeilen der Symbolleiste Serienbrief prüfst du jeden Brief.</li>
-      <li>Im Geschäftsbrief: Zeile 1 im Anschriftfeld ist ein Bedingter Text <code>Frau</code>/<code>Herrn</code>.
-          Die Anrede ist ein zweiter: <code>Sehr geehrte Frau</code>/<code>Sehr geehrter Herr</code>, dann Leerzeichen, «Nachname», Komma.</li>
     </ol>
+    <h3>Für die Übungen</h3>
+    <ul>
+      <li>In einem Geschäftsbrief (Übung 1: Kehrwoche) brauchst du zwei Bedingte Texte. Zeile 1 im Anschriftfeld ist der erste: <code>Frau</code>/<code>Herrn</code>.
+          Die Anrede ist der zweite: <code>Sehr geehrte Frau</code> oder <code>Sehr geehrter Herr</code>, dann Leerzeichen, «Nachname», Komma.</li>
+      <li>Für Übung 2 nimmst du die Kursvorlage <strong>geschaeftsbrief-din5008.ott</strong>. Die Endung <strong>.ott</strong> heißt: Das ist eine Vorlage.
+          Mit einem Doppelklick entsteht daraus ein neues Dokument. Die Vorlage selbst bleibt, wie sie ist.</li>
+    </ul>
     <p class="note">Steht in allen Briefen „Lieber“? Dann passt die Bedingung zu keiner Zeile. Prüf Groß und klein, Leerzeichen und die Anführungszeichen.</p>
     <div class="dl anleitung"><a href="02-bedingungen-merkblatt.pdf" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">PDF</span><span><strong>Infoblatt Modul 2 mit Anleitung</strong><small>Öffne es in einem zweiten Fenster und geh beim Arbeiten Schritt für Schritt mit.</small></span></a></div>
 
@@ -137,7 +142,7 @@ Sonst:      Lieber</p>
 
   <section class="card ueben-block t3" id="ueben">
     <h2>Üben</h2>
-    <p>Jede Übung hat drei Dateien: Arbeitsauftrag, Vorlage und Datenquelle. Lade alle drei herunter.</p>
+    <p>Lade zu jeder Übung alle drei Dateien herunter.</p>
     <div class="dl anleitung"><a href="02-bedingungen-merkblatt.pdf" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">PDF</span><span><strong>Infoblatt Modul 2 mit Anleitung</strong><small>Öffne es in einem zweiten Fenster und geh beim Arbeiten Schritt für Schritt mit.</small></span></a></div>
     <p class="paket-legende"><span class="badge basis">Pflicht</span> machen alle · <span class="badge plus">Für Schnelle</span> wenn du mit Pflicht fertig bist · <span class="badge expedition">Freiwillig</span> für alle, die mehr wollen</p>
     <div class="paket pflicht" id="m2-kehrwoche">
@@ -235,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
       why: "Text steht in einer Bedingung immer in Anführungszeichen: \"w\"." },
     { q: "<code>geschlecht == \"w\"</code>", options: ["Der Spaltenname ist kleingeschrieben – die Spalte heißt Geschlecht.", "w muss in einfache Anführungszeichen.", "Da ist kein Fehler."], right: 0,
       why: "Groß und klein zählt auch beim Spaltennamen. So findet Writer die Spalte nicht." },
-    { q: "<code>Geschlecht == \"W\"</code> – was passiert?", options: ["Alle Frauen bekommen „Liebe“.", "Alle bekommen „Lieber“.", "Writer meldet einen Fehler."], right: 1,
+    { q: "<code>Geschlecht == \"W\"</code>, Dann: Liebe, Sonst: Lieber. Was passiert?", options: ["Alle Frauen bekommen „Liebe“.", "Alle bekommen „Lieber“.", "Writer meldet einen Fehler."], right: 1,
       why: "In der Liste steht w, nicht W. Die Bedingung stimmt nie – also bekommt jeder den Sonst-Text." },
   ]);
   const D2 = {"kopf": ["Geschlecht", "Vorname", "Nachname", "Strasse", "PLZ", "Ort", "Wohnung"], "zeilen": [["w", "Helga", "Brandl", "Lindenstraße 12", "86154", "Augsburg", "EG links"], ["m", "Tobias", "Krüger", "Lindenstraße 12", "86154", "Augsburg", "EG rechts"], ["w", "Mariya", "Petrenko", "Lindenstraße 12", "86154", "Augsburg", "1. OG links"], ["m", "Kemal", "Yilmaz", "Lindenstraße 12", "86154", "Augsburg", "1. OG rechts"], ["w", "Julia", "Schneider", "Lindenstraße 12", "86154", "Augsburg", "2. OG links"], ["m", "Ferdinand", "Huber", "Lindenstraße 12", "86154", "Augsburg", "2. OG rechts"]]};
@@ -256,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
       why: "Nach DIN 5008 gibt es im Anschriftfeld keine Leerzeile vor dem Ort." },
     { q: "Du schreibst an eine Firma und kennst keinen Namen. Welche Anrede?", options: ["Sehr geehrte Damen und Herren,", "Sehr geehrte Firma,", "Hallo zusammen,"], right: 0,
       why: "Ohne Ansprechperson schreibst du an alle: „Sehr geehrte Damen und Herren,“." },
-    { q: "Du öffnest die Kursvorlage mit einem Doppelklick. Was passiert?", options: ["Die Vorlage selbst öffnet sich und wird beim Speichern überschrieben.", "Es entsteht ein neues Dokument. Die Vorlage bleibt, wie sie ist."], right: 1,
+    { q: "Du öffnest <code>geschaeftsbrief-din5008.ott</code> mit einem Doppelklick. Was passiert?", options: ["Die Vorlage selbst öffnet sich und wird beim Speichern überschrieben.", "Es entsteht ein neues Dokument. Die Vorlage bleibt, wie sie ist."], right: 1,
       why: "Eine .ott-Datei ist eine Vorlage. Daraus entsteht immer ein neues, unbenanntes Dokument." },
   ]);
   new Register(document.getElementById("lernen"), { key: "sd-m2", after: "ueben", sperre: true, nr: "Seriendruck 2" });

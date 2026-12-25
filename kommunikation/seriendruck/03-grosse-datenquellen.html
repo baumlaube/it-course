@@ -26,7 +26,7 @@
 <script src="../../assets/i18n.js?v=a631499461" data-page="kommunikation-seriendruck-03-grosse-datenquellen" data-langs="de"></script>
 <script src="../../assets/kurs.js?v=e63a3161b4"></script>
 <script src="../../assets/register.js?v=7d28342a06" defer></script>
-<script src="../../assets/seriendruck.js?v=d94b0f5c6e" defer></script>
+<script src="../../assets/seriendruck.js?v=2af6339b7b" defer></script>
 </head>
 <body>
 
@@ -49,7 +49,7 @@
   </section>
   <details class="card woerter">
     <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
-    <table class="plain"><tbody><tr><th class="wort" lang="de">der Satzbaustein <small>die Satzbausteine</small></th><td>ein fertiger Absatz, der nur in manchen Briefen steht</td></tr><tr><th class="wort" lang="de">der Versteckte Absatz</th><td>ein Feld in Writer: Stimmt die Bedingung, verschwindet der ganze Absatz</td></tr><tr><th class="wort" lang="de">der Bereich <small>die Bereiche</small></th><td>mehrere Absätze, die Writer gemeinsam ein- oder ausblendet</td></tr><tr><th class="wort" lang="de"><code>&lt;</code> kleiner · <code>&gt;</code> größer</th><td><code>&lt;=</code> kleiner oder gleich · <code>&gt;=</code> größer oder gleich</td></tr><tr><th class="wort" lang="de">die Grenze</th><td>der Wert, bei dem es umschlägt: Gehört 60 noch dazu oder nicht?</td></tr><tr><th class="wort" lang="de">der Probedruck</th><td>nur ein paar Briefe ausgeben und prüfen, bevor alle gedruckt werden</td></tr><tr><th class="wort" lang="de">das Format</th><td>wie eine Zahl aussieht: 16.12.2026 statt 46372, 1,50 € statt 1,5</td></tr><tr><th class="wort" lang="de">die Mahnung <small>die Mahnungen</small></th><td>ein Brief, der an eine verpasste Frist erinnert – oft mit Gebühr</td></tr></tbody></table>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">der Satzbaustein <small>die Satzbausteine</small></th><td>ein fertiger Absatz, der nur in manchen Briefen steht</td></tr><tr><th class="wort" lang="de">der Versteckte Absatz</th><td>ein Feld in Writer: Stimmt die Bedingung, verschwindet der ganze Absatz</td></tr><tr><th class="wort" lang="de">der Bereich <small>die Bereiche</small></th><td>mehrere Absätze, die Writer gemeinsam ein- oder ausblendet</td></tr><tr><th class="wort" lang="de"><code>&lt;</code> kleiner · <code>&gt;</code> größer</th><td><code>&lt;=</code> kleiner oder gleich · <code>&gt;=</code> größer oder gleich</td></tr><tr><th class="wort" lang="de">die Grenze</th><td>der Wert, bei dem es umschlägt: Gehört 60 noch dazu oder nicht?</td></tr><tr><th class="wort" lang="de">der Probedruck</th><td>nur ein paar Briefe ausgeben und prüfen, bevor alle gedruckt werden</td></tr><tr><th class="wort" lang="de">das Format</th><td>wie eine Zahl aussieht: 16.12.2026 oder 16.12.26, 1,5 oder 1,50 €</td></tr><tr><th class="wort" lang="de">die Mahnung <small>die Mahnungen</small></th><td>ein Brief, der an eine verpasste Frist erinnert – oft mit Gebühr</td></tr><tr><th class="wort" lang="de">das Postfach <small>die Postfächer</small></th><td>ein Fach bei der Post, in dem Briefe ankommen – statt Straße und Hausnummer</td></tr></tbody></table>
   </details>
 
   <div id="lernen">
@@ -63,9 +63,9 @@
       <button type="button" class="choice">Nur den ersten Brief anschauen</button>
     </div>
     <p class="fb" id="fb-vorhersage" aria-live="polite"></p>
-    <ul>
+    <ul id="nach-vorhersage" hidden>
       <li><strong>Probedruck:</strong> Beim Drucken wählst du Datensätze <strong>von 1 bis 20</strong>. Dann gibt Writer nur diese aus.</li>
-      <li><strong>Stichproben:</strong> Prüf die Briefe, bei denen etwas passieren muss – zum Beispiel jemand mit genau 60 Tagen.</li>
+      <li><strong>Stichproben:</strong> Prüf die Briefe, bei denen etwas passieren muss – zum Beispiel jemand, der genau 60 Tage nicht im Studio war.</li>
       <li>In Calc springst du mit <kbd>Strg</kbd> + <kbd>Ende</kbd> ans Ende der Liste. So siehst du, wie viele Zeilen es sind.</li>
     </ul>
   </section>
@@ -103,7 +103,7 @@
 
   <section class="card" id="brief" data-tab="Der Brief">
     <h2><span class="step-no">4</span> So sieht der Brief aus</h2>
-    <p>Blättere durch die Briefe. Bei wem steht der Gutschein? Schalte auf <strong>Feldnamen</strong>: Wo steckt der Versteckte Absatz?</p>
+    <p>Hier siehst du acht der 1000 Briefe. Die Liste ist auf dem Stand vom 1. März 2027. Blättere durch. Bei wem steht der Gutschein? Schalte auf <strong>Feldnamen</strong>: Wo steckt der Versteckte Absatz?</p>
     <div id="vorschau-fitness"></div>
   </section>
 
@@ -113,8 +113,8 @@
     <ul>
       <li>Keine Firma? Die Zeile «Firma» verschwindet von selbst – ohne Leerzeile.</li>
       <li>Straße oder Postfach? Schreib beide Felder in eine Zeile: «Strasse»«Postfach». Eins davon ist immer leer.</li>
-      <li><strong>Aber:</strong> Eine Zeile, in der nur ein Bedingter Text steht (Frau/Herrn), bleibt stehen – als leere Zeile.
-          Setz dort einen Versteckten Absatz mit <code>Geschlecht == ""</code>.</li>
+      <li><strong>Aber:</strong> Eine Zeile, in der nur ein Bedingter Text steht (Frau/Herrn), verschwindet nicht. Ist Geschlecht leer, nimmt Writer den Sonst-Text:
+          Dann steht „Herrn“ da, obwohl es keine Person gibt. Setz dort einen Versteckten Absatz mit <code>Geschlecht == ""</code>.</li>
       <li>Titel wie „Dr.“: Zwischen «Titel» und «Vorname» darf das Leerzeichen nur stehen, wenn es einen Titel gibt.
           Nimm einen Bedingten Text: <code>Titel != ""</code>, Dann: ein Leerzeichen, Sonst: nichts.</li>
     </ul>
@@ -125,6 +125,7 @@
     <h2><span class="step-no">6</span> Die Datenquelle selbst anpassen</h2>
     <p>Manchmal fehlt in der Tabelle eine Spalte, die du für den Brief brauchst. Dann ergänzt du sie in Calc – zum Beispiel mit WENN
        (<a href="https://calc.herrseibert.de/k9/03-wenn.html">Wiederholung im Calc-Kurs</a>).</p>
+    <p>Beispiel Bücherei: In Spalte J steht, wie viele Tage ein Buch zu spät ist. Die Mahnstufe sagt, ob die 1. oder die 2. Mahnung kommt.</p>
     <p class="kopiertext">Mahnstufe:  =WENN(J2>14;2;1)
 Gebuehr:    =WENN(J2>14;4;1,5)</p>
     <ul>
@@ -146,7 +147,7 @@ Gebuehr:    =WENN(J2>14;4;1,5)</p>
     <ol class="howto">
       <li>Beim Einfügen des Feldes (<kbd>Strg</kbd> + <kbd>F2</kbd> › Datenbank › Seriendruck-Feld) wählst du unten bei <strong>Format</strong>:
           <strong>Benutzerdefiniert</strong>.</li>
-      <li>In der Liste: <span class="menue">Weitere Formate …</span> › Kategorie Datum › Format-Code <code>TT.MM.JJJJ</code> › OK.</li>
+      <li>In der Liste: <span class="menue">Weitere Formate …</span> › Kategorie Datum › Format-Code <code>TT.MM.JJJJ</code> › OK. T ist der Tag, M der Monat, J das Jahr.</li>
       <li>Ist das Feld schon im Brief? Doppelklick auf das Feld öffnet es zum Ändern.</li>
     </ol>
     <p class="note">Beträge brauchen das nicht: Ihr Format kommt aus Calc.</p>
@@ -172,7 +173,7 @@ Gebuehr:    =WENN(J2>14;4;1,5)</p>
 
   <section class="card ueben-block t3" id="ueben">
     <h2>Üben</h2>
-    <p>Jede Übung hat drei Dateien: Arbeitsauftrag, Vorlage und Datenquelle. Lade alle drei herunter.
+    <p>Lade zu jeder Übung alle drei Dateien herunter.
        Die komplexe Aufgabe am Ende löst du allein.</p>
     <div class="dl anleitung"><a href="03-grosse-datenquellen-merkblatt.pdf" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">PDF</span><span><strong>Infoblatt Modul 3 mit Anleitung</strong><small>Öffne es in einem zweiten Fenster und geh beim Arbeiten Schritt für Schritt mit.</small></span></a></div>
     <p class="paket-legende"><span class="badge basis">Pflicht</span> machen alle · <span class="badge plus">Für Schnelle</span> wenn du mit Pflicht fertig bist · <span class="badge expedition">Freiwillig</span> für alle, die mehr wollen</p>
@@ -253,6 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const F = {"kopf": ["Geschlecht", "Vorname", "Nachname", "LetzterBesuch", "TageOhneBesuch"], "zeilen": [["w", "Lea", "Brandl", "26.02.27", 3], ["m", "Emir", "Yılmaz", "16.12.26", 75], ["w", "Sabine", "Moser", "31.12.26", 60], ["m", "Tobias", "Lechner", "01.01.27", 59], ["w", "Zeynep", "Aydin", "10.10.26", 142], ["w", "Ella", "Lechner", "30.12.26", 61], ["w", "Lina", "Rossi", "01.02.27", 28], ["w", "Jana", "Petrović", "04.02.27", 25]]};
   const { pick, quiz } = window.Kurs;
   pick(document.getElementById("vorhersage"), { right: 1, fb: document.getElementById("fb-vorhersage"),
+    onDone: () => { document.getElementById("nach-vorhersage").hidden = false; },
     miss: ["1000 Briefe drucken, um einen Fehler zu finden? Papier, Geld und Zeit wären weg.", null,
            "Im ersten Brief sieht alles gut aus – aber der Gutschein steht vielleicht erst in Brief 2."],
     why: "Ein Probedruck kostet fast nichts. Prüf gezielt die Briefe, bei denen etwas passieren muss." });
@@ -276,18 +278,18 @@ document.addEventListener("DOMContentLoaded", () => {
     { q: "Im Anschriftfeld steht eine Zeile nur mit «Firma». Bei Frau Arslan ist die Zelle Firma leer. Was passiert?",
       options: ["Es bleibt eine leere Zeile.", "Die Zeile verschwindet – ohne Lücke.", "Writer schreibt „Firma“."], right: 1,
       why: "Alle Felder der Zeile sind leer. Darum lässt Writer den ganzen Absatz weg." },
-    { q: "Eine Zeile enthält nur den Bedingten Text Frau/Herrn. Bei der Firma ohne Ansprechperson ist Geschlecht leer. Was passiert?",
-      options: ["Die Zeile verschwindet von selbst.", "Es steht „Herrn“ da – oder eine leere Zeile bleibt.", "Writer meldet einen Fehler."], right: 1,
-      why: "Ein Bedingter Text ist kein Datenbankfeld. Darum bleibt die Zeile. Ein Versteckter Absatz mit Geschlecht == \"\" hilft." },
+    { q: "Eine Zeile enthält nur den Bedingten Text (Dann: Frau, Sonst: Herrn). Bei einer Firma ohne Ansprechperson ist Geschlecht leer. Was passiert?",
+      options: ["Die Zeile verschwindet von selbst.", "Es steht „Herrn“ da.", "Writer meldet einen Fehler."], right: 1,
+      why: "Die Bedingung stimmt nicht, also nimmt Writer den Sonst-Text. Die Zeile bleibt. Ein Versteckter Absatz mit Geschlecht == \"\" hilft." },
   ]);
   quiz(document.getElementById("quiz3"), [
-    { q: "<code>TageOhneBesuch &gt;= \"60\"</code> – was passiert?", options: ["Alle mit 60 Tagen und mehr bekommen den Gutschein.", "Keiner bekommt den Gutschein: Die Zahl steht in Anführungszeichen.", "Alle bekommen den Gutschein."], right: 1,
+    { q: "Bedingter Text: <code>TageOhneBesuch &gt;= \"60\"</code>, Dann: Gutschein, Sonst: nichts. Was passiert?", options: ["Alle mit 60 Tagen und mehr bekommen den Gutschein.", "Keiner bekommt den Gutschein.", "Alle bekommen den Gutschein."], right: 1,
       why: "Zahlen schreibst du ohne Anführungszeichen. Mit \"60\" passt keine Zeile." },
     { q: "Der Absatz soll nur in der 2. Mahnung stehen. Welche Bedingung kommt in den Versteckten Absatz?", options: ["Mahnstufe == 2", "Mahnstufe == 1"], right: 1,
       why: "Die Bedingung sagt, wann der Absatz verschwindet: in der 1. Mahnung." },
-    { q: "Du willst zwei Absätze nur für den Tarif Basis zeigen. Was nimmst du?", options: ["Einen Bereich mit der Bedingung Tarif != \"Basis\"", "Einen Bereich mit der Bedingung Tarif == \"Basis\"", "Zwei Bedingte Texte mit je einem ganzen Absatz"], right: 0,
+    { q: "Handyverträge: Zwei Absätze sollen nur bei Kunden im Tarif Basis stehen. Was nimmst du?", options: ["Einen Bereich mit der Bedingung Tarif != \"Basis\"", "Einen Bereich mit der Bedingung Tarif == \"Basis\"", "Zwei Bedingte Texte mit je einem ganzen Absatz"], right: 0,
       why: "Ein Bereich blendet mehrere Absätze gemeinsam aus – wenn der Tarif nicht Basis ist." },
-    { q: "Du hast in Calc eine Spalte ergänzt. Writer war schon verbunden und zeigt sie nicht. Was hilft?", options: ["Writer neu installieren", "Calc speichern und schließen, Writer schließen, neu öffnen und verbinden", "Die Spalte in Writer abtippen"], right: 1,
+    { q: "Du hast in Calc eine Spalte ergänzt. Writer war schon verbunden und zeigt sie nicht. Was hilft?", options: ["In Writer Strg + F9 drücken", "Calc speichern und schließen, Writer schließen, neu öffnen und verbinden", "Die Überschrift der Spalte als Text in den Brief tippen"], right: 1,
       why: "Writer liest die Datenquelle beim Verbinden. Darum: zuerst Calc fertig machen, dann verbinden." },
   ]);
   new Register(document.getElementById("lernen"), { key: "sd-m3", after: "ueben", sperre: true, nr: "Seriendruck 3" });

@@ -26,7 +26,7 @@
 <script src="../../assets/i18n.js?v=a631499461" data-page="kommunikation-seriendruck-04-auswaehlen-sortieren" data-langs="de"></script>
 <script src="../../assets/kurs.js?v=e63a3161b4"></script>
 <script src="../../assets/register.js?v=7d28342a06" defer></script>
-<script src="../../assets/seriendruck.js?v=d94b0f5c6e" defer></script>
+<script src="../../assets/seriendruck.js?v=2af6339b7b" defer></script>
 </head>
 <body>
 
@@ -49,7 +49,7 @@
   </section>
   <details class="card woerter">
     <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
-    <table class="plain"><tbody><tr><th class="wort" lang="de">der Filter <small>die Filter</small></th><td>zeigt nur die Zeilen, die eine Bedingung erfüllen</td></tr><tr><th class="wort" lang="de">der Standardfilter</th><td>Filter in Calc mit Feldname, Bedingung und Wert – das Ergebnis kann in ein eigenes Blatt</td></tr><tr><th class="wort" lang="de">die Verknüpfung</th><td><b>UND</b>: beide Bedingungen müssen stimmen · <b>ODER</b>: eine reicht</td></tr><tr><th class="wort" lang="de">das Blatt <small>die Blätter</small></th><td>eine Tabelle in der Calc-Datei, unten als Reiter – Writer sieht jedes Blatt als eigene Tabelle</td></tr><tr><th class="wort" lang="de">sortieren</th><td>in eine Reihenfolge bringen: A bis Z oder kleine bis große Zahlen (aufsteigend)</td></tr><tr><th class="wort" lang="de">der Sortierschlüssel</th><td>die Spalte, nach der sortiert wird – Schlüssel 2 gilt, wenn Schlüssel 1 gleich ist</td></tr><tr><th class="wort" lang="de">das Etikett <small>die Etiketten</small></th><td>ein Aufkleber, viele davon auf einem Bogen</td></tr><tr><th class="wort" lang="de">der Rückruf <small>die Rückrufe</small></th><td>eine Firma holt ein Produkt zurück, weil es gefährlich sein kann</td></tr></tbody></table>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">der Filter <small>die Filter</small></th><td>zeigt nur die Zeilen, die eine Bedingung erfüllen</td></tr><tr><th class="wort" lang="de">der Standardfilter</th><td>Filter in Calc mit Feldname, Bedingung und Wert – das Ergebnis kann in ein eigenes Blatt</td></tr><tr><th class="wort" lang="de">die Verknüpfung</th><td><b>UND</b>: beide Bedingungen müssen stimmen · <b>ODER</b>: eine reicht</td></tr><tr><th class="wort" lang="de">das Blatt <small>die Blätter</small></th><td>eine Tabelle in der Calc-Datei, unten als Reiter – Writer sieht jedes Blatt als eigene Tabelle</td></tr><tr><th class="wort" lang="de">sortieren</th><td>in eine Reihenfolge bringen: A bis Z oder kleine bis große Zahlen (aufsteigend)</td></tr><tr><th class="wort" lang="de">der Sortierschlüssel</th><td>die Spalte, nach der sortiert wird – Schlüssel 2 gilt, wenn Schlüssel 1 gleich ist</td></tr><tr><th class="wort" lang="de">das Etikett <small>die Etiketten</small></th><td>ein Aufkleber, viele davon auf einem Bogen</td></tr><tr><th class="wort" lang="de">der Rückruf <small>die Rückrufe</small></th><td>eine Firma holt ein Produkt zurück, weil es gefährlich sein kann</td></tr><tr><th class="wort" lang="de">die U18-Wahl</th><td>eine Wahl zum Üben für alle unter 18 – im Wahlraum gibt man seine Stimme ab</td></tr></tbody></table>
   </details>
 
   <div id="lernen">
@@ -63,7 +63,7 @@
       <button type="button" class="choice">Keiner – Writer fragt erst nach</button>
     </div>
     <p class="fb" id="fb-vorhersage" aria-live="polite"></p>
-    <ul>
+    <ul id="nach-vorhersage" hidden>
       <li>Writer druckt <strong>jede Zeile</strong> der Tabelle, mit der er verbunden ist.</li>
       <li>Darum wählst du <strong>vorher in Calc</strong> aus: Die Richtigen kommen in ein eigenes Blatt. Mit diesem Blatt verbindest du Writer.</li>
     </ul>
@@ -114,7 +114,7 @@
       <li>Leg das Blatt an: unten auf das <strong>Plus</strong> neben dem Blattreiter klicken. Doppelklick auf den neuen Reiter, Name <strong>Auswahl</strong>. Zurück zum ersten Blatt.</li>
       <li>Klick in die Liste. <span class="menue">Daten › Weitere Filter › Standardfilter …</span> › Bedingung eintragen.</li>
       <li>Unten <strong>Optionen</strong> aufklappen. Häkchen bei <strong>Ergebnisse ausgeben nach</strong>, ins Feld <code>$Auswahl.$A$1</code> tippen › <span class="menue">OK</span>.</li>
-      <li>Im Blatt Auswahl stehen jetzt die Kopfzeile und nur die Richtigen. Speichern (Format beibehalten), Calc schließen.</li>
+      <li>Im Blatt Auswahl stehen jetzt die Kopfzeile und nur die Richtigen. Speichern, Calc schließen.</li>
       <li>In Writer: <span class="menue">Bearbeiten › Datenbank austauschen</span> › Datei aufklappen › Blatt <strong>Auswahl</strong> wählen › Festlegen.</li>
     </ol>
     <p class="note">Die ganze Liste bleibt im ersten Blatt, wie sie war. Du kannst jederzeit neu filtern.</p>
@@ -128,7 +128,7 @@
       <li><strong>Sortierschlüssel 1</strong> ist das Wichtigste. Schlüssel 2 zählt nur, wenn Schlüssel 1 gleich ist.</li>
       <li>Calc lässt die Kopfzeile oben stehen.</li>
     </ul>
-    <p class="lead">Die Einladungen zur U18-Wahl werden je Wahlraum verteilt. Im Stapel liegen sie nach dem Namen.</p>
+    <p class="lead">Die Einladungen zur U18-Wahl werden je Wahlraum verteilt. In jedem Stapel liegen sie nach dem Nachnamen. Ist der Nachname gleich, zählt der Vorname.</p>
     <div id="sort-u18"></div>
   </section>
 
@@ -139,8 +139,8 @@
       <li><span class="menue">Datei › Neu › Etiketten</span>. Register <strong>Etiketten</strong>: rechts Datenbank und Tabelle wählen.</li>
       <li>Aufschrift bauen: Datenbankfeld wählen › auf den <strong>Pfeil</strong> klicken. Leerzeichen und <kbd>Enter</kbd> tippst du selbst.</li>
       <li>Format: <strong>Bogen</strong>. Marke und Typ wie auf der Etikettenpackung. Auf normalem Papier: Vorauswahl lassen.</li>
-      <li>Register <strong>Zusätze</strong>: <strong>Ganze Seite</strong>. Willst du das Etikett danach gestalten: Häkchen bei <strong>Inhalte synchronisieren</strong>.</li>
-      <li><span class="menue">Neues Dokument</span>. Gestalte das erste Etikett, dann <span class="menue">Etiketten synchronisieren</span>.</li>
+      <li>Register <strong>Zusätze</strong>: <strong>Ganze Seite</strong>. Willst du die Etiketten gestalten? Dann setz das Häkchen bei <strong>Inhalte synchronisieren</strong>: So kann Writer das erste Etikett auf alle anderen übertragen.</li>
+      <li><span class="menue">Neues Dokument</span>. Mit dem Häkchen: Gestalte nur das erste Etikett, dann <span class="menue">Etiketten synchronisieren</span>.</li>
       <li>Drucken wie ein Serienbrief: <span class="menue">Datei › Drucken</span> › Serienbrief drucken? <strong>Ja</strong>.</li>
     </ol>
     <p class="note">Steht auf allen Etiketten derselbe Name? Dann hast du bei „Serienbrief drucken?“ Nein geklickt.</p>
@@ -153,7 +153,7 @@
       <li>Calc: Blatt <strong>Auswahl</strong> anlegen.</li>
       <li>Calc: <span class="menue">Standardfilter</span> › Bedingung(en) › Optionen › Ergebnisse ausgeben nach <code>$Auswahl.$A$1</code>. Speichern, schließen.</li>
       <li>Writer: Brief mit dem Blatt Auswahl verbinden – oder <span class="menue">Datei › Neu › Etiketten</span>.</li>
-      <li>Prüfen: Stimmt die Zahl der Briefe? Ist keiner dabei, der nichts bekommen darf?</li>
+      <li>Prüfen: Stimmt die Zahl der Briefe? Sind nur die Richtigen dabei?</li>
     </ol>
     <div class="dl anleitung"><a href="04-auswaehlen-sortieren-merkblatt.pdf" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">PDF</span><span><strong>Infoblatt Modul 4 mit Anleitung</strong><small>Öffne es in einem zweiten Fenster und geh beim Arbeiten Schritt für Schritt mit.</small></span></a></div>
   </section>
@@ -257,6 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const U18 = {"kopf": ["Vorname", "Nachname", "Wahlraum"], "zeilen": [["Mia", "Wagner", "Stadtteilbücherei"], ["Can", "Öztürk", "Jugendtreff Lechhausen"], ["Lea", "Bauer", "Jugendtreff Lechhausen"], ["Maria", "Aydin", "Jugendtreff Lechhausen"], ["Ben", "Krause", "Mittelschule am Park"], ["Hanna", "Aydin", "Jugendtreff Lechhausen"], ["Sara", "Demir", "Mittelschule am Park"], ["Leon", "Brandl", "Stadtteilbücherei"], ["Elif", "Kaya", "Stadtteilbücherei"]]};
   const { pick, quiz } = window.Kurs;
   pick(document.getElementById("vorhersage"), { right: 1, fb: document.getElementById("fb-vorhersage"),
+    onDone: () => { document.getElementById("nach-vorhersage").hidden = false; },
     miss: ["Writer weiß nichts vom Tarif. Er nimmt jede Zeile der Tabelle.", null, "Writer fragt nicht. Er druckt für jede Zeile einen Brief."],
     why: "1000 Briefe – auch an alle, die gar nicht betroffen sind. Darum wählst du vorher in Calc aus." });
   pick(document.getElementById("ausgeblendet"), { right: 0, fb: document.getElementById("fb-ausgeblendet"),
@@ -273,13 +274,13 @@ document.addEventListener("DOMContentLoaded", () => {
     { q: "Du blendest in Calc mit dem AutoFilter alle aus, die nicht im Tarif Basis sind. Dann verbindest du Writer mit dem Blatt. Was druckt Writer?",
       options: ["Nur die Kunden im Tarif Basis", "Alle Kunden – auch die ausgeblendeten", "Gar nichts"], right: 1,
       why: "Ausgeblendet ist nicht gelöscht. Writer liest alle Zeilen des Blatts." },
-    { q: "Wohin gibt der Standardfilter das Ergebnis aus?", options: ["Nach $Auswahl.$A$1 – in ein eigenes Blatt", "Nirgends, er blendet nur aus", "Direkt in Writer"], right: 0,
-      why: "Mit „Ergebnisse ausgeben nach“ landen die Richtigen in einem eigenen Blatt. Damit verbindest du Writer." },
-    { q: "Rückruf: Artikel = Wasserkocher WK 20 und Seriennummer ab 52000. Welche Verknüpfung?", options: ["UND", "ODER"], right: 0,
+    { q: "Du setzt im Standardfilter das Häkchen bei „Ergebnisse ausgeben nach“ und tippst <code>$Auswahl.$A$1</code>. Wo stehen danach die gefilterten Zeilen?", options: ["Im Blatt Auswahl, ab Zelle A1", "Im ersten Blatt, die anderen Zeilen sind ausgeblendet", "In einem neuen Dokument in Writer"], right: 0,
+      why: "Das Häkchen kopiert die Richtigen in ein eigenes Blatt. Ohne Häkchen blendet Calc nur aus." },
+    { q: "Rückruf: Betroffen sind nur Wasserkocher WK 20 ab Seriennummer 52000. Welche Verknüpfung?", options: ["UND", "ODER"], right: 0,
       why: "Beides muss stimmen. Mit ODER kämen alle WK 20 und alle Geräte mit hoher Nummer." },
     { q: "Die Umschläge sollen nach Wahlraum geordnet sein, im Wahlraum nach Nachname. Was kommt in Sortierschlüssel 1?", options: ["Wahlraum", "Nachname", "Vorname"], right: 0,
       why: "Schlüssel 1 ist das Wichtigste. Der Nachname zählt erst innerhalb eines Wahlraums." },
-    { q: "Alle Etiketten zeigen denselben Namen. Was ist passiert?", options: ["Bei „Serienbrief drucken?“ wurde Nein geklickt.", "Die Etiketten sind zu klein.", "Die Tabelle ist leer."], right: 0,
+    { q: "Alle Etiketten zeigen denselben Namen. Was ist passiert?", options: ["Bei „Serienbrief drucken?“ wurde Nein geklickt.", "Die Liste war nicht sortiert.", "In Calc waren Zeilen ausgeblendet."], right: 0,
       why: "Erst mit Ja setzt Writer auf jedes Etikett den nächsten Datensatz." },
   ]);
   new Register(document.getElementById("lernen"), { key: "sd-m4", after: "ueben", sperre: true, nr: "Seriendruck 4" });
