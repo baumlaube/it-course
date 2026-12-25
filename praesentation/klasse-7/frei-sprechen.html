@@ -73,7 +73,7 @@
         <div class="btn-row"><button type="button" class="btn secondary" data-a="So geht es vielen. Beim Ablesen halten die Sätze deine Augen fest.">Mit der Karte</button>
           <button type="button" class="btn secondary" data-a="Das kommt vor, zum Beispiel wenn jemand sehr sicher liest. Mit etwas Übung schaust du auch mit der Karte öfter hoch.">Beim Ablesen</button>
           <button type="button" class="btn secondary" data-a="Das ist am Anfang ganz normal. Die Karte allein reicht nicht, das Hochschauen kann man üben. Das kommt in Schritt 4.">Gleich viele</button></div>
-        <p class="fb" id="vfb" aria-live="polite"></p></div>
+        <p class="fb info" id="vfb" aria-live="polite"></p></div>
     </div>
     <p class="note" id="vnote" hidden>Bestimmt klang der zweite Versuch anders, vielleicht auch holpriger. Das macht nichts. So reden Menschen miteinander. Tauscht jetzt die Rollen, wenn ihr wollt.</p>
   </section>
@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const teile = [...document.querySelectorAll("#vbox > [data-v]")];
   teile.slice(0, 2).forEach((t, i) => t.querySelector("button").addEventListener("click", () => { t.hidden = true; teile[i + 1].hidden = false; $("versuch").scrollIntoView({ block: "nearest" }); }));
-  teile[2].querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => { $("vfb").textContent = b.dataset.a; $("vnote").hidden = false; $("vbox").classList.add("fertig"); }));
+  teile[2].querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", () => { $("vfb").textContent = b.dataset.a; $("vfb").classList.add("show"); $("vnote").hidden = false; $("vbox").classList.add("fertig"); }));
 
   S.stichwoerter($("sw-kabel"), { hoechstens: 10, saetze: [{"text": "Nach jedem Auftritt wickelt Jaro die langen Kabel auf.", "gedanke": "", "worte": []}, {"text": "Viele Leute wickeln sie fest um den Ellbogen.", "gedanke": "Was machen viele falsch?", "worte": ["Ellbogen"]}, {"text": "Dabei verdrehen sie sich, und innen können feine Drähte brechen.", "gedanke": "Was kann dabei kaputtgehen?", "worte": ["Drähte", "brechen", "verdrehen"]}, {"text": "Besser sind große, lockere Schlingen.", "gedanke": "Wie geht es besser?", "worte": ["lockere", "Schlingen"]}, {"text": "Zum Schluss hält ein Klettband alles zusammen.", "gedanke": "Was hält alles zusammen?", "worte": ["Klettband"]}], ok: "✔ Zu jedem Gedanken steht etwas auf deiner Karte. Jetzt die Probe: Decke den Text ab und sprich zu jedem Stichwort einen Satz. Klappt es nicht? Dann tausch ein Wort aus." });
   B.sortieren($("sort-karte"), { aufgabe: "Was hilft dir beim Sprechen, was stört dich? Sortiere.", koerbe: ["Hilft", "Stört"], karten: [{"text": "Nummern auf den Karten", "korb": 0, "tipp": "Was ist, wenn dir die Karten herunterfallen?"}, {"text": "winzige Schrift, damit viel draufpasst", "korb": 1, "tipp": "Kannst du das mit einem kurzen Blick lesen?"}, {"text": "der erste und der letzte Satz ganz", "korb": 0, "tipp": "Welche Sätze sollen auf jeden Fall sitzen?"}, {"text": "der ganze Vortrag, Wort für Wort", "korb": 1, "tipp": "Wo schaust du dann hin?"}, {"text": "Zahlen und Namen genau", "korb": 0, "tipp": "Was vergisst man leicht?"}, {"text": "ein Zeichen für „hochschauen“ oder „Pause“", "korb": 0, "tipp": "Woran denkt man beim Sprechen nicht von selbst?"}],
