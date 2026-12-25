@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/kurs.css?v=d7d7e69b32">
+<link rel="stylesheet" href="assets/kurs.css?v=2b57c45483">
 <script src="assets/i18n.js?v=a631499461" data-page="index" data-langs="de"></script>
 <script src="assets/kurs.js?v=e63a3161b4"></script>
 </head>
@@ -48,17 +48,28 @@
       und deine Daten schützt.</p>
   </section>
 
-  <!-- Sommergruß: erscheint jedes Jahr vom 1. August bis 14. September von selbst. Vorschau: index.html?gruss=sommer -->
-  <figure class="sommergruss" id="sommergruss" hidden>
+  <!-- Feriengrüße: erscheinen jedes Jahr von selbst, Zeitraum in GRUESSE. Vorschau: index.html?gruss=sommer oder ?gruss=weihnachten -->
+  <figure class="feriengruss" id="gruss-sommer" hidden>
     <img data-src="assets/sommerferien.webp" width="1152" height="288" alt="Mira sitzt am Strand im Liegestuhl und trinkt Limonade.">
     <p><strong>Schöne Sommerferien!</strong><span>Erholt euch gut. Im September geht es weiter.</span></p>
     <figcaption>Bild generiert von Gemini</figcaption>
   </figure>
+  <figure class="feriengruss rechts" id="gruss-weihnachten" hidden>
+    <img data-src="assets/weihnachtsferien.webp" width="1280" height="360" alt="Mira steht in ihrer Werkstatt und winkt. Auf der Werkbank liegen Tannenzweige mit Lichtern und ein Geschenk, draußen schneit es.">
+    <p><strong>Schöne Weihnachtsferien!</strong><span>Erholt euch gut. Im Januar geht es weiter.</span></p>
+    <figcaption>Bild generiert von Gemini</figcaption>
+  </figure>
   <script>
   (function () {
+    const GRUESSE = { sommer: [801, 914], weihnachten: [1224, 106] };   // erster und letzter Tag als Monat und Tag, auch über Neujahr
     const d = new Date(), tag = (d.getMonth() + 1) * 100 + d.getDate();
-    if ((tag < 801 || tag > 914) && !/[?&]gruss=sommer\b/.test(location.search)) return;
-    const g = document.getElementById("sommergruss"), b = g.querySelector("img");
+    const wunsch = (location.search.match(/[?&]gruss=(\w+)/) || [])[1];
+    const name = GRUESSE[wunsch] ? wunsch : Object.keys(GRUESSE).find((n) => {
+      const [von, bis] = GRUESSE[n];
+      return von <= bis ? tag >= von && tag <= bis : tag >= von || tag <= bis;
+    });
+    if (!name) return;
+    const g = document.getElementById("gruss-" + name), b = g.querySelector("img");
     b.src = b.dataset.src;
     g.hidden = false;
   })();
