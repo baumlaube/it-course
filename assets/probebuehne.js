@@ -17,7 +17,7 @@
     marke.style.left = (100 * von / ganz) + "%";
     marke.hidden = von >= bis;
     balken.append(voll, marke);
-    const zeit = el("p", "pb-zeit", von < bis ? `Ab ${von} Sekunden reicht es. Nach ${bis} Sekunden ist Schluss.` : `${bis} Sekunden`);
+    const zeit = el("p", "pb-zeit", von < bis ? `Ab ${von} Sekunden darfst du aufhören. Nach ${bis} Sekunden ist Schluss.` : `${bis} Sekunden`);
     box.append(balken, zeit, stand, start);
     host.appendChild(box);
     let t0 = 0, lauf = 0, text = "";

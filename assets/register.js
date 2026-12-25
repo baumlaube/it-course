@@ -66,7 +66,7 @@
       const nb = document.createElement("button");
       nb.type = "button";
       nb.className = "btn";
-      nb.textContent = last ? (opts.weiterText ? T(opts.weiterText) : T("Weiter zum Üben ↓")) : opts.offen ? T("Nächste Übung →") : T("Weiter →");
+      nb.textContent = last ? (opts.weiterText ? T(opts.weiterText) : T("Weiter zum Üben ↓")) : opts.offen ? T(opts.weiter || "Nächste Übung →") : T("Weiter →");
       nb.addEventListener("click", () => {
         if (last) {
           const after = opts.after && document.getElementById(opts.after);
