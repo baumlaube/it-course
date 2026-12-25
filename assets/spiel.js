@@ -18,6 +18,7 @@
    *  praemien: { 3: 1, 5: 2, 8: 3, 10: 5 } (Vielfache von betrag), begriffe: [...], jackpot: "JACKPOT!"
    *  titel: [[ab, "Name"], …] aufsteigend, abrechnung(r) → HTML (optional)
    *  q.fest: Antworten nicht mischen (feste Kategorien, aufsteigende Zahlen)
+   *  q.thema (optional): Fehler je Thema stehen für die Abrechnung in s.fehler { thema: Anzahl }
    *  bilder (optional): { kasse, automat, level: [url je Level], muenzen (Jackpot), abzeichen: [url je Titel], banner (Start und Abrechnung) }; fenster: { kasse: [links, oben, breite, höhe] in %, automat: […] }
    *    – die Kasse zeigt den Kassenstand in ihrer Anzeige, der Automat die Walze in seinem Fenster
    */
@@ -29,7 +30,7 @@
     let s;
 
     function neu() {
-      s = { lv: 0, richtig: 0, falsch: 0, praemie: 0, kasse: 0, serie: 0, imLevel: 0, stapel: [], frage: null, zuletzt: [] };
+      s = { lv: 0, richtig: 0, falsch: 0, praemie: 0, kasse: 0, serie: 0, imLevel: 0, stapel: [], frage: null, zuletzt: [], fehler: {} };
       levelStart();
     }
 
@@ -107,6 +108,7 @@
       } else {
         knopf.classList.add("wrong");
         s.falsch++; s.serie = 0; s.kasse -= o.betrag;
+        if (f.thema) s.fehler[f.thema] = (s.fehler[f.thema] || 0) + 1;
         // Die Frage kommt später im Level noch einmal (nach 3–5 anderen)
         const wieder = Object.assign({}, f, { wieder: 3 + Math.floor(Math.random() * 3), nochmal: true });
         if (typeof o.level[s.lv].fragen === "function") s.stapel.push(wieder);
