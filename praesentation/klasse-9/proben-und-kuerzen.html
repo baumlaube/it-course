@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 3: Proben und kürzen · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Modul 3: Proben und kürzen. Einen Vortrag kürzen, mit Regieplan und Presenter-Konsole in LibreOffice Impress proben und die Zeit halten. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 9.">
+<link rel="canonical" href="https://it.herrseibert.de/praesentation/klasse-9/proben-und-kuerzen.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/praesentation/klasse-9/proben-und-kuerzen.html">
+<meta property="og:title" content="Modul 3: Proben und kürzen · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Modul 3: Proben und kürzen. Einen Vortrag kürzen, mit Regieplan und Presenter-Konsole in LibreOffice Impress proben und die Zeit halten. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 9.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=2b57c45483">
+<script src="../../assets/i18n.js?v=a631499461" data-page="praesentation-klasse-9-proben-und-kuerzen" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/probebuehne.css?v=42016d99d0">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/register.js?v=f2ee0d8fb2" defer></script>
+<script src="../../assets/probebuehne.js?v=35c78af0a4" defer></script>
+<style>
+.buehne { position: relative; max-width: 620px; margin: 12px 0; } .buehne img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.uhr { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; } .buehne .uhr { position: absolute; right: 10px; bottom: 10px; padding: 6px 14px; border-radius: 8px; background: #26323d; color: #ffe45c; font-size: 1.6em; } .uhr.gross { font-size: 1.5em; margin: 10px 0; } .uhr.zuviel { color: var(--tf, #c2410c); }
+.streifen { list-style: none; display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; max-width: 620px; margin: 10px 0; padding: 0; } .streifen li { margin: 0; padding: 8px 0; text-align: center; font-weight: 700; border: 2px solid var(--line); border-radius: 6px; } .streifen .war { background: var(--surface-2); } .streifen .da { background: #c2410c; border-color: #c2410c; color: #fff; } .streifen .fehlt { border-style: dashed; color: var(--muted); text-decoration: line-through; }
+.folienliste { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 6px; } .folienliste li { margin: 0; display: grid; grid-template-columns: 1.6em 1fr auto auto auto; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); } .folienliste .nr { color: var(--muted); font-weight: 700; } .folienliste b { font-variant-numeric: tabular-nums; } .folienliste li > button:first-of-type:last-of-type { grid-column: 5; } .folienliste .btn { margin: 0; }
+.folienliste .weg .t { text-decoration: line-through; color: var(--muted); } .folienliste [aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (max-width: 560px) { .folienliste li { grid-template-columns: 1.4em 1fr auto; } .folienliste li > button { grid-row: 2; } .folienliste li > button:first-of-type { grid-column: 2; justify-self: start; } .folienliste li > button:first-of-type:last-of-type { grid-column: 2; } .folienliste li > button:last-of-type:not(:first-of-type) { grid-column: 3; } }
+.planblick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; align-items: center; margin: 12px 0; } .notiz { margin: 0; padding: 14px 16px; white-space: pre-wrap; font: 600 1em/1.6 inherit; font-family: inherit; background: #34363f; color: #eef0f3; border-radius: 8px; }
+.satzliste { line-height: 2.1; max-width: 46em; } .satzliste button { display: inline; padding: 5px 7px; margin: 0 2px; border: 0; border-bottom: 2px dotted var(--line); border-radius: 4px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } .satzliste button:hover { background: var(--surface-2); } .satzliste [aria-pressed="true"] { text-decoration: line-through; color: var(--muted); }
+.schritte-impress li { margin-bottom: 8px; } .fenster { margin: 10px 0; } .fenster img { max-width: min(100%, 640px); height: auto; border: 1px solid var(--line); border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Präsentieren</a></li><li><a href="index.html">9. Klasse</a></li><li aria-current="page">Modul 3: Proben und kürzen</li></ol></nav>
+  <section class="hero bereichskopf t5">
+    <div>
+      <h1>Modul 3: Proben und kürzen</h1>
+      <div class="meta"><span class="chip">Du brauchst: LibreOffice Impress und einen eigenen Vortrag, etwa zwei Minuten lang</span></div>
+      <p class="lead">Fast jeder Vortrag dauert länger als gedacht. Dann fehlt am Ende das Wichtigste. In der Projektprüfung, bei einem Vortrag im Betrieb und bei jeder Rede gilt: Wer die Zeit hält, hat vorher gestrichen.</p>
+    </div>
+    <figure class="kopfbild"><img src="bilder/jaro-3.webp" width="466" height="640" alt="Jaro sitzt auf einem Technikkoffer und schreibt auf ein Klemmbrett.">
+      <figcaption>Bild generiert von Gemini</figcaption></figure>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">proben</th><td>einen Vortrag vorher üben, so wie er später sein soll</td></tr><tr><th class="wort" lang="de">kürzen, streichen</th><td>etwas weglassen, damit es kürzer wird</td></tr><tr><th class="wort" lang="de">der Regieplan</th><td>deine Notizen für den Ablauf: Was sage ich, und wie spät ist es dann?</td></tr><tr><th class="wort" lang="de">die Überleitung</th><td>der Satz, der zur nächsten Folie führt</td></tr><tr><th class="wort" lang="de">die Presenter-Konsole</th><td>ein Fenster in Impress, das nur für dich ist: mit Notizen und Uhr</td></tr><tr><th class="wort" lang="de">die Regie</th><td>die Leute, die im Theater oder beim Film sagen, was wann passiert</td></tr><tr><th class="wort" lang="de">überziehen</th><td>länger sprechen als vereinbart</td></tr></tbody></table>
+  </details>
+
+  <div id="lernen">
+  <section class="card" id="zeit" data-tab="Die Zeit ist um">
+    <h2><span class="step-no">1</span> Die Zeit ist um</h2>
+    <p class="lead">Ayla will eine Fahrradwerkstatt an der Schule gründen. Sie spricht vor allen Klassensprechern. Fünf Minuten sind vereinbart. Neun Folien hat sie vorbereitet.</p>
+    <div class="schrittweise" id="lauf">
+      <div class="buehne"><img id="laufbild" src="downloads/folie-werk-1.webp" width="959" height="540" alt="Folie 1: Unsere Schule braucht eine Fahrradwerkstatt"><p class="uhr" id="laufuhr">0:00</p></div>
+      <ol class="streifen" id="streifen"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ol>
+      <div class="btn-row"><button type="button" class="btn" id="laufstart">▶ Vortrag im Zeitraffer</button></div>
+      <p class="fb" id="lauffb" aria-live="polite"></p>
+      <div id="lauffrage" hidden><div id="quiz-fehlt"></div></div>
+    </div>
+    <div id="zeit-ende" hidden><p>Ayla hat nicht schlecht gesprochen. Sie hatte nur mehr dabei, als in fünf Minuten passt. <strong>Wer die Zeit hält, hat vorher gestrichen.</strong></p></div>
+  </section>
+
+  <section class="card" id="streichen" data-tab="Was kann weg?">
+    <h2><span class="step-no">2</span> Was kann weg?</h2>
+    <p class="lead">Aylas Satz heißt: „Unsere Schule braucht eine Fahrradwerkstatt.“ Prüf jede Folie mit einer Frage: <strong>Hilft sie, dass die Klassensprecher Ja sagen?</strong></p>
+    <div class="schrittweise" id="kuerzen">
+      <p><strong>Tippe an, was wegkann. Der Vortrag muss in fünf Minuten passen.</strong> Eine Geschichte kannst du auch kürzer erzählen.</p>
+      <p class="uhr gross" id="summe" aria-live="polite"></p>
+      <ul class="folienliste" id="folienliste"></ul>
+      <p class="fb" id="kuerzfb" aria-live="polite"></p>
+    </div>
+    <div id="streichen-ende" hidden>
+      <p>Gestrichen heißt nicht verloren. Vielleicht fragt jemand nach dem Werkzeug. Dann liegt die Folie als Reservefolie hinter „Eure Fragen?“. Wie das geht, steht in <a href="folien-die-springen.html">Modul 1</a>.</p>
+      <p class="note"><strong>Profitipp:</strong> Plan für fünf Minuten nur viereinhalb ein. Vor Publikum dauert vieles länger als zu Hause. Stehen bei dir genau 5:00? Dann fehlt noch diese Reserve. Ayla kürzt darum auch auf den Folien, die bleiben: hier einen Satz, dort ein Beispiel. Ihr fertiger Plan endet bei 4:30.</p></div>
+  </section>
+
+  <section class="card" id="plan" data-tab="Der Regieplan">
+    <h2><span class="step-no">3</span> Der Regieplan</h2>
+    <p class="lead">Im Theater weiß die Regie zu jeder Zeit, was als Nächstes kommt. Das kannst du auch. Zu jeder Folie notierst du vier Zeilen.</p>
+    <div class="planblick"><img class="muster-bild" src="downloads/folie-werk-3.webp" width="959" height="540" loading="lazy" alt="Folie „60 Räder stehen jeden Tag vor der Schule“ mit einer großen 60."><pre class="notiz">Stichwort: 60 Räder, Montag gezählt
+Uhr am Ende: 1:30
+Überleitung: „Und wie sehen diese Räder aus?“
+Kann weg: wie ich gezählt habe</pre></div>
+    <div id="paare-zeilen"></div>
+    <div id="plan-2" hidden><h3>Die Uhr hilft dir</h3><p>Zuerst sprichst du jede Folie einmal laut und stoppst die Zeit. Dann zählst du zusammen.</p><div id="quiz-uhr"></div></div>
+    <div id="plan-ende" hidden><p>„Kann weg“ ist dein Plan B für die Zeit. Du entscheidest zu Hause in Ruhe und nicht erst, wenn alle dich anschauen.</p></div>
+  </section>
+
+  <section class="card" id="impress" data-tab="In Impress">
+    <h2><span class="step-no">4</span> Proben mit Notizen und Uhr</h2>
+    <p class="lead">Impress hat dafür ein eigenes Fenster: die Presenter-Konsole. Sie zeigt dir die Folie, deine Notizen, die nächste Folie und die Uhr. Probier sie mit Aylas gekürztem Vortrag aus: sieben Folien, viereinhalb Minuten.</p>
+    <div class="btn-row"><a class="btn" href="downloads/werkstatt-muster.odp" download>Aylas Vortrag mit Regieplan herunterladen (.odp)</a></div>
+    <ol class="schritte-impress">
+      <li><strong>Öffnen:</strong> Speichere die Datei in deinem Ordner und öffne sie.</li>
+      <li><strong>Notizen ansehen:</strong> Wähl <strong>Ansicht › Notizen</strong>. Unter jeder Folie steht jetzt ein Textfeld. Dort schreibst du später deinen eigenen Regieplan hinein. Zurück geht es mit <strong>Ansicht › Normal</strong>.</li>
+      <li><strong>Konsole einschalten:</strong> Wähl <strong>Bildschirmpräsentation › Präsentationseinstellungen…</strong> Stell bei „Presenter-Konsole“ <strong>In Fenster</strong> ein und klick auf <strong>OK</strong>.</li>
+      <li><strong>Starten:</strong> Klick links auf Folie 1 und drück <kbd>F5</kbd>. Klick unten auf <strong>Anmerkung</strong>. Jetzt siehst du die Notizen.
+        <figure class="fenster"><img src="bilder/konsole.webp" width="1165" height="738" loading="lazy" alt="Presenter-Konsole. Links die aktuelle Folie „60 Räder stehen jeden Tag vor der Schule“ und die nächste Folie, rechts groß die vier Zeilen des Regieplans, unten die Knöpfe Vorherige, Nächste, Anmerkung und die laufende Uhr."></figure></li>
+      <li><strong>Uhr auf null:</strong> Steh auf. Klick auf <strong>Neustart</strong>. Die gelbe Uhr beginnt von vorn.</li>
+      <li><strong>Laut sprechen:</strong> Halte Aylas Vortrag in deinen eigenen Worten, nur mit den Stichwörtern. Weiter geht es mit <kbd>→</kbd>. Schau bei jeder Folie auf die Uhr: Passt es zu „Uhr am Ende“?</li>
+      <li><strong>Beenden:</strong> <kbd>Esc</kbd></li></ol>
+    <p class="note"><strong>Beim Proben allein</strong> ist das Fenster perfekt. Schauen andere auf denselben Bildschirm, würden sie deine Notizen mitlesen. Stell dann bei „Presenter-Konsole“ <strong>Ganzer Bildschirm</strong> ein und nimm deinen Regieplan auf Papier. Ist der Beamer als zweiter Bildschirm eingestellt („Erweitern“), erscheint die Konsole nur bei dir. Zeigt er dasselbe wie dein Computer („Duplizieren“), nimm das Papier. Teste das vor dem Vortrag.</p>
+    <p class="note"><strong>Keine Konsole zu sehen?</strong> Nimm deinen Regieplan auf Papier, und jemand stoppt die Zeit. Das geht genauso gut.</p>
+  </section>
+  </div>
+
+  <section class="card ueben-block t5" id="ueben">
+    <h2>Üben</h2>
+    <p>Die Aufgabe <strong>„Dein Regieplan“</strong> (hier unter Üben, Nummer 4) brauchen alle für die Probebühne. Fang rechtzeitig damit an.</p>
+    <p class="note">Beim Kurz-Check zählt der erste Versuch. Die Farbe an der Nummer oben zeigt, wie gut es lief.</p>
+    <div id="uebungen">
+      <section class="card" id="u-check" data-tab="Kurz-Check"><h3>Kurz-Check</h3><div id="quiz-check"></div></section>
+      <section class="card" id="u-was" data-tab="● Was kommt hinein?"><h3>● Was kommt in den Regieplan?</h3><p>Du stehst vorn und schaust kurz auf deine Notizen. Was hilft dir dann?</p><div id="sort-plan"></div></section>
+      <section class="card" id="u-saetze" data-tab="●● Halb so lang"><h3>●● Halb so lang</h3>
+        <p>Das sagt Ayla zu ihrer Folie „An jedem dritten Rad ist das Licht kaputt“. Es ist doppelt so lang wie nötig. <strong>Tippe fünf Sätze an, die wegkönnen.</strong> Lies den Rest danach laut: Klingt er fertig?</p>
+        <div class="schrittweise" id="saetze"><p class="uhr gross" id="satzzeit" aria-live="polite"></p><div class="satzliste" id="satzliste"></div><p class="fb" id="satzfb" aria-live="polite"></p></div>
+        <p class="note">Die Zeit ist geschätzt: Wer ruhig spricht, sagt etwa zwei Wörter in einer Sekunde.</p></section>
+      <section class="card" id="u-eigen" data-tab="●●● Dein Regieplan"><h3>●●● Dein Regieplan</h3>
+        <p>Jetzt ist dein eigener Vortrag dran. Auf der Probebühne hältst du ihn zweimal. Beim ersten Mal hast du zwei Minuten Zeit, beim zweiten Mal nur eineinhalb.</p>
+        <ol><li><strong>Such dir einen Vortrag aus.</strong> Nimm drei bis fünf Folien, die du schon hast. Du hast keine? Dann nimm <a href="downloads/werkstatt-probe.odp" download>Aylas kurzen Vortrag (.odp)</a>. Er dauert nur zwei Minuten, darum stehen dort andere Uhrzeiten als in den Beispielen oben. Der Regieplan steht schon in den Notizen. Ändere dort, was du anders sagen willst, und schreib ihn dann auf das Blatt. Mach danach mit Punkt 5 weiter.</li>
+          <li><strong>Stopp die Zeit.</strong> Sprich jede Folie einmal laut und schreib auf, wie lange du brauchst. Zähl die Zeiten zusammen. So bekommst du die „Uhr am Ende“.</li>
+          <li><strong>Füll den Regieplan aus.</strong> Druck das <a href="regieplan.pdf">Blatt „Regieplan“ (PDF)</a> aus oder zeichne die Tabelle ab. Zu jeder Folie gehören vier Zeilen. Bei der letzten Folie stehen höchstens 1:50. Zehn Sekunden sind deine Reserve.</li>
+          <li><strong>Schreib ihn in die Notizen.</strong> Wähl <strong>Ansicht › Notizen</strong>, klick unter der Folie auf „Notizen durch Klicken hinzufügen“ und tipp die vier Zeilen. Speichere mit <kbd>Strg</kbd> + <kbd>S</kbd>.</li>
+          <li><strong>Probe allein, laut und im Stehen.</strong> Nimm die Presenter-Konsole. Stimmen deine Uhrzeiten? Verbessere sie auf dem Blatt.</li>
+          <li><strong>Stell die Konsole zurück</strong> auf „Ganzer Bildschirm“. Auf der Probebühne nimmst du das Blatt.</li></ol></section>
+      <section class="card" id="u-stern" data-tab="★ Der Aufzug"><h3>★ Der Aufzug</h3>
+        <p>Du triffst die Schulleiterin im Aufzug. Sie fragt: „Worum geht es in deinem Vortrag?“ Du hast eine halbe Minute, bis die Tür aufgeht.</p>
+        <ol><li>Schreib drei Sätze: Was ist das Problem? Was schlägst du vor? Was wünschst du dir von ihr?</li><li>Sprich sie laut und stopp die Zeit.</li><li>Sag sie jemandem, der deinen Vortrag nicht kennt. Will die Person mehr wissen? Dann hat es geklappt.</li></ol>
+        <p>Diese drei Sätze sind der Kern deines Vortrags. Alles andere kannst du zur Not weglassen.</p></section>
+    </div>
+  </section>
+
+  <section class="card pb t5" id="probebuehne">
+    <h2>🎤 Probebühne</h2>
+    <p class="lead">Du hältst deinen Vortrag zweimal. Beim zweiten Mal hast du 30 Sekunden weniger. Eure Lehrkraft sagt, wann es losgeht.</p>
+    <div class="btn-row"><button type="button" class="btn pb-beamer-auf">Große Ansicht für den Beamer</button>
+      <a class="btn secondary" href="beobachtungskarte-3.pdf">Beobachtungskarten (PDF, eine je Person)</a>
+      <a class="btn secondary" href="regieplan.pdf">Regieplan (PDF)</a></div>
+    <p class="note"><strong>Für die Lehrkraft:</strong> Wer nicht fertig geworden ist, nimmt <a href="downloads/werkstatt-probe.odp" download>Aylas kurzen Vortrag</a> und schreibt den Regieplan aus den Notizen ab. Alle Gruppen sprechen gleichzeitig nach der Uhr vorn. Starten Sie sie erst, wenn jede Gruppe bereit ist. Eine Vierergruppe braucht die Uhr einmal öfter, die anderen machen dann schon mit dem nächsten Schritt weiter. Jede Karte wird zweimal gebraucht: in Schritt 5 und in Schritt 8.</p>
+    <ol class="pb-schritte">
+      <li data-uhr="40-40"><h3>Aufwärmen: 40 Sekunden</h3><p>Dreht euch zu zweit zueinander. Die erste Person erzählt, was sie gestern Nachmittag gemacht hat. Eure Lehrkraft startet die Uhr. Danach erzählt die zweite Person.</p></li>
+      <li data-uhr="20-20"><h3>Dasselbe in 20 Sekunden</h3><p>Erzählt beide noch einmal, halb so lang. Danach sagt ihr euch: Was war weg? Hat es gefehlt?</p></li>
+      <li><h3>In Gruppen</h3><p>Öffnet zuerst alle an eurem Platz eure Datei und lasst sie offen. Dann geht zu dritt zusammen (zu viert nur, wenn es nicht aufgeht) und macht aus, wer wann spricht.</p><p>Geht zum Bildschirm der ersten Person. Sie klickt links auf Folie 1, drückt <kbd>F5</kbd> und nimmt ihren Regieplan.</p>
+        <p>Eine Person beobachtet und füllt die Karte aus. Beim ersten Mal ist das, wer als Letztes spricht. Die anderen sind das Publikum.</p></li>
+      <li data-uhr="90-120"><h3>Erster Durchgang</h3><p>Eure Lehrkraft startet vorn die Uhr, bei jedem Vortrag neu. Sprich wie in deinem Regieplan. Ist die Zeit um, sagst du noch deinen letzten Satz.</p><p>Alle anderen hören zu: Was könnte weg?</p></li>
+      <li><h3>Rückmelden</h3><p>Drück <kbd>Esc</kbd>. Die Beobachterin oder der Beobachter füllt Teil 1 der Karte aus. Alle sagen einen Satz:</p>
+        <p class="pb-sagen">„Behalte unbedingt …“ · „Weglassen könntest du …“</p><p>Die Person, die gesprochen hat, bekommt die Karte und hebt sie auf.</p></li>
+      <li data-zurueck="4"><h3>Wechseln</h3><p>Waren in eurer Gruppe alle dran? Dann macht mit Schritt 7 weiter.</p>
+        <p>Sonst geht zum Bildschirm der nächsten Person. Sie klickt auf Folie 1, drückt <kbd>F5</kbd> und nimmt ihren Regieplan. Wer gerade gesprochen hat, beobachtet jetzt mit einer neuen Karte. Weiter geht es mit Schritt 4.</p></li>
+      <li><h3>30 Sekunden streichen</h3><p>Geh an deinen Platz und lies deine Karte. Streich im Regieplan durch, was wegkann: eine Folie, ein Beispiel oder einzelne Sätze. Der Schluss bleibt. Schreib die neuen Uhrzeiten daneben: Am Ende stehen jetzt höchstens 1:30.</p>
+        <p>Eine ganze Folie fällt weg? Klick links mit der rechten Maustaste darauf und wähl <strong>Folie ausblenden</strong>. Prüf dann, ob die Überleitung davor noch passt.</p></li>
+      <li data-uhr="60-90"><h3>Zweiter Durchgang</h3><p>Dieselbe Gruppe, dieselbe Reihenfolge. Geht zum Bildschirm der Person, die jetzt dran ist. Sie gibt ihre Karte der Person, die sie beim ersten Mal beobachtet hat, klickt auf Folie 1 und drückt <kbd>F5</kbd>.</p>
+        <p>Sprich so ruhig wie vorher, nicht schneller. Danach füllt die Beobachterin oder der Beobachter Teil 2 aus, und alle sagen: Was ist rausgeflogen? Hat es gefehlt?</p></li>
+      <li data-zurueck="8"><h3>Wechseln</h3><p>Waren alle zum zweiten Mal dran? Dann macht mit Schritt 10 weiter. Sonst geht zum Bildschirm der nächsten Person. Weiter geht es mit Schritt 8.</p></li>
+      <li><h3>Aufheben</h3><p>Schreib auf deinen Regieplan: Welcher Durchgang war besser, der erste oder der zweite, und warum? Heb ihn mit der Karte auf. Du brauchst ihn für die komplexe Aufgabe „Generalprobe“.</p></li>
+    </ol>
+  </section>
+
+  <section class="merke"><h2>Merke</h2><ul>
+    <li>Wer die Zeit hält, hat vorher gestrichen.</li>
+    <li>Bei jeder Folie fragen: Hilft sie meinem Satz?</li>
+    <li>Regieplan je Folie: Stichwort, Uhr am Ende, Überleitung, „Kann weg“.</li>
+    <li>Laut proben, im Stehen, mit Uhr.</li>
+    <li>Wird es eng, lass ein Beispiel weg. Den Schluss nie.</li>
+    <li>Für fünf Minuten nur viereinhalb einplanen.</li>
+  </ul></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { quiz } = window.Kurs, B = window.Bausteine, $ = (id) => document.getElementById(id);
+  const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const mischeAntworten = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
+  const zeige = (id) => () => { $(id).hidden = false; };
+  const melde = (el, text, art) => { el.textContent = text; el.className = "fb show " + art; };
+  const uhr = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  const FOLIEN = [["Unsere Schule braucht eine Fahrradwerkstatt", 20], ["Meine Kette ist mitten auf der Kreuzung gerissen", 90], ["60 Räder stehen jeden Tag vor der Schule", 50], ["An jedem dritten Rad ist das Licht kaputt", 60], ["Das erste Laufrad fuhr vor über 200 Jahren", 60], ["Jeden Dienstag reparieren wir gemeinsam", 60], ["Dieses Werkzeug brauchen wir", 80], ["Der Start kostet 180 Euro", 50], ["Wir brauchen drei Leute, die mitmachen", 40]], ENDE = FOLIEN.map(((s) => ([, d]) => (s += d))(0));
+
+  // 1 fünf Minuten im Zeitraffer
+  const punkte = [...$("streifen").children];
+  FOLIEN.forEach((_, i) => { new Image().src = `downloads/folie-werk-${i + 1}.webp`; });
+  let jetzt = -1;
+  const stand = (s) => { $("laufuhr").textContent = uhr(s); const n = ENDE.findIndex((e) => s < e); if (n === jetzt) return; jetzt = n;
+    $("laufbild").src = `downloads/folie-werk-${n + 1}.webp`; $("laufbild").alt = `Folie ${n + 1}: ${FOLIEN[n][0]}`; punkte.forEach((p, i) => { p.className = i < n ? "war" : i === n ? "da" : ""; }); };
+  stand(0);
+  $("laufstart").addEventListener("click", (e) => { e.target.disabled = true; const t0 = performance.now(); const lauf = setInterval(() => { const s = Math.min(300, (performance.now() - t0) / 1000 * 30); stand(s);
+    if (s >= 300) { clearInterval(lauf); punkte.forEach((p, i) => { if (i > jetzt) p.className = "fehlt"; }); melde($("lauffb"), "Fünf Minuten sind um. Ayla ist auf Folie 6 von 9. Die Folien 7, 8 und 9 sieht niemand mehr: das Werkzeug, die Kosten und ihre Bitte.", "info"); $("lauffrage").hidden = false; } }, 100); });
+  quiz($("quiz-fehlt"), [{"q": "Welcher Satz fehlt dem Publikum jetzt am meisten?", "options": ["„Wir brauchen drei Leute, die mitmachen.“", "„Dieses Werkzeug brauchen wir.“", "„Das erste Laufrad fuhr vor über 200 Jahren.“", "„Der Start kostet 180 Euro.“"], "right": 0, "why": "Dafür hat Ayla den ganzen Vortrag gemacht. Und genau das hat niemand gehört."}, {"q": "Was macht Ayla beim nächsten Mal am besten anders?", "options": ["vorher etwas streichen", "schneller sprechen", "zwei Minuten länger sprechen, damit alle neun Folien noch drankommen", "die Bitte auf die erste Folie schreiben und danach nicht mehr darüber reden"], "right": 0, "why": "Wer schneller spricht, wird schlechter verstanden. Wer überzieht, nimmt anderen die Zeit weg."}].map(mischeAntworten), { onDone() { $("lauf").classList.add("fertig"); $("zeit-ende").hidden = false; } });
+
+  // 2 kürzen: drin | kurz | weg
+  const zustand = FOLIEN.map(() => "drin"), KURZ = 1;
+  const liste = $("folienliste");
+  const summe = () => FOLIEN.reduce((s, [, d], i) => s + (zustand[i] === "weg" ? 0 : zustand[i] === "kurz" ? 20 : d), 0);
+  FOLIEN.forEach(([t, d], i) => { const li = document.createElement("li"); li.innerHTML = `<span class="nr">${i + 1}</span><span class="t">${t}</span><b>${uhr(d)}</b>`;
+    const knopf = (text, z) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn secondary"; b.textContent = text; b.dataset.z = z; b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", `${text}: ${t}`);
+      b.addEventListener("click", () => { zustand[i] = zustand[i] === z ? "drin" : z; mal(); }); li.append(b); };
+    if (i === KURZ) knopf("kürzer", "kurz"); knopf("weg", "weg"); liste.append(li); });
+  const mal = () => { const s = summe(); $("summe").textContent = uhr(s) + (s > 300 ? ` – noch ${uhr(s - 300)} zu viel` : " – passt"); $("summe").classList.toggle("zuviel", s > 300);
+    [...liste.children].forEach((li, i) => { li.className = zustand[i]; li.querySelector("b").textContent = zustand[i] === "weg" ? "–" : uhr(zustand[i] === "kurz" ? 20 : FOLIEN[i][1]); li.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.z === zustand[i]))); });
+    const fb = $("kuerzfb"); if (s > 300) { fb.className = "fb"; return; }
+    const weg = (i) => zustand[i] === "weg";
+    if (weg(8)) melde(fb, "Die Zeit passt. Aber Aylas Bitte ist weg. Niemand weiß, was er tun soll.", "hint");
+    else if (weg(0)) melde(fb, "Die Zeit passt. Aber ohne den ersten Satz weiß niemand, worum es geht.", "hint");
+    else if (weg(5)) melde(fb, "Die Zeit passt. Aber jetzt weiß niemand, wie die Werkstatt ablaufen soll.", "hint");
+    else if (weg(3)) melde(fb, "Die Zeit passt. Aber der stärkste Beweis fehlt: So viele Räder sind kaputt.", "hint");
+    else if (!weg(4)) melde(fb, "Die Zeit passt. Eine Folie hilft aber niemandem beim Ja-Sagen. Welche?", "hint");
+    else { melde(fb, "Die Zeit passt, und das Wichtigste ist noch da." + (weg(7) ? " Nach den Kosten fragt bestimmt jemand. Halte die Antwort bereit." : weg(1) ? " Ohne Aylas Geschichte geht es auch. Kürzer erzählt würde sie neugierig machen." : ""), "ok"); $("kuerzen").classList.add("fertig"); $("streichen-ende").hidden = false; } };
+  mal();
+
+  // 3 Regieplan
+  B.paare($("paare-zeilen"), { aufgabe: "Welche Zeile beantwortet welche Frage?", paare: [["Stichwort", "Was will ich hier sagen?"], ["Uhr am Ende", "Bin ich gut in der Zeit?"], ["Überleitung", "Wie komme ich zur nächsten Folie?"], ["Kann weg", "Was lasse ich aus, wenn es eng wird?"]], ok: "✔ Richtig!", onDone: zeige("plan-2") });
+  quiz($("quiz-uhr"), [{"q": "Ayla braucht für Folie 1 und Folie 2 je 20 Sekunden, für Folie 3 braucht sie 50 Sekunden. Was schreibt sie bei Folie 3 in die Zeile „Uhr am Ende“?", "options": ["1:30", "0:50", "1:50", "0:30"], "right": 0, "why": "20 + 20 + 50 = 90 Sekunden, also 1 Minute und 30 Sekunden. Die Zeiten werden zusammengezählt."}, {"q": "Ayla ist am Ende von Folie 3. Im Plan steht 1:30, die Uhr zeigt 2:00. Was macht sie?", "options": ["Auf der nächsten Folie lässt sie aus, was bei „Kann weg“ steht.", "Ab jetzt spricht sie doppelt so schnell, bis sie die halbe Minute wieder aufgeholt hat.", "Sie lässt den Schluss weg.", "Sie sagt allen, dass sie zu spät dran ist."], "right": 0, "why": "Die anderen merken davon nichts. Der Schluss bleibt immer drin."}].map(mischeAntworten), { onDone: zeige("plan-ende") });
+
+  // Üben: Sätze streichen
+  const SAETZE = [["Also, ich wollte euch jetzt noch etwas über kaputte Räder erzählen.", 0], ["Ich habe an einem Montag 60 Räder angeschaut.", 1], ["Es war ziemlich kalt, und ich hatte leider keine Handschuhe dabei.", 0], ["An 22 Rädern ging das Licht nicht.", 1], ["Das Fahrrad gibt es ja übrigens schon seit über 200 Jahren.", 0], ["Bei 9 Rädern waren die Bremsen zu schwach.", 1], ["Es gibt Felgenbremsen, Scheibenbremsen und auch noch Trommelbremsen.", 0], ["Beides kann man schnell reparieren.", 1], ["Wie gesagt, viele Räder sind also wirklich nicht in Ordnung.", 0], ["Genau dafür brauchen wir die Werkstatt.", 1]], worte = (t) => t.split(" ").length, aus = new Set();
+  const satz = () => { const w = SAETZE.reduce((s, [t], i) => s + (aus.has(i) ? 0 : worte(t)), 0); $("satzzeit").textContent = `etwa ${Math.round(w / 2)} Sekunden`;
+    const fb = $("satzfb"), fehlt = [...aus].filter((i) => SAETZE[i][1]).length; if (aus.size < 5) { fb.className = "fb"; return; }
+    if (aus.size > 5) melde(fb, "Das sind mehr als fünf Sätze. Hol einen zurück, der etwas beweist.", "hint");
+    else if (fehlt) melde(fb, (fehlt === 1 ? "Ein Satz, den du gestrichen hast, wird noch gebraucht." : `${fehlt} Sätze, die du gestrichen hast, werden noch gebraucht.`) + " Frag bei jedem: Beweist er, dass die Räder eine Werkstatt brauchen?", "hint");
+    else { melde(fb, "Genau. Übrig sind nur Sätze, die etwas beweisen. Weg sind die Ankündigung, das Wetter, die Geschichte, die Liste und die Wiederholung.", "ok"); $("saetze").classList.add("fertig"); } };
+  SAETZE.forEach(([t], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => { aus.has(i) ? aus.delete(i) : aus.add(i); b.setAttribute("aria-pressed", String(aus.has(i))); satz(); }); $("satzliste").append(b); });
+  satz();
+  B.sortieren($("sort-plan"), { aufgabe: "Was gehört wohin?", koerbe: ["In den Regieplan", "Nicht in den Regieplan"], karten: [{"text": "22 ohne Licht", "korb": 0, "tipp": "Hilft dir das beim Sprechen?"}, {"text": "der ganze Text zum Ablesen", "korb": 1, "tipp": "Schaust du dann noch zu den Leuten?"}, {"text": "Uhr: 2:30", "korb": 0, "tipp": "Hilft dir das beim Sprechen?"}, {"text": "welche Schrift auf der Folie ist", "korb": 1, "tipp": "Brauchst du das beim Sprechen?"}, {"text": "Überleitung: „Und was kostet das?“", "korb": 0, "tipp": "Was sagst du, bevor du weiterklickst?"}, {"text": "Kann weg: Beispiel vom Bruder", "korb": 0, "tipp": "Was machst du, wenn die Zeit knapp wird?"}, {"text": "eine Beschreibung des Bildes, das alle sehen", "korb": 1, "tipp": "Brauchst du das beim Sprechen?"}], ok: "✔ Richtig! Ein Blick, und du weißt weiter." });
+  quiz($("quiz-check"), mix([{"q": "Dein Vortrag ist zu lang. Was streichst du zuerst?", "options": ["was deinem Satz nicht hilft", "den Schluss", "alle Pausen, denn sie kosten Zeit", "die Begrüßung"], "right": 0, "why": "Frag dich bei jeder Folie: Hilft sie, dass die anderen meinen Satz glauben oder Ja sagen?"}, {"q": "Wohin mit einer gestrichenen Folie, nach der vielleicht jemand fragt?", "options": ["hinter „Eure Fragen?“", "an den Anfang", "direkt vor den Schluss, damit du sie schnell findest", "auf den Handzettel der Nachbargruppe"], "right": 0, "why": "Dort ist sie eine Reservefolie. Fragt niemand, sieht sie niemand."}, {"q": "Fünf Minuten sind vereinbart. Wie lang planst du deinen Vortrag?", "options": ["etwa viereinhalb Minuten", "genau fünf Minuten", "sechs Minuten, damit du auf keinen Fall zu früh fertig bist", "zwei Minuten"], "right": 0, "why": "Vor Publikum dauert vieles länger: ein Lachen, eine Zwischenfrage, ein Klick zu viel."}, {"q": "Was steht im Regieplan?", "options": ["Stichwörter, Uhrzeiten und Überleitungen", "der ganze Text", "die Titel aller Folien und die Quellen der Bilder", "nur die Quellen"], "right": 0, "why": "Er hilft dir beim Sprechen. Ablesen kannst du ihn nicht, und das ist gut so."}, {"q": "Wie probst du am besten?", "options": ["laut, im Stehen und mit Uhr", "leise im Kopf", "gar nicht, denn sonst klingt es auswendig gelernt und nicht mehr frei", "nur den Anfang, dreimal"], "right": 0, "why": "Im Kopf ist jeder Vortrag kürzer, als er wirklich ist."}]).map(mischeAntworten));
+
+  new Register($("lernen"), { key: "pr9-m3", after: "ueben", nr: "Modul 3" });
+  new Register($("uebungen"), { offen: true, key: "pr9-m3-ueben" });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht 9. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
