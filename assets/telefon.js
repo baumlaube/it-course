@@ -57,6 +57,7 @@
     const annehmen = d.art === "annehmen", hatTon = !!d.ton;
     let v = Math.floor(Math.random() * d.varianten.length), art = hatTon ? "ton" : "text", versuche = 0, uhr = 0, audio = null;
     const fuell = (s) => s.replace(/\{(\w+)\}/g, (_, k) => d.varianten[v][k] ?? "");
+    const satz = (s) => fuell(s).replace(/(^|[.!?] )([a-zäöü])/g, (_, davor, b) => davor + b.toUpperCase());   // Satzanfang groß, auch wenn er aus der Karte kommt
     const ruhe = () => { clearTimeout(uhr); if (audio) { audio.pause(); audio = null; } };
 
     // Lage und Art zu üben
@@ -109,7 +110,7 @@
       d.varianten.forEach((_, k) => { const b = el("button", "", `Karte ${String.fromCharCode(65 + k)}`); b.type = "button"; b.setAttribute("aria-pressed", String(k === v)); b.addEventListener("click", () => { v = k; neu(false); }); w.append(b); });
       const p = el("p", "", annehmen ? "Du rufst an. Lies deine Sätze der Reihe nach vor. Warte nach jedem Satz auf die Antwort." : "Melde dich mit dem ersten Satz. Lies der Reihe nach vor. Warte nach jedem Satz auf die Antwort.");
       const ol = el("ol", "tel-rolle");
-      d.schritte.forEach((s) => { const li = el("li", s.er ? "" : "warten"); li.textContent = s.er ? fuell(s.er) : `(${T("Warte.")} ${T("Erwartet wird:")} ${fuell(s.du)})`; ol.append(li); });
+      d.schritte.forEach((s) => { const li = el("li", s.er ? "" : "warten"); li.textContent = s.er ? satz(s.er) : `(${T("Warte.")} ${T("Erwartet wird:")} ${fuell(s.du)})`; ol.append(li); });
       const q = el("p", "note", "Bittet dich die andere Person um eine Wiederholung? Dann lies den letzten Satz noch einmal, langsamer. Sagt sie etwas anderes als erwartet? Antworte kurz und lies weiter.");
       inhalt.append(h, w, p, ol, q);
       fertig(box, d.onDone);
@@ -132,7 +133,7 @@
         const weiter = () => schritt(i + 1);
         stand.textContent = `${d.wer} ${T("spricht.")}`;
         if (art === "ton") { inhalt.append(el("p", "tel-hoert", "Hör zu und schreib mit."), el("div", "btn-row")); inhalt.lastChild.append(knopf("Text zeigen", () => { ruhe(); art = "text"; schritt(i); }, true)); spiele(i, false, weiter); }
-        else { const p = el("blockquote", "tel-satz"); p.textContent = fuell(s.er); const r = el("div", "btn-row"); r.append(knopf("Gehört", weiter)); inhalt.append(p, r); }
+        else { const p = el("blockquote", "tel-satz"); p.textContent = satz(s.er); const r = el("div", "btn-row"); r.append(knopf("Gehört", weiter)); inhalt.append(p, r); }
         return;
       }
       stand.textContent = T("Du bist dran. Sprich laut oder halblaut:");
@@ -143,7 +144,7 @@
       const vorher = d.schritte[i - 1];
       if (vorher && vorher.er) r.append(knopf("„Können Sie das bitte wiederholen?“", () => {
         if (art === "ton") { spiele(i - 1, true, () => {}); return; }
-        noch.innerHTML = ""; const b = el("blockquote", "tel-satz"); b.textContent = fuell(vorher.noch || vorher.er); noch.append(b);
+        noch.innerHTML = ""; const b = el("blockquote", "tel-satz"); b.textContent = satz(vorher.noch || vorher.er); noch.append(b);
       }, true));
       inhalt.append(p, r, noch);
     }
@@ -166,7 +167,7 @@
     function vergleich() {
       schluss.innerHTML = "";
       const ol = el("ol", "tel-zeilen");
-      d.schritte.forEach((s) => { const li = el("li", s.er ? "" : "ich"); li.append(el("b", "", s.er ? d.wer : "Du"), el("span")); li.lastChild.textContent = fuell(s.er || s.bsp); ol.append(li); });
+      d.schritte.forEach((s) => { const li = el("li", s.er ? "" : "ich"); li.append(el("b", "", s.er ? d.wer : "Du"), el("span")); li.lastChild.textContent = satz(s.er || s.bsp); ol.append(li); });
       const n = el("div", "tel-muster"); n.append(el("h4", "", "So könnte die Notiz aussehen"));
       const ul = el("ul"); d.notiz.forEach((x) => { const li = el("li"); li.append(el("b", "", x.f), document.createTextNode(" " + fuell(x.m))); ul.append(li); }); n.append(ul);
       const f = el("div"); f.append(el("h4", "", "Frag dich selbst")); const fl = el("ul");
