@@ -56,7 +56,7 @@
       const [von, bis] = zeiten(schritte[i]);
       if (bis) halt = uhr(gross, von, bis);
       const ziel = Number(schritte[i].dataset.zurueck);      // „Wechseln“: mit einem Klick zurück zum Sprechen
-      if (ziel) { const z = knopf(`↺ Nächste Person: zurück zu Schritt ${ziel}`); z.addEventListener("click", () => { i = ziel - 1; zeige(); weiter.focus(); }); gross.appendChild(z); }
+      if (ziel) { const z = knopf(schritte[i].querySelector("h3").textContent === "Wechseln" ? `↺ Nächste Person: zurück zu Schritt ${ziel}` : `↺ Noch einmal: zurück zu Schritt ${ziel}`); z.addEventListener("click", () => { i = ziel - 1; zeige(); weiter.focus(); }); gross.appendChild(z); }
       zurueck.disabled = i === 0; weiter.disabled = i === schritte.length - 1;
       zahl.textContent = `${i + 1} / ${schritte.length}`;
     }
