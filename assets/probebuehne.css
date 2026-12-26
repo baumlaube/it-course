@@ -53,3 +53,10 @@
 .stichkarte.voll { font-size: 11.5px; line-height: 1.3; }
 .bt-feld { display: grid; place-content: center; gap: 8px; text-align: center; min-height: 170px; border: 2px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 18px; margin: 12px 0; }
 .bt-feld strong { font-size: 28px; line-height: 1.2; }
+
+/* Stumme 3D-Filme mit Textfassung */
+.film { margin: 14px 0; max-width: 760px; }
+.film video { display: block; width: 100%; height: auto; border-radius: 10px; background: #48566a; }
+.film figcaption { margin-top: 6px; color: var(--muted); font-size: .92em; }
+.film details { margin-top: 2px; } .film details p { color: var(--text); margin: 6px 0; }
+@media print { .film video { display: none; } }

@@ -26,7 +26,7 @@
 <script src="../../assets/i18n.js?v=a631499461" data-page="praesentation-klasse-8-deine-ersten-folien" data-langs="de"></script>
 <script src="../../assets/kurs.js?v=e63a3161b4"></script>
 <link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
-<link rel="stylesheet" href="../../assets/probebuehne.css?v=458880a946">
+<link rel="stylesheet" href="../../assets/probebuehne.css?v=f0201cf128">
 <script src="../../assets/bausteine.js?v=0591025c46" defer></script>
 <script src="../../assets/register.js?v=f2ee0d8fb2" defer></script>
 <script src="../../assets/probebuehne.js?v=121b640516" defer></script>
@@ -195,6 +195,17 @@
     </div>
   </section>
 
+  <section class="card" id="platz">
+    <h2>Wo stehst du?</h2>
+    <p class="lead">Am Beamer kommt es auf ein paar Schritte an. Jaro zeigt seine Folie im Saal. Schau dir den Film an.</p>
+    <p><strong>Jaro zeigt auf einen Balken. Was stimmt am Anfang nicht? Woran merkt er es?</strong></p>
+    <figure class="film"><video controls playsinline muted preload="metadata" width="960" height="540" poster="film/lichtstrahl-2-anfang.jpg" aria-label="Jaro steht vor einer Leinwand mit drei Balken und zeigt darauf. Rechts steht der Beamer."><source src="film/lichtstrahl-2.webm" type="video/webm"><source src="film/lichtstrahl-2.mp4" type="video/mp4"></video><figcaption>Film ohne Ton. <details><summary>Was ist im Film zu sehen?</summary><p>Jaro steht zwischen Beamer und Leinwand. Das Bild fällt auf sein Shirt, und sein Schatten verdeckt den orangen Balken. Er schaut an sich herunter, geht drei Schritte zur Seite und zeigt noch einmal. Jetzt ist der Balken ganz zu sehen.</p></details></figcaption></figure>
+    <div class="btn-row"><button type="button" class="btn secondary" id="platz-auf">Meine Antwort vergleichen</button></div>
+    <div id="platz-antwort" hidden>
+      <p>Jaro steht im Licht des Beamers. Sein Schatten verdeckt den orangen Balken, und das Orange landet auf seinem Shirt. Daran merkt er es.</p>
+      <p><strong>Tipp:</strong> Siehst du bunte Flecken auf deiner Kleidung oder blendet dich der Beamer? Dann geh zur Seite, bis beides weg ist. Stell dich neben die Leinwand und zeig von dort.</p></div>
+  </section>
+
   <section class="card pb t5" id="probebuehne">
     <h2>🎤 Probebühne</h2>
     <p class="lead">Drei Folien, und zu jeder sagst du zwei Sätze, die nicht darauf stehen. Eure Lehrkraft sagt, wann es losgeht.</p>
@@ -236,6 +247,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const mischeAntworten = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
   const zeige = (id) => () => { $(id).hidden = false; };
+
+  $("platz-auf").onclick = () => { $("platz-antwort").hidden = false; $("platz-auf").hidden = true; };
 
   let runde = 0;
   const bilder = [...$("bflaeche").querySelectorAll("img")], text = $("btext"), start = $("bstart");
