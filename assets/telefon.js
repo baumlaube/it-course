@@ -1,5 +1,5 @@
 /* Telefonieren üben (Bereich Kommunikation › Telefon). CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic.
-   Telefon.gespraech(el, { zeilen: [["Noah","Text"], …], ich: "Noah", danach: "HTML", ton: "ton/x.mp3", onDone })   Anruf zum Mitlesen, Satz für Satz
+   Telefon.gespraech(el, { zeilen: [["Noah","Text"], …], ich: "Noah", danach: "HTML", ton: "ton/x.mp3", zeiten: [Sekunde je Satz], onDone })   Anruf zum Mitlesen, Satz für Satz
    Telefon.anruf(el, daten)    selbst telefonieren: Zettel, Gegenüber, laut sprechen, Notiz. Daten: tools/telefon_daten.py
    Kein Mikrofon, nichts wird gespeichert. Geprüft wird die Notiz, nicht das Klicken. Trägt wie die Lernbausteine „schrittweise“/„fertig“ (register.js). */
 (() => {
@@ -10,7 +10,7 @@
   const fertig = (box, onDone) => { if (box.classList.contains("fertig")) return; box.classList.add("fertig"); if (onDone) onDone(); };
   const fokus = (e) => { e.tabIndex = -1; e.focus({ preventScroll: true }); e.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
 
-  function gespraech(box, { zeilen, ich, danach, ton, onDone }) {
+  function gespraech(box, { zeilen, ich, danach, ton, zeiten, onDone }) {
     box.classList.add("schrittweise", "tel-gespraech");
     const liste = el("ol", "tel-zeilen"), reihe = el("div", "btn-row"), ende = el("div", "tel-danach");
     ende.hidden = true; ende.innerHTML = danach || "";
@@ -25,6 +25,8 @@
     reihe.append(weiter, alles);
     if (ton) {                                            // erst hören, dann lesen
       player = el("audio"); player.controls = true; player.preload = "none"; player.src = ton;
+      player.setAttribute("aria-label", T("Gespräch anhören"));
+      if (zeiten) player.addEventListener("timeupdate", () => { while (!player.paused && i < zeilen.length && player.currentTime >= zeiten[i]) zeile(); });   // Satz erscheint, wenn er gesprochen wird
       player.addEventListener("ended", () => alles.click());
       box.append(player);
     }
@@ -55,10 +57,11 @@
   function anruf(box, d) {
     box.classList.add("schrittweise", "tel");
     const annehmen = d.art === "annehmen", hatTon = !!d.ton;
-    let v = Math.floor(Math.random() * d.varianten.length), art = hatTon ? "ton" : "text", versuche = 0, uhr = 0, audio = null;
+    let v = Math.floor(Math.random() * d.varianten.length), art = hatTon ? "ton" : "text", versuche = 0, uhr = 0, lauf = 0;
+    const audio = hatTon ? new Audio() : null;   // ein Element für alle Sätze: iPads erlauben Ton nur auf einem Element, das beim Antippen gestartet wurde
     const fuell = (s) => s.replace(/\{(\w+)\}/g, (_, k) => d.varianten[v][k] ?? "");
     const satz = (s) => fuell(s).replace(/(^|[.!?] )([a-zäöü])/g, (_, davor, b) => davor + b.toUpperCase());   // Satzanfang groß, auch wenn er aus der Karte kommt
-    const ruhe = () => { clearTimeout(uhr); if (audio) { audio.pause(); audio = null; } };
+    const ruhe = () => { clearTimeout(uhr); lauf++; if (audio) audio.pause(); };
 
     // Lage und Art zu üben
     const lage = el("div", "tel-lage"); lage.innerHTML = d.lage;
@@ -85,10 +88,12 @@
     const leeren = () => felder.forEach((f) => { f.i.value = ""; f.m.textContent = ""; f.l.className = ""; });
     const buchstabe = () => String.fromCharCode(65 + v);
 
+    const neuerStand = () => [...wahl.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === art)));
+
     function neu(andere) {
       ruhe();
       if (andere) { v = (v + 1) % d.varianten.length; versuche = 0; leeren(); }
-      [...wahl.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === art)));
+      neuerStand();
       zettel.hidden = art === "rolle"; schluss.innerHTML = ""; inhalt.innerHTML = "";
       if (art === "rolle") return rollenkarte();
       if (art === "zweit") {
@@ -99,7 +104,7 @@
       }
       stand.textContent = T(annehmen ? "Dein Telefon ist frei." : "Plan fertig? Sprich deinen ersten Satz zweimal halblaut. Dann ruf an.");
       inhalt.append(el("p", "note", "Die andere Seite hat einen festen Text. Bleib bei dem, was oben steht, dann passen die Antworten."));
-      const r = el("div", "btn-row"); r.append(knopf(annehmen ? "☎ Es klingelt: abnehmen" : "☎ Anrufen", () => { if (art === "ton" && !annehmen) { stand.textContent = T("Es klingelt …"); inhalt.innerHTML = ""; freizeichen(() => schritt(0)); } else schritt(0); }));
+      const r = el("div", "btn-row"); r.append(knopf(annehmen ? "☎ Es klingelt: abnehmen" : "☎ Anrufen", () => { if (art === "ton") freischalten(); if (art === "ton" && !annehmen) { stand.textContent = T("Es klingelt …"); inhalt.innerHTML = ""; const n = lauf; freizeichen(() => { if (n === lauf) schritt(0); }); } else schritt(0); }));
       inhalt.append(r);
     }
 
@@ -116,13 +121,22 @@
       fertig(box, d.onDone);
     }
 
+    const datei = (nr, langsam) => `ton/${d.id}-${buchstabe().toLowerCase()}-${nr + 1}${langsam ? "-langsam" : ""}.mp3`;
+    function freischalten() {                                      // im Antippen selbst: ersten Satz stumm anspielen, lädt ihn auch vor
+      const n = ++lauf;
+      audio.onended = audio.onerror = null; audio.muted = true; audio.src = datei(d.schritte.findIndex((s) => s.er));
+      audio.play().then(() => { if (n === lauf) audio.pause(); }).catch(() => {});
+    }
     function spiele(nr, langsam, danach) {
       ruhe();
-      const datei = `ton/${d.id}-${buchstabe().toLowerCase()}-${nr + 1}${langsam ? "-langsam" : ""}.mp3`;
-      const a = audio = new Audio(datei);
-      a.addEventListener("ended", danach);
-      a.addEventListener("error", () => { if (audio !== a) return; if (langsam) spiele(nr, false, danach); else { art = "text"; schritt(nr); } });
-      a.play().catch(() => {});
+      const n = lauf;
+      audio.onended = () => { if (n === lauf) danach(); };
+      audio.onerror = () => { if (n !== lauf) return; if (langsam) spiele(nr, false, danach); else { art = "text"; neuerStand(); schritt(nr); } };
+      audio.muted = false; audio.src = datei(nr, langsam);
+      audio.play().catch((e) => {                                  // Browser will ein eigenes Antippen: Knopf anbieten statt stumm warten
+        if (n !== lauf || e.name !== "NotAllowedError" || inhalt.querySelector(".tel-an")) return;
+        const b = knopf("▶ Anhören", () => { b.remove(); spiele(nr, langsam, danach); }); b.classList.add("tel-an"); inhalt.querySelector(".btn-row").prepend(b);
+      });
     }
 
     function schritt(i) {
@@ -132,7 +146,7 @@
       if (s.er) {
         const weiter = () => schritt(i + 1);
         stand.textContent = `${d.wer} ${T("spricht.")}`;
-        if (art === "ton") { inhalt.append(el("p", "tel-hoert", "Hör zu und schreib mit."), el("div", "btn-row")); inhalt.lastChild.append(knopf("Text zeigen", () => { ruhe(); art = "text"; schritt(i); }, true)); spiele(i, false, weiter); }
+        if (art === "ton") { inhalt.append(el("p", "tel-hoert", "Hör zu und schreib mit."), el("div", "btn-row")); inhalt.lastChild.append(knopf("Text zeigen", () => { ruhe(); art = "text"; neuerStand(); schritt(i); }, true)); spiele(i, false, weiter); }
         else { const p = el("blockquote", "tel-satz"); p.textContent = satz(s.er); const r = el("div", "btn-row"); r.append(knopf("Gehört", weiter)); inhalt.append(p, r); }
         return;
       }
