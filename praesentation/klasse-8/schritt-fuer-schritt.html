@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 3: Schritt für Schritt · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Modul 3: Schritt für Schritt. Erst fragen, dann still sein, dann klicken: Animationen und Folienübergänge in LibreOffice Impress, die beim Verstehen helfen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 8.">
+<link rel="canonical" href="https://it.herrseibert.de/praesentation/klasse-8/schritt-fuer-schritt.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/praesentation/klasse-8/schritt-fuer-schritt.html">
+<meta property="og:title" content="Modul 3: Schritt für Schritt · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Modul 3: Schritt für Schritt. Erst fragen, dann still sein, dann klicken: Animationen und Folienübergänge in LibreOffice Impress, die beim Verstehen helfen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 8.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=2b57c45483">
+<script src="../../assets/i18n.js?v=a631499461" data-page="praesentation-klasse-8-schritt-fuer-schritt" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/probebuehne.css?v=11ba24d63a">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/register.js?v=f2ee0d8fb2" defer></script>
+<script src="../../assets/probebuehne.js?v=121b640516" defer></script>
+<style>
+.rf { position: relative; container-type: inline-size; max-width: 720px; aspect-ratio: 16 / 9; background: #fff; color: #26323d; border: 1px solid var(--line); border-left: 10px solid #c2410c; border-radius: 6px; overflow: hidden; font-family: "Liberation Sans", Arial, sans-serif; }
+.rf > strong { position: absolute; left: 3%; right: 3%; top: 4%; font-size: 4.6cqw; line-height: 1.15; } .rf-bild { position: absolute; left: 3%; top: 25%; width: 50%; } .rf-bild img { display: block; width: 100%; height: auto; }
+.rf-antwort { position: absolute; left: 57%; right: 3%; top: 40%; margin: 0; font-size: 4.4cqw; line-height: 1.2; font-weight: 700; color: #c2410c; }
+.welle { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .welle path { fill: none; stroke: #c2410c; stroke-width: 8; stroke-linecap: round; } .welle .strom { stroke: #26323d; stroke-width: 6; stroke-dasharray: 700; stroke-dashoffset: 700; }
+.spielt .welle { opacity: 1; } .spielt .strom { animation: strom .15s linear .2s forwards; } .ton { transform: translateX(480px); } .spielt .ton { animation: ton 2.4s linear .2s both; }
+@keyframes strom { to { stroke-dashoffset: 0; } } @keyframes ton { from { transform: translateX(246px); } to { transform: translateX(470px); } }
+.stille { min-height: 1.6em; font-weight: 600; } .stille.laeuft::after { content: ""; display: block; height: 8px; margin-top: 8px; max-width: 240px; border-radius: 4px; background: var(--accent); transform-origin: left; animation: still 4s linear both; } @keyframes still { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.rad-feld { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 720px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow: hidden; } .rad-feld img { width: 100%; height: auto; opacity: 0; }
+.rad-feld.ruhig img { animation: da .01s linear forwards; } .rad-feld.wild img { animation: wirbel 1.1s ease-out forwards; } .rad-feld.wild img:nth-child(2) { animation-name: flug; } .rad-feld.wild img:nth-child(4) { animation-name: huepf; }
+.rad-feld img:nth-child(1) { animation-delay: .4s !important; } .rad-feld img:nth-child(2) { animation-delay: 1.6s !important; } .rad-feld img:nth-child(3) { animation-delay: 2.8s !important; } .rad-feld img:nth-child(4) { animation-delay: 4s !important; }
+@keyframes da { to { opacity: 1; } } @keyframes wirbel { from { opacity: 1; transform: rotate(-540deg) scale(.1); } to { opacity: 1; transform: none; } } @keyframes flug { from { opacity: 1; transform: translate(120%, -160%) rotate(90deg); } to { opacity: 1; transform: none; } }
+@keyframes huepf { 0% { opacity: 1; transform: translateY(-220%); } 50% { transform: translateY(0); } 70% { transform: translateY(-45%); } 85% { transform: translateY(0); } 92% { transform: translateY(-14%); } 100% { opacity: 1; transform: none; } }
+#wo [aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.kopfbild.jaro-box { max-width: 300px; margin: 0 auto; } .folienreihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; margin: 12px 0; } .schritte-impress li { margin-bottom: 8px; }
+.ablauf { margin: .4em 0; padding-inline-start: 1.4em; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Präsentieren</a></li><li><a href="index.html">8. Klasse</a></li><li aria-current="page">Modul 3: Schritt für Schritt</li></ol></nav>
+  <section class="hero bereichskopf t5">
+    <div>
+      <h1>Modul 3: Schritt für Schritt</h1>
+      <div class="meta"><span class="chip">Vorwissen: <a href="lesbar-bis-hinten.html">Modul 2: Lesbar bis in die letzte Reihe</a></span><span class="chip">Du brauchst: LibreOffice Impress und deine Folien aus Modul 1 oder 2</span></div>
+      <p class="lead">Impress kann Bilder fliegen, kreiseln und hüpfen lassen. Jaro benutzt davon fast nichts. Er lässt etwas erst dann erscheinen, wenn alle darauf warten.</p>
+    </div>
+    <figure class="kopfbild"><img src="bilder/jaro-3.webp" width="535" height="640" alt="Jaro kniet neben einem Stativ und baut es auf. Die Teile, die noch fehlen, liegen geordnet auf dem Boden.">
+      <figcaption>Bild generiert von Gemini</figcaption></figure>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">der Klick</th><td>Du drückst die Maustaste, die Leertaste oder den Klicker. Dann geht es auf der Folie weiter.</td></tr><tr><th class="wort" lang="de">der Klicker</th><td>eine kleine Fernbedienung für Folien</td></tr><tr><th class="wort" lang="de">die Animation</th><td>Etwas auf der Folie bewegt sich, erscheint oder verschwindet.</td></tr><tr><th class="wort" lang="de">der Folienübergang</th><td>So wechselt eine Folie zur nächsten.</td></tr><tr><th class="wort" lang="de">die Box</th><td>der Lautsprecher bei einem Konzert</td></tr><tr><th class="wort" lang="de">das Mischpult</th><td>Damit stellt man ein, wie laut jede Stimme und jedes Instrument ist.</td></tr><tr><th class="wort" lang="de">absichtlich</th><td>mit Absicht, extra</td></tr><tr><th class="wort" lang="de">der Schall</th><td>alles, was man hören kann. Er wandert durch die Luft und braucht dafür Zeit.</td></tr></tbody></table>
+  </details>
+
+  <div id="lernen">
+  <section class="card" id="raetsel" data-tab="Zwei Folien">
+    <h2><span class="step-no">1</span> Zwei Folien, zwei Fragen</h2>
+    <p class="lead">Jaro erklärt Besuchern, wie die Technik bei einem Konzert im Freien funktioniert. Schau dir zwei Folien an und achte darauf, was in deinem Kopf passiert.</p>
+    <div class="schrittweise" id="zwei">
+      <div class="btn-row"><button type="button" class="btn" id="a-auf">Folie A zeigen</button></div>
+      <div id="teil-a" hidden>
+        <h3>Folie A</h3>
+        <div class="rf" id="fa"><strong>Warum steht das Mischpult mitten im Publikum?</strong><div class="rf-bild"><img src="downloads/bild-box-pult.png" width="1240" height="960" alt="Links eine Bühne mit einem Sänger und einer Box, davor Publikum. Mitten im Publikum steht eine Person am Mischpult."></div><p class="rf-antwort" aria-live="polite" data-text="Jaro muss hören, was das Publikum hört."></p></div>
+        <div class="btn-row"><button type="button" class="btn" id="b-auf">Folie B zeigen</button></div>
+      </div>
+      <div id="teil-b" hidden>
+        <h3>Folie B</h3>
+        <div class="rf" id="fb"><strong>Diese Box spielt absichtlich zu spät. Warum?</strong><div class="rf-bild"><img src="downloads/bild-box-wiese.png" width="1240" height="960" alt="Links eine Bühne mit einem Sänger und einer Box, davor Publikum. Ganz hinten auf der Wiese steht eine zweite Box, sie ist orange."><svg class="welle" viewBox="0 0 620 480" aria-hidden="true"><path class="strom" d="M219 366V430H560V262"/><g class="ton"><path d="M0 262q26 42 0 84"/><path d="M22 262q26 42 0 84"/><path d="M44 262q26 42 0 84"/></g></svg></div><p class="rf-antwort" aria-live="polite" data-text="Damit du hinten alles nur einmal hörst."></p></div>
+        <p class="stille" id="stille" role="status"></p>
+        <div class="btn-row"><button type="button" class="btn" id="b-klick" disabled>Klick</button></div>
+      </div>
+      <div id="teil-c" hidden>
+        <p><strong>Bei welcher Folie hast du selbst überlegt, bevor du die Antwort gelesen hast?</strong></p>
+        <div class="btn-row" id="wo"><button type="button" class="btn secondary">bei Folie A</button><button type="button" class="btn secondary">bei Folie B</button><button type="button" class="btn secondary">bei beiden</button><button type="button" class="btn secondary">bei keiner</button></div>
+        <p class="fb" id="wofb" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="raetsel-ende" hidden>
+      <div class="zwei-spalten"><div>
+        <p><strong>So ist das mit der Box:</strong> Durch das Kabel kommt der Ton sofort hinten an. Der Schall von der Bühne ist langsamer. Für 34 Meter braucht er ungefähr eine Zehntelsekunde. Das reicht für ein Echo. Ohne die Verspätung würdest du hinten alles zweimal hören. Darum lässt die Technik die hintere Box warten.</p>
+        <p>Eine Frage macht neugierig. Aber nur, solange die Antwort noch nicht dasteht. Darum: <strong>erst fragen, dann still sein, dann klicken.</strong></p></div>
+    <figure class="kopfbild jaro-box"><img src="bilder/jaro-3b.webp" width="676" height="640" alt="Jaro lehnt an einer großen Box auf einem Stativ. Weit hinten steht klein die Bühne.">
+      <figcaption>Bild generiert von Gemini</figcaption></figure>
+</div></div>
+  </section>
+
+  <section class="card" id="ansagen" data-tab="Erst ansagen">
+    <h2><span class="step-no">2</span> Erst ansagen, dann klicken</h2>
+    <p class="lead">Jaro zeigt zweimal dieselbe Folie. Beide Filme haben keinen Ton. In Film A sagt er vor dem Klick nichts. In Film B spricht er mit den Leuten und sagt, was gleich kommt.</p>
+    <p><strong>Achte darauf:</strong> Was passiert, bevor der orange Balken erscheint? Und was danach?</p>
+    <div class="zwei-spalten"><div><h3>Film A</h3><figure class="film"><video controls playsinline muted preload="metadata" width="960" height="540" poster="film/erst-sagen-a-2-anfang.jpg" aria-label="Film A: Jaro steht neben einer Leinwand mit zwei Balken und einem leeren Platz."><source src="film/erst-sagen-a-2.webm" type="video/webm"><source src="film/erst-sagen-a-2.mp4" type="video/mp4"></video><figcaption>Film ohne Ton. <details><summary>Was ist im Film zu sehen?</summary><p>Jaro schaut auf seinen Klicker und drückt. Der Balken erscheint. Danach dreht er sich um und sieht nach, was dort steht.</p></details></figcaption></figure></div>
+    <div><h3>Film B</h3><figure class="film"><video controls playsinline muted preload="metadata" width="960" height="540" poster="film/erst-sagen-b-1-anfang.jpg" aria-label="Film B: Jaro steht neben derselben Leinwand mit zwei Balken und einem leeren Platz."><source src="film/erst-sagen-b-1.webm" type="video/webm"><source src="film/erst-sagen-b-1.mp4" type="video/mp4"></video><figcaption>Film ohne Ton. <details><summary>Was ist im Film zu sehen?</summary><p>Jaro schaut zu den Zuhörern, zeigt auf den leeren Platz und sagt, was dort gleich kommt. Er schaut wieder zu ihnen, wartet kurz und drückt. Der Balken erscheint, er zeigt darauf und schaut wieder zu den Zuhörern.</p></details></figcaption></figure></div></div>
+    <div id="quiz-film"></div>
+    <div id="ansagen-ende" hidden>
+      <p>Mit deinem Satz lenkst du den Blick, schon bevor es etwas zu sehen gibt. Solche Sätze passen vor einen Klick:</p>
+      <p class="pb-sagen">„Als Nächstes seht ihr …“ · „Achtet jetzt auf …“ · „Was glaubt ihr: …?“</p>
+      <p class="note"><strong>Profitipp:</strong> Dafür musst du wissen, was als Nächstes kommt. Klick deine Folien vor dem Vortrag einmal ganz durch. Bist du einmal zu weit, geht es mit der Pfeiltaste nach links einen Klick zurück.</p></div>
+  </section>
+
+  <section class="card" id="wozu" data-tab="Wozu der Klick?">
+    <h2><span class="step-no">3</span> Wozu der Klick?</h2>
+    <p class="lead">Dieselben vier Bilder, zweimal gezeigt. Schau dir beide Fassungen an.</p>
+    <div class="schrittweise" id="wirbel">
+      <div class="btn-row"><button type="button" class="btn secondary" data-art="wild">Fassung 1 zeigen</button><button type="button" class="btn secondary" data-art="ruhig">Fassung 2 zeigen</button></div>
+      <div class="rad-feld" id="feld"><img src="downloads/bild-rad-lockern.png" width="1240" height="480" alt="Schrauben lockern"><img src="downloads/bild-rad-heben.png" width="1240" height="480" alt="Auto anheben"><img src="downloads/bild-rad-tauschen.png" width="1240" height="480" alt="Rad tauschen"><img src="downloads/bild-rad-fest.png" width="1240" height="480" alt="Ablassen, festziehen"></div>
+    </div>
+    <div id="wirbel-ende" hidden>
+      <p>In Fassung 1 schaust du auf die Bewegung. In Fassung 2 schaust du auf den Radwechsel.</p>
+      <p>Stell dir vor jedem Klick diese Frage: <strong>Was wissen die Zuhörer danach, das sie vorher nicht wussten?</strong> Fällt dir nichts ein, lass den Klick weg.</p>
+      <h3>Erst fragen oder gleich sagen?</h3>
+      <p>Nicht alles eignet sich für ein Rätsel. Entscheide bei jeder Karte.</p>
+      <div id="sort-fragen"></div>
+      <div id="wozu-ende" hidden><ul><li><strong>Erst fragen,</strong> wenn man mitraten oder überlegen kann.</li><li><strong>Gleich sagen,</strong> was alle sofort wissen müssen.</li><li><strong>Eins nach dem anderen,</strong> wie beim Radwechsel, wenn es eine Reihenfolge gibt und du zu jedem Schritt etwas erzählst.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card" id="impress" data-tab="In Impress">
+    <h2><span class="step-no">4</span> Jaros Folien bekommen Klicks</h2>
+    <p class="lead">Auf Jaros zwei Folien steht noch alles sofort da. Du änderst das: Zuerst sieht man nur die Frage und das Bild.</p>
+    <div class="folienreihe"><img class="muster-bild" style="max-width:460px" src="downloads/folie-box-1.webp" width="959" height="540" alt="Folie „Diese Box spielt absichtlich zu spät. Warum?“ Links Bühne, Publikum und hinten eine orange Box. Ein Pfeil mit der Aufschrift „Schall: 0,1 s“ zeigt von der Bühne zur Box. Rechts steht: Damit du hinten alles nur einmal hörst."><img class="muster-bild" style="max-width:460px" src="downloads/folie-box-2.webp" width="959" height="540" alt="Folie „Warum steht das Mischpult mitten im Publikum?“ Rechts steht: Jaro muss hören, was das Publikum hört."></div>
+    <div class="btn-row"><a class="btn" href="downloads/box-start.odp" download>Jaros Folien herunterladen (.odp)</a></div>
+    <ol class="schritte-impress">
+      <li><strong>Öffnen und speichern:</strong> Öffne die Datei. Wähl <strong>Datei › Speichern unter…</strong> und speichere sie in dem Ordner, den eure Lehrkraft nennt.</li>
+      <li><strong>Leiste öffnen:</strong> Wähl <strong>Ansicht › Animation</strong>. Rechts erscheint der Bereich „Animation“ mit einer leeren Liste.</li>
+      <li><strong>Zuerst der Pfeil:</strong> Klick auf Folie 1 den dunklen Pfeil einmal an, sodass kleine Punkte um ihn herum erscheinen. Klick rechts auf den Knopf <strong>Hinzufügen</strong> mit dem Plus.</li>
+      <li><strong>Effekt prüfen:</strong> Bei „Kategorie“ steht <strong>Auftritt</strong>, bei „Effekt“ wählst du <strong>Erscheinen</strong>, und bei „Starten“ steht <strong>Beim Klicken</strong>.</li>
+      <li><strong>Dann die Antwort:</strong> Klick auf den orangen Text und danach auf seinen Rand. Klick wieder auf <strong>Hinzufügen</strong> und wähl <strong>Erscheinen</strong>. In der Liste stehen jetzt zwei Einträge. Was oben steht, kommt zuerst.</li>
+      <li><strong>Ansehen:</strong> Drück <kbd>F5</kbd>. Du siehst nur Frage und Bild. Zähl still bis drei. Dann klick, und klick noch einmal. Mit <kbd>Esc</kbd> kommst du zurück.</li>
+      <li><strong>Folie 2 allein:</strong> Auch hier soll die Antwort erst beim Klick erscheinen. Du weißt schon, wie.</li>
+      <li><strong>Ruhiger Wechsel:</strong> Wähl <strong>Folie › Folienübergang</strong>. Klick rechts auf <strong>Blende</strong> und dann weiter unten auf <strong>Übergang für alle Folien übernehmen</strong>. Jetzt wechseln alle Folien gleich und ruhig.</li>
+      <li><strong>Noch einmal ganz ansehen:</strong> Drück <kbd>F5</kbd> und klick alles durch. Danach <kbd>Esc</kbd> und <kbd>Strg</kbd> + <kbd>S</kbd>.</li></ol>
+    <p class="note"><strong>Etwas ist falsch gelandet?</strong> Klick es in der Liste an. Mit den Pfeilen daneben verschiebst du es nach oben oder unten, mit dem Minus entfernst du den Effekt. Das Bild selbst bleibt auf der Folie.</p>
+    <details><summary>Vergleichen: Jaros fertige Datei</summary><p>Öffne sie, drück <kbd>F5</kbd> und klick sie durch. <a href="downloads/box-muster.odp" download>Fertige Folien (.odp)</a></p></details>
+    <details><summary>Es geht auch ohne Animation: zwei Folien hintereinander</summary>
+      <ol><li>Klick links auf eine Folie mit Frage und Antwort. Hat sie schon Animationen? Dann entferne sie in der Liste mit dem Minus.</li><li>Wähl <strong>Folie › Folie doppeln</strong>. Jetzt gibt es die Folie zweimal.</li><li>Lösch auf der <strong>ersten</strong> der beiden alles, was die Antwort verrät.</li></ol>
+      <p>Beim Klick kommt die nächste Folie, und die Antwort ist da. Das sieht genauso aus. Der Vorteil: Es klappt auch in der PDF und in anderen Programmen. In einer PDF gibt es keine Animationen, dort steht sofort alles da.</p></details>
+  </section>
+  </div>
+
+  <section class="card ueben-block t5" id="ueben">
+    <h2>Üben</h2>
+    <p>Die <strong>Frage-Folie</strong> (Nummer 4) brauchen alle für die Probebühne. Fang rechtzeitig damit an.</p>
+    <p class="note">Beim Kurz-Check zählt der erste Versuch. Die Farbe an der Nummer oben zeigt, wie gut es lief.</p>
+    <div id="uebungen">
+      <section class="card" id="u-check" data-tab="Kurz-Check"><h3>Kurz-Check</h3><div id="quiz-check"></div></section>
+      <section class="card" id="u-braucht" data-tab="● Braucht das Klicks?"><h3>● Braucht das Klicks?</h3><p>Sechs Folien für einen Vortrag. Wie zeigst du sie?</p><div id="sort-braucht"></div></section>
+      <section class="card" id="u-rad" data-tab="●● Der Radwechsel"><h3>●● Der Radwechsel</h3>
+        <p>Ayla hilft Jaro bei einer Folie für den Berufsinfotag: So wechselt man ein Rad am Auto. Zuerst brauchst du die Schritte in der richtigen Reihenfolge. Der Wagenheber ist das Gerät, das ein Auto hochhebt.</p>
+        <div id="folge-rad"></div>
+        <p class="note">Wechsle ein Rad nur zusammen mit jemandem, der sich damit auskennt.</p>
+        <h4>Jetzt die Folien dazu</h4>
+        <p>Ayla hat zwei Folien gebaut. Die vier Bilder auf Folie 2 liegen richtig. Aber beim Klicken kommen sie durcheinander, und noch etwas stimmt nicht. Ablassen und Festziehen sind dort ein Schritt.</p>
+        <div class="btn-row"><a class="btn" href="downloads/rad-start.odp" download>Folien herunterladen (.odp)</a></div>
+        <ol><li>Speichere die Datei in deinem Ordner und öffne sie. Drück <kbd>F5</kbd> und klick alles durch. Schreib auf, was dich stört.</li>
+          <li><strong>Folie 1:</strong> Die Antwort soll erst nach einem Klick erscheinen.</li>
+          <li><strong>Folie 2:</strong> Die vier Bilder sollen in der richtigen Reihenfolge kommen. Öffne <strong>Ansicht › Animation</strong> und verschieb die Einträge in der Liste.</li>
+          <li><strong>Beide Folien:</strong> Der Folienübergang soll ruhig und überall gleich sein.</li>
+          <li>Klick noch einmal alles durch. Sag dabei leise vor jedem Klick, was gleich kommt. Speichere mit <kbd>Strg</kbd> + <kbd>S</kbd>.</li></ol>
+        <details><summary>Tipp: Welcher Eintrag gehört zu welchem Bild?</summary><p>Klick einen Eintrag in der Liste an. Dann ist auf der Folie das Bild ausgewählt, das dazugehört. Oder umgekehrt: Klick auf ein Bild, und in der Liste wird sein Eintrag markiert.</p></details>
+        <details><summary>Vergleichen: die reparierten Folien</summary><div class="folienreihe"><img class="muster-bild" style="max-width:460px" src="downloads/folie-rad-1.webp" width="959" height="540" alt="Folie „Radschrauben lockern: vor dem Anheben oder danach?“ Rechts steht: Vorher! In der Luft dreht sich das Rad mit."><img class="muster-bild" style="max-width:460px" src="downloads/folie-rad-2.webp" width="959" height="540" alt="Folie „Ein Rad wechselst du in vier Schritten“ mit vier Bildern: Schrauben lockern, Auto anheben, Rad tauschen, Ablassen und festziehen."></div><p>Die Klicks siehst du nur in der Datei. <a href="downloads/rad-muster.odp" download>Lösung als Datei (.odp)</a></p></details></section>
+      <section class="card" id="u-frage" data-tab="●●● Deine Frage-Folie"><h3>●●● Deine Frage-Folie</h3>
+        <p>Mach aus einer deiner Folien eine Frage-Folie. Die brauchst du gleich auf der Probebühne. Deine Folien sind nicht da? Dann nimm <a href="downloads/kabel-muster.odp" download>Jaros Folien über das Kabel</a>.</p>
+        <ol><li>Öffne deine Folien aus Modul 2 und speichere sie unter einem neuen Namen. Häng am Ende eine 3 an.</li>
+          <li><strong>Such die beste Folie aus.</strong> Bei welcher können die anderen vorher raten oder überlegen?</li>
+          <li><strong>Mach aus dem Titel eine Frage.</strong> Die Antwort darf nicht schon darin stecken.</li>
+          <li><strong>Die Antwort kommt beim Klick:</strong> Zeigt das Bild die Antwort? Dann lass das Bild erscheinen. Zeigt es sie nicht? Dann schreib sie kurz in ein neues Textfeld (<strong>Einfügen › Textfeld</strong>) und lass das Textfeld erscheinen. Alles, was die Antwort verrät, darf erst beim Klick kommen.</li>
+          <li><strong>Üb es einmal leise:</strong> Mit <kbd>Umschalt</kbd> + <kbd>F5</kbd> beginnt die Präsentation bei dieser Folie. Frage vorlesen, still bis drei zählen, klicken, zwei Sätze dazu sagen.</li>
+          <li>Speichere mit <kbd>Strg</kbd> + <kbd>S</kbd>.</li></ol>
+        <details><summary>Ideen: aus Titel wird Frage</summary><table class="satzmuster"><thead><tr><th>Titel vorher</th><th>Frage</th></tr></thead><tbody>
+          <tr><td>Klebeband hält das Kabel flach am Boden</td><td>Wie stolpert niemand mehr über dieses Kabel?</td></tr>
+          <tr><td>Hände wäschst du 20 Sekunden lang</td><td>Wie lange wäschst du dir die Hände?</td></tr>
+          <tr><td>Bei 90 Dezibel sind nur 4 Stunden pro Woche sicher</td><td>Wie viele Stunden pro Woche sind bei 90 Dezibel noch sicher?</td></tr>
+          <tr><td>Der richtige Druck steht auf dem Reifen</td><td>Woher weißt du, wie viel Luft in den Reifen gehört?</td></tr></tbody></table></details>
+        <details><summary>Tipp: Bild und Pfeil mit einem Klick</summary><p>Gib beiden den Effekt „Erscheinen“. Klick dann in der Liste den Eintrag an, der als Zweites kommt, und stell „Starten“ auf <strong>Mit Vorheriger</strong>.</p></details></section>
+      <section class="card" id="u-stern" data-tab="★ Dein Ablauf"><h3>★ Dein eigener Ablauf</h3>
+        <p>Was kannst du gut, das mehrere Schritte hat? Zum Beispiel Haare färben, Tee kochen, einen Fahrradschlauch flicken oder ein Trikot falten.</p>
+        <ol><li>Schreib drei bis fünf Schritte auf Papier. Jeder Schritt hat höchstens drei Wörter.</li>
+          <li>Bau daraus eine Folie. Mach für jeden Schritt ein eigenes Textfeld: <strong>Einfügen › Textfeld</strong>. Nimm Schriftgröße 28 oder mehr.</li>
+          <li>Lass die Schritte nacheinander erscheinen, jeden mit einem Klick.</li>
+          <li>Erklär jemandem deinen Ablauf. Sag vor jedem Klick, was als Nächstes kommt.</li></ol>
+        <p class="note">Heb die Folie auf. Sie kann dir in der komplexen Aufgabe am Ende der 8. Klasse helfen.</p></section>
+    </div>
+  </section>
+
+  <section class="card pb t5" id="probebuehne">
+    <h2>🎤 Probebühne</h2>
+    <p class="lead">Eine Frage, drei Sekunden Stille, ein Klick. Heute übst du, die Stille auszuhalten. Eure Lehrkraft sagt, wann es losgeht.</p>
+    <div class="btn-row"><button type="button" class="btn pb-beamer-auf">Große Ansicht für den Beamer</button>
+      <a class="btn secondary" href="beobachtungskarte-3.pdf">Beobachtungskarten (PDF, eine je Vortrag)</a>
+      <a class="btn secondary" href="../vortragskoffer/saetze.html">Satzanfänge</a></div>
+    <p class="note"><strong>Für die Lehrkraft:</strong> In Schritt 1 zählen Sie beim ersten Mal sichtbar mit den Fingern mit. Wer nicht fertig geworden ist, zeigt eine fertige Frage-Folie: <a href="downloads/rad-muster.odp" download>die Radschrauben</a>. Achten Sie in Schritt 7 darauf, dass niemand allein vor dem Bildschirm steht. Beobachtungskarten brauchen Sie nur für die erste Runde.</p>
+    <ol class="pb-schritte">
+      <li><h3>Drei Sekunden Stille</h3><p>Dreht euch zu zweit zueinander. Die erste Person fragt:</p>
+        <p class="pb-sagen">„Was glaubst du: Wie viele Stühle stehen in diesem Raum?“</p>
+        <p>Dann schaut sie die andere Person an und zählt im Kopf bis drei. Erst danach darf geantwortet werden. Tauscht und macht es noch einmal.</p>
+        <p>Kam dir die Stille lang vor? Das geht fast allen so, die fragen.</p></li>
+      <li><h3>In Gruppen</h3><p>Geht zu dritt zusammen (zu viert nur, wenn es nicht aufgeht) und macht aus, wer wann spricht. Geht zum Bildschirm der ersten Person. Sie öffnet ihre Datei, klickt links die Frage-Folie an und drückt <kbd>Umschalt</kbd> + <kbd>F5</kbd>. So beginnt die Präsentation genau dort. Dann stellt sie sich <strong>neben</strong> den Bildschirm. Man sieht nur die Frage.</p>
+        <p>Eine Person füllt die Beobachtungskarte aus. Beim ersten Vortrag ist das die Person, die als Letzte spricht.</p></li>
+      <li data-uhr="20-40"><h3>Sprechen</h3><p>Sind alle Gruppen bereit? Dann startet eure Lehrkraft vorn die Uhr, bei jedem Vortrag neu.</p>
+        <ol class="ablauf"><li>Stell deine Frage und schau die anderen an.</li><li>Nimm die Hand von der Maus. Zähl im Kopf bis drei.</li><li>Jetzt klick.</li><li>Sag die Antwort und erklär sie in zwei Sätzen.</li></ol>
+        <p>Die anderen überlegen still mit. Ruft doch jemand etwas? Sag „Mal sehen“ und klick.</p></li>
+      <li><h3>Rückmelden</h3><p>Drück <kbd>Esc</kbd>. Zuerst sagen alle, die zugehört haben, was sie vor dem Klick gedacht haben. Dann wird die Karte fertig ausgefüllt. Die Person, die gesprochen hat, bekommt sie.</p>
+        <p class="pb-sagen">„Vor dem Klick habe ich gedacht, dass …“ · „Es ging mir zu schnell. Ich war noch beim Lesen.“</p></li>
+      <li data-zurueck="3"><h3>Wechseln</h3><p>Waren in eurer Gruppe alle dran? Dann macht mit Schritt 6 weiter.</p>
+        <p>Sonst geht zum Bildschirm der nächsten Person. Sie öffnet ihre Datei, klickt links die Frage-Folie an, drückt <kbd>Umschalt</kbd> + <kbd>F5</kbd> und stellt sich daneben. Wer gerade gesprochen hat, beobachtet jetzt und nimmt dafür eine neue Karte. Weiter geht es mit Schritt 3.</p></li>
+      <li><h3>Verbessern</h3><p>Geh an deinen Platz und lies deine Karte. War die Frage zu leicht, zu schwer oder unklar? Dann ändere sie. War die Stille zu kurz? Dann üb sie noch einmal leise. Speichere und zeig wieder nur die Frage: <kbd>Umschalt</kbd> + <kbd>F5</kbd>.</p></li>
+      <li data-uhr="20-40"><h3>Noch einmal, vor neuen Leuten</h3><p>Eure Lehrkraft teilt die Klasse in zwei Hälften. Eine Hälfte steht neben dem eigenen Bildschirm. Die andere ist zu Gast: Jeder Gast geht zu einem freien Bildschirm mit einer neuen Frage. Sind alle besetzt, stell dich dazu.</p>
+        <p>Dann startet die Uhr, und alle sprechen gleichzeitig: fragen, still bis drei, klicken, erklären. Ist kein Gast bei dir, melde dich. Danach sagt jeder Gast einen Satz:</p><p class="pb-sagen">„Vor dem Klick habe ich gedacht, dass …“</p></li>
+      <li><h3>Tauschen</h3><p>Die beiden Hälften tauschen einmal: Wer zu Gast war, stellt sich an den eigenen Bildschirm und zeigt nur die Frage. Die anderen sind jetzt die Gäste. Macht Schritt 7 noch einmal und danach mit Schritt 9 weiter.</p></li>
+      <li><h3>Aufheben</h3><p>Heb deine Datei auf. Du brauchst sie in Modul 4 wieder.</p></li>
+    </ol>
+  </section>
+
+  <section class="merke"><h2>Merke</h2><ul>
+    <li>Erst fragen, dann still sein, dann klicken.</li>
+    <li>Vor jeden Klick gehört ein Satz: eine Frage oder eine Ankündigung.</li>
+    <li>Ein Klick lohnt sich, wenn die Leute danach etwas Neues wissen.</li>
+    <li>„Erscheinen“ und ein ruhiger Folienübergang reichen fast immer.</li>
+    <li>Was alle sofort wissen müssen, steht sofort da.</li>
+    <li>In einer PDF gibt es keine Animationen.</li>
+  </ul></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { quiz } = window.Kurs, B = window.Bausteine, $ = (id) => document.getElementById(id);
+  const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const mischeAntworten = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
+  const zeige = (id) => () => { $(id).hidden = false; };
+  const melde = (el, text, art) => { el.textContent = text; el.className = "fb show " + art; };
+  const antwort = (id) => { const p = $(id).querySelector(".rf-antwort"); p.textContent = p.dataset.text; };
+
+  // 1 Folie A: alles sofort. Folie B: Frage, drei Sekunden still, Klick (Schall), Klick (Antwort)
+  $("a-auf").addEventListener("click", () => { antwort("fa"); $("teil-a").hidden = false; $("a-auf").parentElement.hidden = true; });
+  let klick = 0;
+  $("b-auf").addEventListener("click", () => { $("teil-b").hidden = false; $("b-auf").parentElement.hidden = true; $("teil-b").scrollIntoView({ block: "nearest" });
+    $("stille").textContent = "Noch kein Klick. Was vermutest du?"; $("stille").classList.add("laeuft");
+    setTimeout(() => { $("stille").classList.remove("laeuft"); $("b-klick").disabled = false; }, 4000); });
+  $("b-klick").addEventListener("click", () => { klick++;
+    if (klick === 1) { $("fb").classList.add("spielt"); $("b-klick").disabled = true; $("stille").textContent = "Im Kabel ist der Ton sofort hinten. Durch die Luft braucht er länger. Hier siehst du es stark verlangsamt."; setTimeout(() => { $("b-klick").disabled = false; }, 3000); return; }
+    antwort("fb"); $("stille").textContent = ""; $("b-klick").parentElement.hidden = true; $("teil-c").hidden = false; });
+  const WO = ["Dann warst du schnell. Bei Folie A stand die Antwort sofort da. Die meisten lesen sie, bevor sie selbst überlegen.", "So geht es vielen. Bei Folie A stand die Antwort sofort da. Bei Folie B hattest du Zeit für eine eigene Vermutung.", "Stark. Bei Folie A musstest du dafür schneller sein als deine Augen. Bei Folie B hattest du Zeit.", "Das ist ehrlich. Bei Folie B war wenigstens Zeit dafür. Bei Folie A stand die Antwort schon da."];
+  [...$("wo").children].forEach((k, i, alle) => k.addEventListener("click", () => { alle.forEach((b) => { b.setAttribute("aria-pressed", b === k); }); melde($("wofb"), WO[i], "info"); $("zwei").classList.add("fertig"); $("raetsel-ende").hidden = false; }));
+
+  // 2 Filme
+  quiz($("quiz-film"), [{"q": "In beiden Filmen erscheint derselbe orange Balken. Was macht Jaro in Film B, <b>bevor</b> der Balken erscheint?", "options": ["Er zeigt auf den leeren Platz und sagt, was dort gleich kommt.", "Er schaut nur auf seinen Klicker und sagt nichts.", "Er dreht sich zur Leinwand und wartet dort, bis der Balken von selbst kommt."], "right": 0, "why": "Danach schaut er zu den Leuten und wartet kurz. In Film A drückt er einfach und schaut danach selbst nach."}, {"q": "Bei welchem Film wissen die Zuhörer schon vorher, worauf sie achten sollen?", "options": ["bei Film B", "bei Film A", "bei beiden"], "right": 0, "why": "In Film B hat Jaro es angekündigt. Alle schauen schon hin, wenn der Balken kommt."}].map(mischeAntworten), { onDone: zeige("ansagen-ende") });
+
+  // 3 wild und ruhig
+  const gesehen = new Set(), feld = $("feld"), knoepfe = [...$("wirbel").querySelectorAll("[data-art]")];
+  knoepfe.forEach((k) => k.addEventListener("click", () => { const art = k.dataset.art; feld.className = "rad-feld leer"; void feld.offsetWidth; feld.className = "rad-feld " + art; knoepfe.forEach((b) => { b.disabled = true; });
+    setTimeout(() => { knoepfe.forEach((b) => { b.disabled = false; b.textContent = b.textContent.replace(" noch einmal", ""); if (gesehen.has(b.dataset.art) || b === k) b.textContent = b.textContent.replace(" zeigen", " noch einmal zeigen"); }); gesehen.add(art); if (gesehen.size === 2) { $("wirbel").classList.add("fertig"); $("wirbel-ende").hidden = false; } }, art === "wild" ? 5200 : 4600); }));
+  B.sortieren($("sort-fragen"), { aufgabe: "Du hältst einen Vortrag. Was machst du damit?", koerbe: ["Erst fragen, dann klicken", "Gleich sagen"], karten: [{"text": "der Weg zum Notausgang", "korb": 1, "tipp": "Was passiert, wenn die Leute erst raten müssen?"}, {"text": "die neue Abfahrtszeit für den Bus heute", "korb": 1, "tipp": "Kann man das durch Überlegen herausfinden?"}, {"text": "das Ergebnis von unserem Versuch", "korb": 0, "tipp": "Macht es Spaß, vorher zu raten?"}, {"text": "wer in der Geschichte den Schlüssel versteckt hat", "korb": 0, "tipp": "Was wäre die Geschichte ohne Spannung?"}, {"text": "wie viel Wasser in fünf Minuten durch die Dusche läuft", "korb": 0, "tipp": "Kann man das schätzen?"}, {"text": "der Treffpunkt beim Feueralarm", "korb": 1, "tipp": "Was passiert, wenn das jemand nicht mitbekommt?"}],
+    ok: "✔ Richtig! Bei wichtigen Hinweisen ist Raten fehl am Platz. Bei einem Versuch oder einer Geschichte macht es neugierig.", onDone: zeige("wozu-ende") });
+
+  // Üben
+  B.sortieren($("sort-braucht"), { aufgabe: "Zieh jede Karte in das passende Feld oder tipp erst die Karte und dann das Feld an.", koerbe: ["Alles sofort zeigen", "Eins nach dem anderen", "Erst die Frage, dann die Antwort"], karten: [{"text": "Haare färben in vier Schritten", "korb": 1, "tipp": "Gibt es hier eine feste Reihenfolge?"}, {"text": "Treffpunkt und Uhrzeit für den Ausflug morgen", "korb": 0, "tipp": "Sollen die Leute darauf warten?"}, {"text": "So bindest du eine Krawatte", "korb": 1, "tipp": "Gibt es hier eine feste Reihenfolge?"}, {"text": "Die Telefonnummer für den Notfall", "korb": 0, "tipp": "Sollen die Leute darauf warten?"}, {"text": "Schätzt mal: Wie alt wird ein Goldfisch?", "korb": 2, "tipp": "Was sollen die Leute zuerst tun?"}, {"text": "Welche Brücke hält mehr? Unser Test mit zwei Modellen", "korb": 2, "tipp": "Was sollen die Leute zuerst tun?"}],
+    ok: "✔ Richtig! Ein Ablauf kommt Schritt für Schritt. Eine Frage braucht eine Pause. Alles andere darf sofort dastehen." });
+  B.reihenfolge($("folge-rad"), { aufgabe: "Was kommt zuerst? Das Auto steht noch auf dem Boden.", schritte: ["Die Radschrauben ein Stück lockern", "Das Auto mit dem Wagenheber anheben", "Das alte Rad abnehmen, das neue aufsetzen und die Schrauben mit der Hand eindrehen", "Das Auto wieder ablassen", "Die Schrauben fest anziehen"], ok: "✔ Richtig! Solange das Rad auf dem Boden steht, dreht es sich nicht mit. In der Luft würde es sich mitdrehen. Darum lockert man die Schrauben vor dem Anheben und zieht sie erst nach dem Ablassen fest an." });
+  quiz($("quiz-check"), mix([{"q": "Wann hilft es, wenn auf einer Folie etwas erst beim Klick erscheint?", "options": ["wenn die Leute vorher überlegen oder eins nach dem anderen sehen sollen", "immer, denn Bewegung macht jede Folie spannender", "wenn auf der Folie zu wenig los ist", "wenn man die Schrift nicht gut lesen kann, damit die Leute mehr Zeit haben"], "right": 0, "why": "Der Klick zeigt eine Reihenfolge, oder er trennt Frage und Antwort."}, {"q": "Du hast deinen Zuhörern eine Frage gestellt. Was machst du dann?", "options": ["drei Sekunden still sein", "sofort klicken, damit keine Pause entsteht", "die Frage schnell noch einmal mit anderen Worten stellen", "die Antwort leise vorsagen"], "right": 0, "why": "Für dich fühlen sich drei Sekunden lang an. Die anderen brauchen sie zum Überlegen."}, {"q": "Du erklärst eine Anleitung und willst jetzt Schritt 2 zeigen. Was machst du vor dem Klick?", "options": ["sagen, was als Nächstes kommt", "nichts, das Bild spricht für sich selbst", "Schritt 1 noch einmal von vorn erklären, damit ihn alle behalten", "zur Leinwand schauen, ob das Bild schon da ist"], "right": 0, "why": "Erst ansagen, dann klicken. So schauen alle rechtzeitig hin."}, {"q": "Welcher Effekt passt fast immer?", "options": ["Erscheinen", "Einfliegen", "Drehen", "Springen"], "right": 0, "why": "Die Leute sollen den Inhalt sehen und nicht die Bewegung."}, {"q": "Du speicherst eine Folie mit Animation als PDF. Was sieht man dort?", "options": ["alles auf einmal", "nur das Erste, den Rest muss man anklicken", "dieselbe Bewegung wie in Impress", "eine leere Seite"], "right": 0, "why": "In der PDF gibt es keine Klicks. Soll die Antwort auch dort später kommen, nimm zwei Folien."}]).map(mischeAntworten));
+
+  new Register($("lernen"), { key: "pr8-m3", after: "ueben", nr: "Modul 3" });
+  new Register($("uebungen"), { offen: true, key: "pr8-m3-ueben" });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht 8. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
