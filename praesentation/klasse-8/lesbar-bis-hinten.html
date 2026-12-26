@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 2: Lesbar bis in die letzte Reihe · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Modul 2: Lesbar bis in die letzte Reihe. Große Schrift, klarer Kontrast, ein Pfeil: Folien in LibreOffice Impress so gestalten, dass man sie auch hinten lesen kann. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 8.">
+<link rel="canonical" href="https://it.herrseibert.de/praesentation/klasse-8/lesbar-bis-hinten.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/praesentation/klasse-8/lesbar-bis-hinten.html">
+<meta property="og:title" content="Modul 2: Lesbar bis in die letzte Reihe · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Modul 2: Lesbar bis in die letzte Reihe. Große Schrift, klarer Kontrast, ein Pfeil: Folien in LibreOffice Impress so gestalten, dass man sie auch hinten lesen kann. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 8.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=2b57c45483">
+<script src="../../assets/i18n.js?v=a631499461" data-page="praesentation-klasse-8-lesbar-bis-hinten" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/probebuehne.css?v=458880a946">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/register.js?v=f2ee0d8fb2" defer></script>
+<script src="../../assets/probebuehne.js?v=121b640516" defer></script>
+<style>
+.saal { position: relative; max-width: 720px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.leinwand { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; }
+.saal.hinten { background: linear-gradient(#33475a, #253646); } .saal.hinten .leinwand { inset: auto; left: 50%; top: 12%; width: max(44%, 200px); aspect-ratio: 16 / 9; transform: translateX(-50%); outline: 3px solid #0d151d; }
+.saal.hinten .leinwand::after { content: ""; position: absolute; inset: 0; background: rgba(235, 238, 240, .3); }
+.koepfe { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; } .koepfe svg { overflow: visible; width: 100%; height: 100%; display: block; } .saal.hinten .koepfe { display: block; }
+.fo { --e: calc(var(--pt) * .126cqw); position: absolute; inset: 0; padding: 3cqw 4cqw 2cqw; font-family: "Liberation Sans", Arial, sans-serif; line-height: 1.25; box-sizing: border-box; overflow: hidden; }
+.fo strong { display: block; font-size: calc(var(--e) * 1.25); margin-bottom: 1.5cqw; } .fo ul { margin: 0; padding: 0; list-style: none; font-size: var(--e); } .fo li { margin: 0 0 .28em; }
+.regel { margin: 12px 0; } .regel > span { font-weight: 600; } .regel .btn-row { margin: 6px 0 0; align-items: center; } #einstellen [aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); } #pt { min-width: 6em; text-align: center; font-weight: 600; }
+.farbprobe { display: inline-block; padding: 6px 12px; border-radius: 4px; font-weight: 700; font-size: 18px; border: 1px solid #b7bfc7; }
+.farbprobe { position: relative; } .licht .farbprobe::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .5); } #licht[aria-pressed="true"] { background: #ffe9a8; color: #26323d; }
+.zonen { position: relative; max-width: 720px; } .zonen img { display: block; width: 100%; height: auto; max-width: none; border: 1px solid var(--line); border-radius: 6px; }
+.zone { position: absolute; background: none; border: 3px solid transparent; border-radius: 8px; padding: 0; cursor: pointer; } .zone:focus-visible { border-color: var(--accent); } .zone.treffer { border-color: #2f7d4f; }
+.folienreihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; margin: 12px 0; }
+.schritte-impress li { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Präsentieren</a></li><li><a href="index.html">8. Klasse</a></li><li aria-current="page">Modul 2: Lesbar bis in die letzte Reihe</li></ol></nav>
+  <section class="hero bereichskopf t5">
+    <div>
+      <h1>Modul 2: Lesbar bis in die letzte Reihe</h1>
+      <div class="meta"><span class="chip">Vorwissen: <a href="deine-ersten-folien.html">Modul 1: Deine ersten Folien</a></span><span class="chip">Du brauchst: LibreOffice Impress und deine drei Folien aus Modul 1</span></div>
+      <p class="lead">Morgen ist Schulkonzert. Jaro hat Folien für die Helferinnen und Helfer gemacht: Was tun bei einem Unfall? Passiert etwas, müssen sie sofort wissen, was zu tun ist. An seinem Schreibtisch sahen die Folien gut aus.
+        Jetzt sitzt er in der letzten Reihe und kneift die Augen zusammen.</p>
+    </div>
+    <figure class="kopfbild"><img src="bilder/jaro-2.webp" width="903" height="640" alt="Jaro sitzt auf einem Klappstuhl in der letzten Reihe und schaut nach vorn auf eine kleine Leinwand.">
+      <figcaption>Bild generiert von Gemini</figcaption></figure>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">die letzte Reihe</th><td>die Stühle ganz hinten im Raum</td></tr><tr><th class="wort" lang="de">der Punkt</th><td>das Maß für Schriftgröße. Je mehr Punkt, desto größer die Schrift.</td></tr><tr><th class="wort" lang="de">der Kontrast</th><td>der Unterschied zwischen hell und dunkel</td></tr><tr><th class="wort" lang="de">der Hintergrund</th><td>die Fläche hinter der Schrift</td></tr><tr><th class="wort" lang="de">die Vorlage</th><td>ein fertiges Aussehen für alle Folien. In Impress heißt sie Masterfolie.</td></tr><tr><th class="wort" lang="de">der Verbandskasten</th><td>ein Kasten mit Pflastern und Verbänden. Auf dem Plan ist er grün mit einem weißen Kreuz.</td></tr><tr><th class="wort" lang="de">die Leitstelle</th><td>dort meldet sich jemand, wenn du die 112 anrufst</td></tr></tbody></table>
+  </details>
+
+  <div id="lernen">
+  <section class="card" id="reihe" data-tab="Letzte Reihe">
+    <h2><span class="step-no">1</span> Setz dich in die letzte Reihe</h2>
+    <p class="lead">Stell Jaros Folie so ein, wie sie dir am besten gefällt. Danach schaust du sie dir von ganz hinten an.</p>
+    <div class="schrittweise" id="regler">
+      <div class="saal" id="saal"><div class="leinwand" id="leinwand"><div class="fo" id="fo"><strong></strong><ul></ul></div></div><div class="koepfe" aria-hidden="true"><svg viewBox="0 0 640 110" preserveAspectRatio="xMidYMax slice"><path d="M80 110q2-26 26-30v-8a20 24 0 1 1 28 0v8q24 4 26 30z" fill="#1a2633"/><path d="M173.0 110q2-27.3 27.3-31.5v-8.4a21.0 25.200000000000003 0 1 1 29.400000000000002 0v8.4q25.200000000000003 4.2 27.3 31.5z" fill="#1a2633"/><path d="M292.0 110q2-24.7 24.7-28.5v-7.6a19.0 22.799999999999997 0 1 1 26.599999999999998 0v7.6q22.799999999999997 3.8 24.7 28.5z" fill="#1a2633"/><path d="M390.0 110q2-27.3 27.3-31.5v-8.4a21.0 25.200000000000003 0 1 1 29.400000000000002 0v8.4q25.200000000000003 4.2 27.3 31.5z" fill="#1a2633"/><path d="M490 110q2-26 26-30v-8a20 24 0 1 1 28 0v8q24 4 26 30z" fill="#1a2633"/><path d="M0.0 110q2-39.0 39.0-45.0v-12.0a30.0 36.0 0 1 1 42.0 0v12.0q36.0 6.0 39.0 45.0z" fill="#0d151d"/><path d="M212.0 110q2-37.699999999999996 37.699999999999996-43.5v-11.6a29.0 34.8 0 1 1 40.6 0v11.6q34.8 5.8 37.699999999999996 43.5z" fill="#0d151d"/><path d="M530.0 110q2-39.0 39.0-45.0v-12.0a30.0 36.0 0 1 1 42.0 0v12.0q36.0 6.0 39.0 45.0z" fill="#0d151d"/></svg></div></div>
+      <p class="fb show info" id="rfb" aria-live="polite">Du sitzt vorn, direkt vor der Folie.</p>
+      <div id="einstellen">
+        <div class="regel"><span>Wie viel Text?</span><div class="btn-row"><button type="button" class="btn secondary" data-menge="0" aria-pressed="false">viel</button><button type="button" class="btn secondary" data-menge="1" aria-pressed="false">mittel</button><button type="button" class="btn secondary" data-menge="2" aria-pressed="false">wenig</button></div></div>
+        <div class="regel"><span>Wie groß ist die Schrift?</span><div class="btn-row"><button type="button" class="btn secondary" id="kleiner" aria-label="kleiner">A−</button><output id="pt">16 Punkt</output><button type="button" class="btn secondary" id="groesser" aria-label="größer">A+</button></div></div>
+        <div class="regel"><span>Welche Farben?</span><div class="btn-row"><button type="button" class="btn secondary" data-farbe="0" aria-pressed="false">Schwarz auf Weiß</button><button type="button" class="btn secondary" data-farbe="1" aria-pressed="false">Gelb auf Weiß</button><button type="button" class="btn secondary" data-farbe="2" aria-pressed="false">Weiß auf Dunkelblau</button><button type="button" class="btn secondary" data-farbe="3" aria-pressed="false">Rot auf Blau</button><button type="button" class="btn secondary" data-farbe="4" aria-pressed="false">Hellgrau auf Weiß</button></div></div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn" id="platz">In die letzte Reihe setzen</button></div>
+    </div>
+    <div id="reihe-ende" hidden><p>Vorn wirkt fast jede Folie gut. Entscheidend ist, was hinten ankommt. Darum: <strong>weniger drauf, größer drauf.</strong></p>
+      <p class="note"><strong>Profitipp:</strong> Unten auf der Leinwand sind oft Köpfe im Weg. Was wichtig ist, gehört nach oben.</p></div>
+  </section>
+
+  <section class="card" id="groesse" data-tab="Heimlich winzig">
+    <h2><span class="step-no">2</span> Heimlich winzig</h2>
+    <p class="lead">Das ist Jaros erste Folie. Er hat für den Text 32 Punkt eingestellt. Das ist groß. Dann hat er immer weitergeschrieben.</p>
+    <img class="muster-bild" style="max-width:640px" src="downloads/folie-helfer-vor1.webp" width="959" height="540" alt="Folie „Erste Hilfe“ mit zehn Zeilen sehr kleinem Text.">
+    <div id="schaetz"></div>
+    <div id="groesse-ende" hidden>
+      <p>Ist das große Textfeld einer Folie voll, sagt Impress nichts. Es macht die Schrift heimlich kleiner, mit jeder neuen Zeile ein Stück. Löschst du Text, wird die Schrift wieder größer.</p>
+      <p>Diese Faustregeln helfen dir. Ob es in deinem Raum reicht, zeigt erst die Probe.</p>
+      <ul><li><strong>Text:</strong> mindestens 28 Punkt</li><li><strong>Titel:</strong> größer als der Text, mindestens 36 Punkt</li><li><strong>Quelle</strong> (die Zeile „Bild: …“ ganz unten): Sie darf klein sein.</li><li><strong>Menge:</strong> höchstens fünf kurze Zeilen</li></ul>
+      <p>Und wohin mit dem Rest? Streichen, auf eine neue Folie setzen oder selbst sagen.</p>
+      <p class="note"><strong>Profitipp, die Drei-Schritte-Probe:</strong> Zeig deine Folie mit <kbd>F5</kbd> und geh drei große Schritte zurück. Jetzt wirkt dein Bildschirm ungefähr so klein wie die Leinwand von hinten. Kannst du alles ohne Mühe lesen? Dann passt es. Noch besser: Zeig die Folie vorher im echten Raum und setz dich selbst nach hinten. Frag auch, ob man das Licht vorn ausschalten kann.</p></div>
+  </section>
+
+  <section class="card" id="farbe" data-tab="Hell und dunkel">
+    <h2><span class="step-no">3</span> Hell und dunkel</h2>
+    <p class="lead">Im Raum ist es selten ganz dunkel. Durch das Licht werden alle Farben auf der Leinwand blasser. Was am Bildschirm noch geht, verschwindet dann.</p>
+    <div class="btn-row"><button type="button" class="btn secondary" id="licht" aria-pressed="false">💡 Licht im Raum einschalten</button></div>
+    <div id="sort-farbe"></div>
+    <div id="farbe-ende" hidden>
+      <h3>So geht es fast immer gut</h3>
+      <ul><li><strong>Eins hell, eins dunkel.</strong> In hellen Räumen ist dunkle Schrift auf hellem Grund am sichersten.</li>
+        <li><strong>Ruhiger Hintergrund.</strong> Kein Muster und kein Foto direkt hinter der Schrift.</li>
+        <li><strong>Eine klare Schrift</strong> für alle Folien, ohne Schnörkel. Ganze Sätze nicht in GROSSBUCHSTABEN, das liest sich langsamer.</li>
+        <li><strong>Nicht nur Rot und Grün.</strong> Manche Menschen können die beiden Farben schlecht unterscheiden.</li></ul>
+      <p class="note"><strong>Profitipp:</strong> Kneif die Augen fast zu und schau auf deine Folie. Was du dann noch erkennst, erkennt auch die letzte Reihe.</p></div>
+  </section>
+
+  <section class="card" id="zeigen" data-tab="Ein Pfeil">
+    <h2><span class="step-no">4</span> Ein Pfeil lenkt den Blick</h2>
+    <p class="lead">Diese Folie ist groß und klar. Trotzdem suchen alle erst einmal. Hilf ihnen: Wohin soll ein Pfeil zeigen?</p>
+    <p>Lies den Titel und tipp dann die Stelle im Plan an.</p>
+    <div class="zonen schrittweise" id="plan"><img src="downloads/folie-helfer-vor3.webp" width="959" height="540" alt="Folie „Der Verbandskasten hängt neben Tür 2“ mit einem Saalplan ohne Pfeil."></div>
+    <p class="fb" id="planfb" aria-live="polite"></p>
+    <div id="plan-ende" hidden><p>Ein Pfeil oder ein Kreis sagt: Schau hierhin. Alles andere darf ruhig bleiben.</p>
+      <ul><li>Ein Zeichen je Folie reicht fast immer.</li><li>Nimm dafür eine kräftige Farbe, die im Bild sonst kaum vorkommt.</li><li>Der Pfeil endet <strong>neben</strong> der Stelle und verdeckt sie nicht.</li></ul></div>
+  </section>
+
+  <section class="card" id="impress" data-tab="In Impress">
+    <h2><span class="step-no">5</span> Jaros Folien retten</h2>
+    <p class="lead">Jetzt machst du Jaros Folien bis hinten lesbar. Jede der drei hat einen Fehler, den du schon kennst.</p>
+    <div class="folienreihe"><img class="muster-bild" style="max-width:460px" src="downloads/folie-helfer-vor1.webp" width="959" height="540" alt="Folie „Erste Hilfe“ mit zehn Zeilen sehr kleinem Text."><img class="muster-bild" style="max-width:460px" src="downloads/folie-helfer-vor2.webp" width="959" height="540" alt="Folie mit blassgelbem Titel „Halte Türen und Gänge frei“ auf Weiß. Darunter eine Tür, vor der Taschen stehen, mit einem Kreuz darüber."><img class="muster-bild" style="max-width:460px" src="downloads/folie-helfer-vor3.webp" width="959" height="540" alt="Folie „Der Verbandskasten hängt neben Tür 2“ mit einem Saalplan ohne Pfeil."></div>
+    <div class="btn-row"><a class="btn" href="downloads/helfer-start.odp" download>Jaros Folien herunterladen (.odp)</a></div>
+    <ol class="schritte-impress">
+      <li><strong>Öffnen und speichern:</strong> Öffne die Datei. Wähl <strong>Datei › Speichern unter…</strong> und speichere sie in dem Ordner, den eure Lehrkraft nennt.</li>
+      <li><strong>Folie 1, zu viel Text:</strong> Klick in den Text und lösch eine Zeile nach der anderen, bis nur noch drei da sind. Beobachte dabei die Schrift. Ersetze die drei langen Zeilen dann durch kurze: „Wo bist du?“, „Was ist passiert?“ und „Erst auflegen, wenn die Leitstelle es sagt“.</li>
+      <li><strong>Folie 1, neuer Titel:</strong> „Erste Hilfe“ ist nur ein Thema. Schreib stattdessen einen Satz mit der 112.</li>
+      <li><strong>Folie 2, blasser Titel:</strong> Klick in den Titel und drück <kbd>Strg</kbd> + <kbd>A</kbd>. Rechts unter „Eigenschaften“ ist ein <strong>A</strong> mit einem Farbstreifen, die Zeichenfarbe. Klick auf den kleinen Pfeil daneben und wähl eine dunkle Farbe.</li>
+      <li><strong>Folie 3, Pfeil:</strong> Wähl <strong>Einfügen › Form › Blockpfeile › Pfeil nach rechts</strong>. Zieh den Pfeil mit gedrückter Maustaste im Plan auf, links vom grünen Verbandskasten. Die Spitze endet kurz davor.</li>
+      <li><strong>Farbe des Pfeils:</strong> Der Pfeil ist noch angeklickt. Rechts unter „Eigenschaften“ findest du bei <strong>Fläche</strong> die Füllung. Die erste Liste steht auf „Farbe“. Klick in die Liste daneben und wähl ein kräftiges Orange.</li>
+      <li><strong>Drei-Schritte-Probe:</strong> Drück <kbd>F5</kbd>, geh drei große Schritte zurück und schau dir alle drei Folien an. Danach <kbd>Esc</kbd> und <kbd>Strg</kbd> + <kbd>S</kbd>.</li></ol>
+    <p class="note"><strong>Etwas ging schief?</strong> <kbd>Strg</kbd> + <kbd>Z</kbd> macht den letzten Schritt rückgängig, auch mehrmals.</p>
+    <details><summary>Vergleichen: So sehen die geretteten Folien aus</summary><div class="folienreihe"><img class="muster-bild" style="max-width:460px" src="downloads/folie-helfer-1.webp" width="959" height="540" alt="Folie „Im Notfall rufst du die 112“ mit drei kurzen Zeilen in großer Schrift."><img class="muster-bild" style="max-width:460px" src="downloads/folie-helfer-2.webp" width="959" height="540" alt="Dieselbe Folie wie vorher, der Titel ist jetzt dunkel."><img class="muster-bild" style="max-width:460px" src="downloads/folie-helfer-3.webp" width="959" height="540" alt="Derselbe Saalplan, ein oranger Pfeil zeigt auf den Verbandskasten neben Tür 2."></div>
+      <p><a href="downloads/helfer-muster.odp" download>Gerettete Folien als Datei (.odp)</a></p></details>
+    <details><summary>Eine Vorlage für alle Folien ausprobieren</summary>
+      <p>Eine Vorlage ändert Farben, Schrift und Hintergrund auf allen Folien zugleich.</p>
+      <ol><li>Speichere deine Datei zuerst.</li><li>Ganz rechts am Rand sind kleine Symbole untereinander. Zeig mit der Maus darauf, bis „Masterfolien“ erscheint, und klick darauf.</li><li>Such den Abschnitt „Zur Verwendung vorhanden“ und klick dort auf ein Aussehen, das dir gefällt.</li>
+        <li>Prüf es streng: Ist der Hintergrund ruhig? Ist die Schrift groß und klar? Verdeckt nichts dein Bild?</li></ol>
+      <p>Gefällt es dir nicht? <kbd>Strg</kbd> + <kbd>Z</kbd>. Viele Vorlagen sind hübsch, aber unruhig. Ein weißer Hintergrund passt fast immer. Nur in einem ganz dunklen Saal kann er blenden.</p></details>
+  </section>
+  </div>
+
+  <section class="card ueben-block t5" id="ueben">
+    <h2>Üben</h2>
+    <p class="note">Beim Kurz-Check zählt der erste Versuch. Die Farbe an der Nummer oben zeigt, wie gut es lief.</p>
+    <div id="uebungen">
+      <section class="card" id="u-check" data-tab="Kurz-Check"><h3>Kurz-Check</h3><div id="quiz-check"></div></section>
+      <section class="card" id="u-stoert" data-tab="● Was stört?"><h3>● Was stört hier?</h3><p>Vier Folien, und auf jeder stört etwas, wenn man hinten sitzt. Tipp die Stelle direkt auf der Folie an. Wähl danach, was hilft.</p><div id="stoert" class="schrittweise"></div></section>
+      <section class="card" id="u-fund" data-tab="●● Die Fundkiste"><h3>●● Die Fundkiste</h3>
+        <p>Diese zwei Folien sollen morgens im Eingang der Schule laufen. Die Leute gehen daran vorbei und haben nur ein paar Sekunden. Niemand steht daneben und erklärt etwas. Mach beide Folien so, dass man sie im Vorbeigehen versteht.</p>
+        <div class="folienreihe"><img class="muster-bild" style="max-width:460px" src="downloads/folie-fund-vor1.webp" width="959" height="540" alt="Folie „Fundsachen“ mit sieben Sätzen in kleiner Schrift."><img class="muster-bild" style="max-width:460px" src="downloads/folie-fund-vor2.webp" width="959" height="540" alt="Folie mit hellgrauem Titel „Die Fundkiste steht gegenüber der 8a“. Darunter der Plan eines Flurs mit einer Kiste, ohne Pfeil."></div>
+        <div class="btn-row"><a class="btn" href="downloads/fund-start.odp" download>Folien herunterladen (.odp)</a><a class="btn secondary" href="downloads/bild-fund-kiste.png" download>Bild der Fundkiste herunterladen</a></div>
+        <p>Speichere beides in deinem Ordner. Öffne dann die Folien und speichere am Ende mit <kbd>Strg</kbd> + <kbd>S</kbd>.</p>
+        <p><strong>Fertig bist du, wenn das stimmt:</strong></p>
+        <ul><li>Folie 1 hat als Titel einen kurzen Satz oder eine Frage. Darunter steht statt der vielen Zeilen ein Bild oder höchstens ein kurzer Satz.</li><li>Folie 2 hat einen dunklen Titel und genau einen Pfeil oder Kreis.</li><li>Beide Folien bestehen die Drei-Schritte-Probe.</li></ul>
+        <details><summary>Tipp: Bild statt Text</summary><p>Klick in den Text, drück <kbd>Strg</kbd> + <kbd>A</kbd> und dann <kbd>Entf</kbd>. Klick neben die Folie. Jetzt erscheinen in der Mitte die vier kleinen Symbole. Klick auf das mit dem Bild. Kommen sie nicht, nimm <strong>Einfügen › Bild…</strong></p><p>Die Quelle kopierst du von Folie 2: Klick auf die Zeile „Bild: …“, dann auf ihren Rand und drück <kbd>Strg</kbd> + <kbd>C</kbd>. Auf Folie 1 drückst du <kbd>Strg</kbd> + <kbd>V</kbd>.</p></details>
+        <details><summary>Tipp: ein Kreis, durch den man hindurchsieht</summary><p>Wähl <strong>Einfügen › Form › Grundformen › Ellipse</strong> und zieh den Kreis um die Stelle. Stell dann rechts unter „Eigenschaften“ bei <strong>Fläche</strong> die Füllung auf „Keine“. Unter <strong>Linie</strong> machst du den Rand breiter und orange.</p></details>
+        <details><summary>Vergleichen: eine mögliche Lösung</summary><div class="folienreihe"><img class="muster-bild" style="max-width:460px" src="downloads/folie-fund-1.webp" width="959" height="540" alt="Folie „Etwas verloren? Schau in die Fundkiste“ mit dem Bild einer großen Kiste."><img class="muster-bild" style="max-width:460px" src="downloads/folie-fund-2.webp" width="959" height="540" alt="Folie „Die Fundkiste steht gegenüber der 8a“ mit Flurplan. Ein oranger Pfeil zeigt auf die Kiste."></div>
+          <p>Deine Folien dürfen anders aussehen. <a href="downloads/fund-muster.odp" download>Lösung als Datei (.odp)</a></p></details>
+        <p><strong>Freiwillig, für eure Schule:</strong> Wo steht eure Fundkiste? Frag nach und ändere die Folien so, dass sie stimmen. Zeig sie jemandem fünf Sekunden lang. Weiß die Person danach, wohin sie gehen muss?</p></section>
+      <section class="card" id="u-eigene" data-tab="●●● Deine Folien"><h3>●●● Deine eigenen Folien</h3>
+        <p>Öffne deine drei Folien aus Modul 1. Du brauchst sie gleich auf der Probebühne. Du hast sie nicht? Dann arbeite mit <a href="downloads/kabel-muster.odp" download>Jaros fertigen Folien aus Modul 1</a>.</p>
+        <ol><li>Speichere die Datei zuerst unter einem neuen Namen. Nimm den alten Namen und häng eine 2 an.</li>
+          <li>Drück <kbd>F5</kbd> und mach die Drei-Schritte-Probe. Merk dir, was du schlecht lesen oder erkennen kannst.</li>
+          <li>Verbessere genau das: Text streichen, Schrift größer, Farben klarer oder Bild größer.<br>Schrift größer: Text markieren und rechts unter „Eigenschaften“ im Feld mit der Zahl 28 oder mehr eintragen. Bleibt sie klein, steht noch zu viel Text da.</li>
+          <li>Auf welcher Folie müssen die Leute eine Stelle suchen? Setz dort <strong>einen</strong> Pfeil oder Kreis. Müssen sie nirgends suchen, brauchst du keinen.</li>
+          <li>Mach die Probe noch einmal und speichere mit <kbd>Strg</kbd> + <kbd>S</kbd>.</li></ol></section>
+      <section class="card" id="u-stern" data-tab="★ Die schlechteste Folie"><h3>★ Die schlechteste Folie der Welt</h3>
+        <p>Wer weiß, wie man eine Folie ruiniert, kann sie auch retten.</p>
+        <ol><li>Öffne eine neue Präsentation und bau mit Absicht eine furchtbare Folie. Thema: „Unsere Klasse fährt ins Schwimmbad“. Nutze alles, was du heute gelernt hast, genau falsch herum.</li>
+          <li>Speichere die Datei. Tausch dann den Platz mit jemandem, der auch fertig ist.</li>
+          <li>Rettet jetzt beide die fremde Folie. Der Inhalt bleibt, alles andere darf sich ändern.</li>
+          <li>Zeigt euch die Ergebnisse und nennt je zwei Dinge, die ihr geändert habt.</li></ol>
+        <p class="note">Niemand sonst ist fertig? Dann rette deine eigene Folie.</p></section>
+    </div>
+  </section>
+
+  <section class="card pb t5" id="probebuehne">
+    <h2>🎤 Probebühne</h2>
+    <p class="lead">Heute zählt die letzte Reihe: Erst schaut die ganze Klasse von hinten auf den Beamer, dann sprecht ihr in kleinen Gruppen. Eure Lehrkraft sagt, wann es losgeht.</p>
+    <div class="btn-row"><button type="button" class="btn pb-beamer-auf">Große Ansicht für den Beamer</button>
+      <a class="btn secondary" href="beobachtungskarte-2.pdf">Beobachtungskarten (PDF, eine je Vortrag)</a>
+      <a class="btn secondary" href="../vortragskoffer/saetze.html">Satzanfänge</a></div>
+    <p class="note"><strong>Für die Lehrkraft:</strong> Für Schritt 2 öffnet ihr am Beamer <a href="downloads/helfer-start.odp" download>Jaros Folien vorher</a> und <a href="downloads/helfer-muster.odp" download>nachher</a>. Für Schritt 3 braucht ihr zwei bis vier Dateien von Freiwilligen, aus eurem Tauschordner oder vom Stick. Meldet sich niemand, geht es mit Schritt 4 weiter. Verteilt die Gruppen dann im ganzen Raum, damit sie sich nicht stören.</p>
+    <ol class="pb-schritte">
+      <li><h3>Vorbereiten</h3><p>Such dir aus deinen drei Folien die beste aus. Für wen ist sie? Was sollen die Leute danach wissen oder tun? Mach daraus einen Satz und sag ihn dir leise vor.</p>
+        <p>Willst du sie vorn am Beamer zeigen? Dann melde dich. Eure Lehrkraft sagt dir, wohin du die Datei speicherst.</p></li>
+      <li><h3>Alle nach hinten</h3><p>Geht so weit nach hinten, wie Platz ist. Eure Lehrkraft zeigt Jaros erste Folie, zuerst die alte, dann die gerettete. Hebt jedes Mal die Hand, wenn ihr <strong>alles</strong> lesen könnt.</p></li>
+      <li><h3>Freiwillige zeigen</h3><p>Eine freiwillige Person geht nach vorn und zeigt ihre beste Folie am Beamer. Sie wartet drei Sekunden. Dann sagt sie ihren wichtigsten Satz, so laut, dass man sie hinten versteht.</p>
+        <p>Zwei Leute von hinten sagen, was gut zu erkennen war. Danach kommt die nächste freiwillige Person.</p>
+        <p class="pb-sagen">„Von hinten konnte ich gut erkennen, dass …“</p></li>
+      <li><h3>In Gruppen</h3><p>Geht zu dritt zusammen (zu viert nur, wenn es nicht aufgeht) und macht aus, wer wann spricht. Geht zum Bildschirm der ersten Person. Sie öffnet ihre drei Folien, drückt <kbd>F5</kbd> und steht <strong>neben</strong> dem Bildschirm. Die anderen gehen <strong>drei Schritte zurück</strong> oder so weit, wie Platz ist.</p>
+        <p>Eine Person füllt die Beobachtungskarte aus. Beim ersten Vortrag ist das die Person, die als Letzte spricht.</p></li>
+      <li data-uhr="30-60"><h3>Sprechen</h3><p>Wenn alle Gruppen bereit sind, startet eure Lehrkraft vorn die Uhr, bei jedem Vortrag neu. Sag zu jeder deiner drei Folien zwei Sätze. Mit einem Klick kommt die nächste Folie.</p>
+        <p>Wer beobachtet, kreuzt an, welche Folien von dort gut zu lesen sind. Die anderen hören zu und merken sich das Wichtigste.</p></li>
+      <li><h3>Rückmelden</h3><p>Wer nur zugehört hat, sagt, was angekommen ist. Wer beobachtet hat, sagt, was gut zu erkennen war, und füllt die Karte fertig aus. Dann bekommt die Person, die gesprochen hat, die Karte.</p>
+        <p class="pb-sagen">„Ich habe verstanden, dass …“ · „Von hier konnte ich gut erkennen, dass …“ · „Mach … größer, dunkler oder kürzer.“</p></li>
+      <li data-zurueck="5"><h3>Wechseln</h3><p>Geht zum Bildschirm der nächsten Person. Sie öffnet ihre Folien, drückt <kbd>F5</kbd> und stellt sich daneben. Wer gerade gesprochen hat, beobachtet jetzt und nimmt dafür eine neue Karte. Weiter geht es mit Schritt 5.</p>
+        <p>Waren in eurer Gruppe alle dran? Dann macht mit Schritt 8 weiter.</p></li>
+      <li><h3>Verbessern</h3><p>Geh an deinen Platz und ändere, was auf deiner Karte steht. Steht dort nichts zum Ändern, mach selbst die Drei-Schritte-Probe. Speichere und drück dann <kbd>F5</kbd>.</p></li>
+      <li data-uhr="30-60"><h3>Noch einmal, vor neuen Leuten</h3><p>Eure Lehrkraft teilt die Klasse in zwei Hälften. Eine Hälfte steht neben dem eigenen Bildschirm. Die andere Hälfte ist zu Gast: Zu jedem Bildschirm geht mindestens eine Person, am besten jemand, der die Folien noch nicht kennt. Die Gäste stehen drei Schritte entfernt oder so weit, wie Platz ist.</p>
+        <p>Dann startet die Uhr. Alle an den Bildschirmen sprechen gleichzeitig und sagen wieder zu jeder Folie zwei Sätze. Kommt niemand zu dir, ist eure Lehrkraft dein Gast. Jeder Gast sagt danach einen Satz:</p><p class="pb-sagen">„Von hier konnte ich gut erkennen, dass …“</p></li>
+      <li data-zurueck="9"><h3>Tauschen</h3><p>Die beiden Hälften tauschen einmal: Wer zu Gast war, stellt sich an den eigenen Bildschirm und drückt <kbd>F5</kbd>. Dann kommt noch einmal Schritt 9.</p></li>
+      <li><h3>Aufheben</h3><p>Heb deine verbesserte Datei auf. Du brauchst sie in Modul 4 wieder.</p></li>
+    </ol>
+  </section>
+
+  <section class="merke"><h2>Merke</h2><ul>
+    <li>Weniger drauf, größer drauf.</li>
+    <li>Faustregel: Text mindestens 28 Punkt, Titel mindestens 36.</li>
+    <li>Eins hell, eins dunkel, und der Hintergrund ist ruhig.</li>
+    <li>Ein Pfeil lenkt den Blick. Viele Pfeile verwirren.</li>
+    <li>Vor jedem Vortrag: die Drei-Schritte-Probe.</li>
+    <li>Was wirklich wichtig ist, sagst du auch. Nicht jeder im Raum kann die Folie gut sehen.</li>
+  </ul></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { quiz } = window.Kurs, B = window.Bausteine, $ = (id) => document.getElementById(id);
+  const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const mischeAntworten = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
+  const zeige = (id) => () => { $(id).hidden = false; };
+  const melde = (el, text, art) => { el.textContent = text; el.className = "fb show " + art; };
+
+  // 1 Regler: vorn einstellen, hinten ansehen
+  const MENGE = [{"t": "Erste Hilfe", "z": ["Bei einem Unfall sagt ihr zuerst einem Erwachsenen Bescheid, der in der Nähe ist", "Ist es schlimm oder niemand da, ruft ihr sofort selbst die 112 an", "Sagt am Telefon, wo ihr seid: Schule, Straße, Eingang und Raum", "Sagt dann, was passiert ist und wie viele Leute Hilfe brauchen", "Bleibt am Telefon, bis die Leitstelle sagt, dass ihr auflegen könnt", "Jemand geht zum Eingang und zeigt dem Rettungsdienst den Weg", "Der Verbandskasten hängt neben Tür 2, dort findet ihr Pflaster und Verbände", "Haltet alle Türen und Gänge frei, auch von Taschen und Jacken"]}, {"t": "Im Notfall rufst du die 112", "z": ["Sag, wo du bist", "Sag, was passiert ist und wie viele Leute Hilfe brauchen", "Leg erst auf, wenn die Leitstelle es sagt", "Schick jemanden zum Eingang"]}, {"t": "Im Notfall rufst du die 112", "z": ["Wo bist du?", "Was ist passiert?", "Erst auflegen, wenn die Leitstelle es sagt"]}], FARBEN = [{"s": "#1b1b1b", "g": "#ffffff", "ok": 1}, {"s": "#f0d64a", "g": "#ffffff", "ok": 0}, {"s": "#ffffff", "g": "#17304d", "ok": 1}, {"s": "#d0342c", "g": "#2b5fa8", "ok": 0}, {"s": "#c3c9cf", "g": "#ffffff", "ok": 0}], STUFEN = [12, 16, 20, 24, 28, 32, 36, 40];
+  const w = { menge: 0, farbe: 0, pt: 1 }, fo = $("fo");
+  let hinten = false;
+  const passt = () => fo.scrollHeight <= fo.clientHeight + 1;
+  const malen = () => {
+    const m = MENGE[w.menge], f = FARBEN[w.farbe];
+    fo.querySelector("strong").textContent = m.t;
+    fo.querySelector("ul").replaceChildren(...m.z.map((z) => { const li = document.createElement("li"); li.textContent = z; return li; }));
+    fo.style.setProperty("--pt", STUFEN[w.pt]); fo.style.color = f.s; fo.style.background = f.g;
+    $("pt").textContent = STUFEN[w.pt] + " Punkt"; $("kleiner").disabled = !w.pt; $("groesser").disabled = w.pt === STUFEN.length - 1;
+    document.querySelectorAll("#einstellen [data-menge], #einstellen [data-farbe]").forEach((b) => { const an = +(b.dataset.menge ?? b.dataset.farbe) === (b.dataset.menge ? w.menge : w.farbe); b.setAttribute("aria-pressed", an); });
+    if (hinten) return;
+    const ok = passt(); $("platz").disabled = !ok;
+    melde($("rfb"), ok ? "Du sitzt vorn, direkt vor der Folie." : "So passt der Text nicht mehr auf die Folie. Nimm weniger Text oder eine kleinere Schrift.", ok ? "info" : "hint");
+  };
+  document.querySelectorAll("#einstellen [data-menge]").forEach((b) => b.addEventListener("click", () => { w.menge = +b.dataset.menge; malen(); }));
+  document.querySelectorAll("#einstellen [data-farbe]").forEach((b) => b.addEventListener("click", () => { w.farbe = +b.dataset.farbe; malen(); }));
+  $("kleiner").addEventListener("click", () => { w.pt--; malen(); });
+  $("groesser").addEventListener("click", () => { w.pt++; malen(); });
+  $("platz").addEventListener("click", () => {
+    hinten = !hinten; $("saal").classList.toggle("hinten", hinten); $("einstellen").hidden = hinten;
+    $("platz").textContent = hinten ? "Nach vorn gehen und ändern" : "In die letzte Reihe setzen";
+    if (!hinten) return malen();
+    const gross = STUFEN[w.pt] >= 28, klar = FARBEN[w.farbe].ok;
+    melde($("rfb"), gross && klar ? "Jaro nickt: „Das kann ich von hier ohne Mühe lesen.“" : !gross && !klar ? "Jaro: „Die Schrift ist zu klein und zu blass oder zu bunt. Von hier geht gar nichts.“"
+      : !gross ? "Jaro: „Die Farben gehen. Aber die Schrift ist zu klein, das strengt an.“" : "Jaro: „Groß genug ist es. Aber die Schrift hebt sich nicht vom Hintergrund ab.“", gross && klar ? "ok" : "hint");
+    if (gross && klar) { $("regler").classList.add("fertig"); $("reihe-ende").hidden = false; }
+  });
+  malen(); window.addEventListener("resize", malen);
+  new MutationObserver(malen).observe($("reihe"), { attributes: true });
+
+  B.schaetzen($("schaetz"), { frage: "Eingestellt sind 32 Punkt. Wie groß ist der Text auf dieser Folie wirklich? Zum Vergleich: Der Titel hat 36 Punkt. Schätze.", richtig: 14, toleranz: 2, min: 1, max: 40, einheit: "Punkt", warum: "Von 32 Punkt sind nur 14 übrig, weniger als die Hälfte.", onDone: zeige("groesse-ende") });
+  B.sortieren($("sort-farbe"), { aufgabe: "Das Licht im Raum soll an sein. Ist es noch aus, schalte es oben ein. Was kann man jetzt gut lesen? Zieh die Karten in das richtige Feld oder tipp erst die Karte und dann das Feld an.", koerbe: ["Gut zu lesen", "Schlecht zu lesen"], karten: [{"text": "<span class=\"farbprobe\" style=\"color:#1b1b1b;background:#fff\">Schwarz auf Weiß</span>", "korb": 0, "tipp": "Ist das eine hell und das andere dunkel?"}, {"text": "<span class=\"farbprobe\" style=\"color:#f0d64a;background:#fff\">Gelb auf Weiß</span>", "korb": 1, "tipp": "Ist das eine hell und das andere dunkel?"}, {"text": "<span class=\"farbprobe\" style=\"color:#fff;background:#17304d\">Weiß auf Dunkelblau</span>", "korb": 0, "tipp": "Ist das eine hell und das andere dunkel?"}, {"text": "<span class=\"farbprobe\" style=\"color:#c3c9cf;background:#fff\">Hellgrau auf Weiß</span>", "korb": 1, "tipp": "Kneif die Augen zusammen. Was bleibt übrig?"}, {"text": "<span class=\"farbprobe\" style=\"color:#d0342c;background:#2f7d4f\">Rot auf Grün</span>", "korb": 1, "tipp": "Beide Farben sind fast gleich dunkel."}, {"text": "<span class=\"farbprobe\" style=\"color:#17304d;background:#f7ecc0\">Dunkelblau auf Hellgelb</span>", "korb": 0, "tipp": "Ist das eine hell und das andere dunkel?"}],
+    ok: "✔ Richtig! Es kommt nicht darauf an, wie bunt eine Farbe ist. Der Unterschied zwischen hell und dunkel zählt.", onDone: zeige("farbe-ende") });
+
+  $("licht").addEventListener("click", () => { const an = $("farbe").classList.toggle("licht"); $("licht").setAttribute("aria-pressed", an); $("licht").textContent = an ? "💡 Licht ausschalten" : "💡 Licht im Raum einschalten"; });
+
+  // Stellen auf einem Bild antippen
+  const zonen = (el, liste, richtig, fb, fertig) => { let zu = false;
+    el.querySelector("img").addEventListener("click", () => { if (!zu) melde(fb, "Hier ist nichts Wichtiges. Such weiter.", "hint"); });
+    liste.forEach(([name, x, y, b, h, text], i) => { const k = document.createElement("button"); k.type = "button"; k.className = "zone"; k.setAttribute("aria-label", name); k.style.cssText = `left:${x}%;top:${y}%;width:${b}%;height:${h}%`; el.appendChild(k);
+      k.addEventListener("click", () => { if (zu) return; if (i === richtig) { zu = true; k.classList.add("treffer"); fertig(); } else melde(fb, text, "hint"); }); }); };
+  zonen($("plan"), [["der Titel", 4, 3, 92, 16, "Den Titel sehen alle von selbst. Was steht darin? Such genau diese Stelle im Plan."], ["die Bühne", 40, 25, 20, 13, "Dort ist die Bühne. Lies den Titel noch einmal."], ["die Stühle", 35, 40, 31, 34, "Hier sitzen die Leute. Was sollen sie finden?"],
+    ["Tür 1", 27, 60, 9, 24, "Das ist Tür 1. Lies den Titel noch einmal."], ["der grüne Kasten neben Tür 2", 64, 45, 12, 18, ""], ["Tür 2", 63, 63, 11, 21, "Fast. Das ist die Tür. Wo hängt der Kasten?"]], 4, $("planfb"), () => {
+      $("plan").querySelector("img").src = "downloads/folie-helfer-3.webp"; $("plan").querySelector("img").alt = "Derselbe Saalplan, ein oranger Pfeil zeigt auf den Verbandskasten neben Tür 2."; $("plan").classList.add("fertig"); melde($("planfb"), "Richtig, da hängt er. Jetzt findet ihn jeder sofort.", "ok"); $("plan-ende").hidden = false; });
+
+  const STOERT = [{"b": "stoert-klein", "alt": "Folie mit großem Titel, einem Saalplan mit Pfeil und daneben fünf Zeilen mit winzigem Text.", "z": [["der Titel", 4, 3, 92, 16, "Der Titel ist groß, kurz und dunkel auf Weiß. Den liest man auch hinten."], ["der Saalplan", 4, 24, 46, 65, "Der Plan ist klar, und ein Pfeil zeigt auf die richtige Stelle. Er stört nicht."], ["der Text rechts", 51, 36, 45, 24, ""], ["die Zeile mit der Quelle", 4, 91, 46, 8, "Die Quelle darf klein sein. Die muss niemand vom Platz aus lesen. Was sollen die Leute lesen und können es nicht?"]], "r": 2, "hilft": "Text weglassen und selbst sagen", "falsch": ["Text noch ein wenig kleiner, dann passt mehr hin", "Text fett machen"], "satz": "Was du weglässt, erzählst du einfach dazu. Fett hilft nicht, wenn die Buchstaben winzig bleiben."}, {"b": "stoert-blass", "alt": "Folie mit hellgelbem Titel auf Weiß. Darunter eine Tür, vor der Taschen stehen, mit einem Kreuz darüber.", "z": [["der Titel", 4, 3, 92, 16, ""], ["das Bild", 28, 22, 46, 68, "Das Bild ist groß und deutlich. Es stört nicht."], ["die Zeile mit der Quelle", 4, 91, 46, 8, "Die Quelle darf klein sein. Die muss niemand vom Platz aus lesen. Was sollen die Leute lesen und können es nicht?"]], "r": 0, "hilft": "dunkle Schrift nehmen", "falsch": ["einen Rahmen um den Titel ziehen", "den Titel in ein schönes Gelb ändern, das etwas kräftiger ist"], "satz": "Helle Schrift auf hellem Grund verschwindet. Dunkel auf Hell bleibt."}, {"b": "stoert-muster", "alt": "Folie, deren Titel auf einem bunten Punktemuster steht. Darunter ein großes Handy mit der Nummer 112.", "z": [["der Titel auf dem Muster", 2, 0, 97, 21, ""], ["das Handy", 28, 23, 46, 67, "Das Handy ist groß, und die 112 erkennt jeder sofort."], ["die Zeile mit der Quelle", 4, 91, 46, 8, "Die Quelle darf klein sein. Die muss niemand vom Platz aus lesen. Was sollen die Leute lesen und können es nicht?"]], "r": 0, "hilft": "ruhiger, einfarbiger Hintergrund", "falsch": ["buntere Schrift, damit sie besser zum Muster passt", "mehr Punkte"], "satz": "Hinter Schrift gehört eine ruhige Fläche. Das gilt auch für Fotos."}, {"b": "stoert-pfeile", "alt": "Folie mit einem Saalplan. Darauf sind sieben Pfeile in fünf Farben und zwei Kreise verteilt.", "z": [["der Titel", 4, 3, 92, 16, "Der Titel ist groß und klar. Such den Verbandskasten im Plan. Was hält dich auf?"], ["der Plan mit den Pfeilen", 28, 22, 46, 68, ""], ["die Zeile mit der Quelle", 4, 91, 46, 8, "Die Quelle darf klein sein. Die muss niemand vom Platz aus lesen. Was sollen die Leute lesen und können es nicht?"]], "r": 1, "hilft": "nur einen Pfeil stehen lassen", "falsch": ["alle Pfeile in derselben Farbe", "alle Pfeile kleiner"], "satz": "Zeigt alles auf etwas, weiß niemand, wohin. Ein Pfeil je Folie reicht fast immer."}];
+  let nr = 0;
+  const stoert = () => { const s = STOERT[nr], box = $("stoert"); box.replaceChildren();
+    const kopf = document.createElement("p"), bild = document.createElement("div"), fb = document.createElement("p"), wahl = document.createElement("div");
+    kopf.innerHTML = `<strong>Folie ${nr + 1} von ${STOERT.length}:</strong> Was stört, wenn man hinten sitzt?`; bild.className = "zonen"; fb.className = "fb"; fb.setAttribute("aria-live", "polite"); wahl.className = "btn-row";
+    const img = document.createElement("img"); img.src = `bilder/${s.b}.webp`; img.alt = s.alt; img.width = 1280; img.height = 720; bild.appendChild(img); box.append(kopf, bild, fb, wahl);
+    zonen(bild, s.z, s.r, fb, () => { melde(fb, "Gefunden. Und was hilft?", "info");
+      mix([s.hilft, ...s.falsch]).forEach((t) => { const k = document.createElement("button"); k.type = "button"; k.className = "btn secondary"; k.textContent = t; wahl.appendChild(k);
+        k.addEventListener("click", () => { if (t !== s.hilft) { k.disabled = true; melde(fb, "Das hilft hinten nicht. Probier etwas anderes.", "hint"); return; }
+          melde(fb, "Richtig: " + s.hilft + ". " + s.satz, "ok"); wahl.replaceChildren();
+          if (++nr < STOERT.length) { const n = document.createElement("button"); n.type = "button"; n.className = "btn"; n.textContent = "Nächste Folie"; n.addEventListener("click", stoert); wahl.appendChild(n); } else box.classList.add("fertig"); }); }); });
+  };
+  stoert();
+  quiz($("quiz-check"), mix([{"q": "Eine Folie ist zu voll. Was machst du zuerst?", "options": ["Text streichen", "die Schrift verkleinern, bis alles auf die Folie passt", "den ganzen Text fett machen, damit man ihn besser sieht", "die Schrift auf 20 Punkt stellen"], "right": 0, "why": "Weniger Text macht Platz für große Schrift. Den Rest sagst du."}, {"q": "Welche Schriftgröße passt für den Text auf einer Folie?", "options": ["28 Punkt oder mehr", "11 Punkt, wie in einem Brief", "14 Punkt, wenn der Text dafür fett ist", "Die Größe ist egal, der Beamer vergrößert ja alles."], "right": 0, "why": "Der Beamer vergrößert zwar alles, aber die letzte Reihe sitzt weit weg."}, {"q": "Welcher Titel ist hinten am besten zu lesen?", "options": ["Dunkelblau auf Weiß", "Gelb auf Weiß", "Rot auf Grün, weil beide Farben kräftig sind", "Weiß auf einem schönen, bunten Foto"], "right": 0, "why": "Das eine hell, das andere dunkel, und der Hintergrund ruhig."}, {"q": "Du willst eine Stelle in einem Bild zeigen. Was hilft?", "options": ["ein einziger, deutlicher Pfeil", "viele Pfeile, damit man keinen übersieht", "ein langer Text daneben, der die Stelle beschreibt", "ein bunter Rahmen um das ganze Bild"], "right": 0, "why": "Ein Pfeil führt den Blick. Viele Pfeile verwirren."}, {"q": "Wie prüfst du am eigenen Computer, ob man deine Folie hinten lesen kann?", "options": ["drei große Schritte zurückgehen", "ganz nah herangehen", "die Person neben dir fragen, die genauso nah sitzt", "die Buchstaben am Bildschirm abmessen"], "right": 0, "why": "Aus drei Schritten Entfernung wirkt der Bildschirm ungefähr so klein wie die Leinwand von hinten."}]).map(mischeAntworten));
+
+  new Register($("lernen"), { key: "pr8-m2", after: "ueben", nr: "Modul 2" });
+  new Register($("uebungen"), { offen: true, key: "pr8-m2-ueben" });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht 8. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

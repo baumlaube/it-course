@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draußen: Wer kann was? · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Draußen: Wer kann was – Acht Menschen, die andere zum Zuhören bringen, und was du von ihnen mitnehmen kannst. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<link rel="canonical" href="https://it.herrseibert.de/praesentation/draussen/">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/praesentation/draussen/">
+<meta property="og:title" content="Draußen: Wer kann was? · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Draußen: Wer kann was – Acht Menschen, die andere zum Zuhören bringen, und was du von ihnen mitnehmen kannst. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=2b57c45483">
+<script src="../../assets/i18n.js?v=a631499461" data-page="praesentation-draussen-index" data-langs="de"></script>
+<link rel="stylesheet" href="../../assets/probebuehne.css?v=458880a946">
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+<style>
+.wer-wahl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); margin: 14px 0; }
+.wer-wahl button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font: inherit; font-weight: 700; text-align: start; color: var(--text);
+  background: var(--surface); border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
+.wer-wahl button .bild { width: 44px; height: 44px; flex: none; }
+.wer-wahl button[aria-pressed="true"] { border-color: var(--tf); }
+.wer-wahl button:focus-visible { outline: 3px solid var(--tf); outline-offset: 2px; }
+.wer-antwort { border-inline-start: 5px solid var(--tf); background: var(--surface-2); border-radius: 0 12px 12px 0; padding: 12px 18px; min-height: 150px; }
+.wer-antwort .satz { font-size: 21px; font-weight: 700; margin: 4px 0 10px; }
+.wer-wahl button span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.wer-karte { display: grid; grid-template-columns: 60px 1fr; gap: 4px 14px; margin: 0; }
+.wer-karte h3, .wer-karte p { grid-column: 2; margin: 0; } .wer-karte .bild { grid-row: 1 / span 3; grid-column: 1; width: 60px; height: 60px; padding: 8px; }
+.raum-tabelle td, .raum-tabelle th { padding: 8px 14px 8px 0; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.wer-karte h3 { color: var(--tf); } .wer-karte .wo { color: var(--muted); }
+</style>
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Präsentieren</a></li><li aria-current="page">Draußen</li></ol></nav>
+  <section class="hero bereichskopf t5">
+    <svg class="bild bereichsbild gross" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M6 56V28h16v28zM42 56V22h16v34z"/><path d="M4 56h56M6 56V28h16v28M42 56V22h16v34M22 56V16l10-10 10 10v40"/><circle class="v" cx="32" cy="24" r="4"/></svg>
+    <div>
+      <h1>Draußen: Wer kann was?</h1>
+      <p class="lead">Andere zum Zuhören bringen: Davon leben Menschen in ganz verschiedenen Berufen. Jeder macht es anders. Schau dir an, was sie können, und nimm mit, was zu dir passt.</p>
+    </div>
+  </section>
+
+  <section class="card t5">
+    <h2>Ein Problem, acht Anfänge</h2>
+    <p>An der Bushaltestelle liegt jeden Tag Müll. Du willst, dass sich das ändert. <strong>Was würdest du als Erstes sagen oder tun?</strong> Überleg kurz.</p>
+    <p>Dann tippe jemanden an. So könnte diese Person anfangen:</p>
+    <div class="wer-wahl" id="wer-wahl">
+<button type="button" aria-pressed="false"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M8 10h48l4 14H4z"/><path d="M8 10h48l4 14H4zM10 24v32M54 24v32M6 40h52"/><circle class="v" cx="22" cy="34" r="5"/><circle class="v" cx="34" cy="34" r="5"/></svg><span>Marktverkäuferin</span></button>
+<button type="button" aria-pressed="false"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="24" y="6" width="16" height="28" rx="8"/><rect x="24" y="6" width="16" height="28" rx="8"/><path d="M16 26a16 16 0 0 0 32 0M32 42v14M20 56h24"/></svg><span>Comedian</span></button>
+<button type="button" aria-pressed="false"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M12 34h40v8H12z"/><path d="M12 34h40v8H12zM18 42v14M46 42v14"/><circle class="v" cx="12" cy="18" r="6"/><circle class="v" cx="52" cy="18" r="6"/><path d="M24 18h16M28 13l-5 5 5 5M36 13l5 5-5 5"/></svg><span>Verhandlerin</span></button>
+<button type="button" aria-pressed="false"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M8 12h26v18a13 13 0 0 1-26 0z"/><path d="M8 12h26v18a13 13 0 0 1-26 0zM15 22h3M24 22h3M15 31c4 4 8 4 12 0"/><path d="M40 22h16v18a13 13 0 0 1-20 11M46 32h3M46 44c2-2 4-2 6 0"/></svg><span>Improspieler</span></button>
+<button type="button" aria-pressed="false"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="8" y="18" width="48" height="36" rx="4"/><rect x="8" y="18" width="48" height="36" rx="4"/><path d="M22 18v-8h20v8"/><path class="v" d="M28 26h8v6h6v8h-6v6h-8v-6h-6v-8h6z"/></svg><span>Notfallsanitäterin</span></button>
+<button type="button" aria-pressed="false"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="8" y="26" width="48" height="30" rx="2"/><rect x="8" y="26" width="48" height="30" rx="2"/><path d="M8 26l-2-9 46-10 2 9zM20 14l6 9M34 11l6 9"/><path class="v" d="M27 34l12 7-12 7z"/></svg><span>Filmemacherin</span></button>
+<button type="button" aria-pressed="false"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 46V12l28-6v34"/><path class="f" d="M24 12l28-6v10l-28 6z"/><circle class="v" cx="17" cy="47" r="7"/><circle class="v" cx="45" cy="41" r="7"/></svg><span>Straßenmusiker</span></button>
+<button type="button" aria-pressed="false"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M6 56V28h16v28zM42 56V22h16v34z"/><path d="M4 56h56M6 56V28h16v28M42 56V22h16v34M22 56V16l10-10 10 10v40"/><circle class="v" cx="32" cy="24" r="4"/></svg><span>Stadtführer</span></button>
+    </div>
+    <div class="wer-antwort" id="wer-antwort" aria-live="polite"><p>Such dir jemanden aus.</p></div>
+    <p>Welcher Anfang hätte <strong>dich</strong> erreicht? Frag auch jemanden neben dir. Oft ist es bei anderen ein anderer.</p>
+  </section>
+  <h2 class="gruppe t5">Was sie können</h2>
+  <div class="zwei-spalten t5">
+<section class="card wer-karte"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M8 10h48l4 14H4z"/><path d="M8 10h48l4 14H4zM10 24v32M54 24v32M6 40h52"/><circle class="v" cx="22" cy="34" r="5"/><circle class="v" cx="34" cy="34" r="5"/></svg><h3>Marktverkäuferin</h3><p>Fremde zum Stehenbleiben bringen. Dafür hat sie oft nur einen Satz.</p><p class="wo">Das brauchst du, wenn niemand auf dich gewartet hat.</p></section>
+<section class="card wer-karte"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="24" y="6" width="16" height="28" rx="8"/><rect x="24" y="6" width="16" height="28" rx="8"/><path d="M16 26a16 16 0 0 0 32 0M32 42v14M20 56h24"/></svg><h3>Comedian</h3><p>Ausprobieren, was ankommt. Was niemanden erreicht, fliegt raus. Und nach einem guten Satz: Stille aushalten.</p><p class="wo">Das brauchst du, wenn du nicht weißt, ob deine Idee gut ist.</p></section>
+<section class="card wer-karte"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M12 34h40v8H12z"/><path d="M12 34h40v8H12zM18 42v14M46 42v14"/><circle class="v" cx="12" cy="18" r="6"/><circle class="v" cx="52" cy="18" r="6"/><path d="M24 18h16M28 13l-5 5 5 5M36 13l5 5-5 5"/></svg><h3>Verhandlerin</h3><p>Erst fragen, dann reden. Sie will wissen, was der andere wirklich braucht.</p><p class="wo">Das brauchst du bei Streit, Taschengeld und später beim Gehalt.</p></section>
+<section class="card wer-karte"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M8 12h26v18a13 13 0 0 1-26 0z"/><path d="M8 12h26v18a13 13 0 0 1-26 0zM15 22h3M24 22h3M15 31c4 4 8 4 12 0"/><path d="M40 22h16v18a13 13 0 0 1-20 11M46 32h3M46 44c2-2 4-2 6 0"/></svg><h3>Improspieler</h3><p>Mit dem arbeiten, was gerade passiert. Auch eine Panne gehört dann dazu.</p><p class="wo">Das brauchst du, wenn etwas anders läuft als geplant.</p></section>
+<section class="card wer-karte"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="8" y="18" width="48" height="36" rx="4"/><rect x="8" y="18" width="48" height="36" rx="4"/><path d="M22 18v-8h20v8"/><path class="v" d="M28 26h8v6h6v8h-6v6h-8v-6h-6v-8h6z"/></svg><h3>Notfallsanitäterin</h3><p>Unter Druck in wenigen Sätzen sagen, was los ist und was sie braucht.</p><p class="wo">Das brauchst du am Notruf, bei der Arbeit und immer, wenn es schnell gehen muss.</p></section>
+<section class="card wer-karte"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="8" y="26" width="48" height="30" rx="2"/><rect x="8" y="26" width="48" height="30" rx="2"/><path d="M8 26l-2-9 46-10 2 9zM20 14l6 9M34 11l6 9"/><path class="v" d="M27 34l12 7-12 7z"/></svg><h3>Filmemacherin</h3><p>Eine Frage öffnen und die Antwort noch zurückhalten. Dann will man wissen, wie es weitergeht.</p><p class="wo">Das brauchst du beim Erzählen und am Anfang jedes Vortrags.</p></section>
+<section class="card wer-karte"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 46V12l28-6v34"/><path class="f" d="M24 12l28-6v10l-28 6z"/><circle class="v" cx="17" cy="47" r="7"/><circle class="v" cx="45" cy="41" r="7"/></svg><h3>Straßenmusiker</h3><p>Sich hinstellen und anfangen, obwohl fast alle weitergehen.</p><p class="wo">Das brauchst du, wenn du dich nicht traust.</p></section>
+<section class="card wer-karte"><svg class="bild bereichsbild" viewBox="0 0 64 64" aria-hidden="true"><path class="f" d="M6 56V28h16v28zM42 56V22h16v34z"/><path d="M4 56h56M6 56V28h16v28M42 56V22h16v34M22 56V16l10-10 10 10v40"/><circle class="v" cx="32" cy="24" r="4"/></svg><h3>Stadtführer</h3><p>Dieselbe Geschichte jeder Gruppe anders erzählen. Er schaut zuerst, wer vor ihm steht.</p><p class="wo">Das brauchst du, wenn du mit Kindern, Freunden oder Chefs sprichst.</p></section>
+  </div>
+  <section class="card">
+    <h2>Wen fragst du um Rat?</h2>
+    <div id="paare-rat"></div>
+  </section>
+  <section class="card">
+    <h2>Einen Schritt zurück</h2>
+    <p>Acht Menschen, acht Wege. Trotzdem haben sie etwas gemeinsam. Was fällt dir auf? Überleg zuerst selbst oder zu zweit.</p>
+    <details><summary>Das ist uns aufgefallen</summary><ul>
+      <li>Sie denken zuerst an die Leute vor ihnen, nicht an sich.</li>
+      <li>Sie wissen, was danach anders sein soll.</li>
+      <li>Sie schauen, was ankommt, und ändern dann etwas.</li>
+      <li>Sie haben es oft gemacht. Am Anfang konnten sie es auch nicht.</li>
+    </ul><p>Vielleicht hast du noch etwas anderes entdeckt. Das zählt genauso.</p></details>
+  </section>
+  <section class="card">
+    <h2>Und jetzt du</h2>
+    <ol class="regeln">
+      <li>Nimm etwas, das <strong>dich</strong> stört oder begeistert.</li>
+      <li>Such dir zwei der acht Menschen aus.</li>
+      <li>Überleg dir zwei Anfänge: einen wie die erste Person, einen wie die zweite.</li>
+      <li>Sag beide jemandem. Bei welchem will die Person mehr hören?</li>
+    </ol>
+    <p>Kennst du einen neunten Menschen, der andere gut erreicht? Vielleicht in deiner Familie, im Verein oder in deinem Viertel? Frag ihn, wie er das macht.</p>
+  </section>
+  <section class="card">
+    <h2>Experimente zum Ausprobieren</h2>
+    <p>Comedians und Stadtführer merken, wenn ihnen niemand mehr folgt. Verhandlerinnen fragen, bevor sie etwas vorschlagen. Und manchmal geht es um dich selbst. Das alles kann man üben.</p>
+    <p class="btn-row"><a class="btn" href="den-raum-lesen.html">Den Raum lesen</a> <a class="btn" href="erst-fragen.html">Erst fragen, dann überzeugen</a> <a class="btn" href="fuer-sich-eintreten.html">Für sich eintreten</a></p>
+  </section>
+  <section class="merke"><h2>Merke</h2><ul>
+    <li>Es gibt nicht den einen richtigen Weg. Es gibt viele, und du darfst dir deinen aussuchen.</li>
+    <li>Wenn du nicht weiterkommst, frag dich: Wie würde jemand mit einem ganz anderen Beruf das machen?</li>
+  </ul></section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const WER = [["Marktverkäuferin", "„Halt, kurz stehen bleiben! Schau mal, worauf du gerade stehst.“", "Sie spricht dich direkt an und zeigt etwas, das vor dir liegt."], ["Comedian", "„Unsere Haltestelle hat einen Mülleimer. Der ist immer leer. Der Einzige hier, der auf Sauberkeit achtet.“", "Man lacht zuerst über sich selbst. Danach hören manche eher zu. Den Satz hat er vorher vor drei Freunden getestet."], ["Verhandlerin", "„Was müsste anders sein, damit du deinen Müll nicht hier fallen lässt?“", "Sie macht keinen Vorwurf. Vielleicht erfährt sie, dass der Mülleimer zu weit weg steht."], ["Improspieler", "Eine Tüte weht vorbei. „Und da kommt schon mein erster Gast. Setz dich, wir reden gerade über dich.“", "Er lässt sich nicht stören. Er macht die Störung zu seinem Anfang."], ["Notfallsanitäterin", "„Ein Kind hat sich an Scherben geschnitten. Du holst den Verbandskasten. Du hältst die anderen fern. Aufgeräumt wird danach.“", "Das Wichtigste zuerst. Und jeder weiß, was er tun soll."], ["Filmemacherin", "„Jeden Morgen um sechs kommt ein Mann an unsere Haltestelle. Er wartet nicht auf den Bus.“", "Du willst wissen, was er dort macht. Erst später erfährst du: Er räumt unseren Müll weg."], ["Straßenmusiker", "Er sagt nichts. Er stellt sich hin und hebt den ersten Becher auf. Am nächsten Tag wieder.", "Er wartet nicht, bis alle mitmachen. Manchmal ist das der stärkste Anfang."], ["Stadtführer", "Zu Kindern: „Wer findet die älteste Dose?“ Zum Bürgermeister: „Hier steigen Ihre Gäste aus.“", "Der Müll ist derselbe. Aber jeder hört das, was für ihn wichtig ist."]];
+  const knoepfe = [...document.querySelectorAll("#wer-wahl button")], feld = document.getElementById("wer-antwort");
+  knoepfe.forEach((b, i) => b.addEventListener("click", () => {
+    knoepfe.forEach((k) => k.setAttribute("aria-pressed", String(k === b)));
+    const [wer, satz, was] = WER[i];
+    feld.innerHTML = `<p>${wer}:</p><p class="satz">${satz}</p><p>${was}</p>`;
+    feld.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
+  window.Bausteine.paare(document.getElementById("paare-rat"), { aufgabe: "Wer kann dir hier am besten helfen? Lege zu jeder Situation eine Person.",
+    paare: [["Dein Opa ist gestürzt. Du rufst die 112 an.", "Notfallsanitäterin", "Wer sagt in wenigen Sätzen, was los ist?"], ["Du verkaufst Kuchen beim Schulfest. Alle laufen vorbei.", "Marktverkäuferin", "Wer bringt Fremde zum Stehenbleiben?"], ["Du und dein Bruder wollt beide das größere Zimmer.", "Verhandlerin", "Wer fragt zuerst, was der andere braucht?"], ["Du sprichst vor der Klasse. Plötzlich geht das Licht aus.", "Improspieler", "Wer macht aus einer Panne etwas?"], ["Du erklärst dein Lieblingsspiel: erst deiner Oma, dann einem Freund, der viel spielt.", "Stadtführer", "Wer erzählt dasselbe jedem anders?"]], ok: "✔ Richtig! Du siehst: Das brauchst du nicht nur auf der Bühne." });
+});
+</script>
+
+  <p><a href="../index.html">← Übersicht Präsentieren</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
