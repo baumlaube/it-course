@@ -1,5 +1,5 @@
 /* Telefonieren üben (Bereich Kommunikation › Telefon). CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic.
-   Telefon.gespraech(el, { zeilen: [["Noah","Text"], …], ich: "Noah", danach: "HTML", ton: "ton/x.mp3", zeiten: [Sekunde je Satz], onDone })   Anruf zum Mitlesen, Satz für Satz
+   Telefon.gespraech(el, { zeilen: [["Noah","Text"], …], ich: "Noah", danach: "HTML", ton: "ton/x.mp3", zeiten: [Sekunde je Satz], film: { name: "film/x", was: "Beschreibung" }, onDone })   Anruf zum Mitlesen, Satz für Satz
    Telefon.anruf(el, daten)    selbst telefonieren: Zettel, Gegenüber, laut sprechen, Notiz. Daten: tools/telefon_daten.py
    Kein Mikrofon, nichts wird gespeichert. Geprüft wird die Notiz, nicht das Klicken. Trägt wie die Lernbausteine „schrittweise“/„fertig“ (register.js). */
 (() => {
@@ -10,7 +10,7 @@
   const fertig = (box, onDone) => { if (box.classList.contains("fertig")) return; box.classList.add("fertig"); if (onDone) onDone(); };
   const fokus = (e) => { e.tabIndex = -1; e.focus({ preventScroll: true }); e.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
 
-  function gespraech(box, { zeilen, ich, danach, ton, zeiten, onDone }) {
+  function gespraech(box, { zeilen, ich, danach, ton, zeiten, film, onDone }) {
     box.classList.add("schrittweise", "tel-gespraech");
     const liste = el("ol", "tel-zeilen"), reihe = el("div", "btn-row"), ende = el("div", "tel-danach");
     ende.hidden = true; ende.innerHTML = danach || "";
@@ -31,7 +31,19 @@
       box.append(player);
     }
     box.append(liste, reihe, ende);
-    if (!ton) zeile();
+    if (film) {                                           // Film mit Ton: der gesprochene Satz steht darunter, das ganze Gespräch erst am Ende
+      const v = el("video"), satz = el("p", "tel-mit", "Drück auf Abspielen.");
+      v.controls = v.playsInline = true; v.preload = "metadata"; v.width = 960; v.height = 540; v.poster = film.name + "-anfang.jpg"; v.setAttribute("aria-label", T(film.was));
+      ["webm", "mp4"].forEach((x) => { const q = el("source"); q.src = `${film.name}.${x}`; q.type = "video/" + x; v.append(q); });
+      let da = -1;
+      v.addEventListener("timeupdate", () => {
+        const n = zeiten.filter((z) => z <= v.currentTime).length - 1;
+        if (n === da || n < 0) return;
+        da = n; satz.className = "tel-mit" + (zeilen[n][0] === ich ? " ich" : ""); satz.replaceChildren(el("b", "", zeilen[n][0]), el("span", "", zeilen[n][1]));
+      });
+      v.addEventListener("ended", () => alles.click());
+      weiter.hidden = true; box.prepend(v, satz);
+    } else if (!ton) zeile();
   }
 
   const platt = (s) => s.toLowerCase().replace(/[\s.,:;/()'"„“–-]+/g, "");

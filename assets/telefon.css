@@ -30,3 +30,7 @@
 .tel-schluss > h4 { margin-top: 18px; }
 @media (max-width: 640px) { .tel { padding: 12px 10px; } .tel-zettel > div + div { border-inline-start: 0; border-top: 2px dashed #c9b95a; padding: 14px 0 0; margin-top: 6px; } }
 .tel-woerter { font-size: .92em; color: var(--muted); }
+.tel-gespraech video { display: block; width: 100%; max-width: 760px; height: auto; border-radius: 12px; }
+.tel-mit { max-width: 760px; min-height: 4.6em; margin: 8px 0 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.tel-mit.ich { border-color: var(--accent); }
+.tel-mit b { display: block; font-size: .85em; color: var(--muted); }
