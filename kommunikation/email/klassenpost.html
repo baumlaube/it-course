@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klassenpost · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Klassenpost. Die ganze Klasse schreibt sich E-Mails. Nur während der Stunde, ohne Konto, ohne Speichern. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<link rel="canonical" href="https://it.herrseibert.de/kommunikation/email/klassenpost.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/kommunikation/email/klassenpost.html">
+<meta property="og:title" content="Klassenpost · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Klassenpost. Die ganze Klasse schreibt sich E-Mails. Nur während der Stunde, ohne Konto, ohne Speichern. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=2b57c45483">
+<script src="../../assets/i18n.js?v=a631499461" data-page="kommunikation-email-klassenpost" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/post.css?v=3e324b78df">
+<script src="../../assets/post.js?v=70834df073" defer></script>
+<script src="../../assets/post-module.js?v=83e4ce3b7b" defer></script>
+<link rel="stylesheet" href="../../assets/klassenpost.css?v=b88a865129">
+<script src="../../assets/klassenpost.js?v=f0a29db43c" defer></script>
+<script src="../../assets/klassenpost-fach.js?v=59ff3d2a37" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Kommunikation</a></li><li><a href="index.html">E-Mail</a></li><li aria-current="page">Klassenpost</li></ol></nav>
+  <section class="hero bereichskopf t3">
+    <svg class="bild bereichsbild gross" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="5" y="16" width="50" height="36" rx="4"/><rect x="5" y="16" width="50" height="36" rx="4"/><path d="M5 20l25 18 25-18M5 48l18-14M55 48L37 34"/><circle class="v" cx="53" cy="15" r="7"/></svg>
+    <div>
+      <h1>Klassenpost</h1>
+      <div class="meta"><span class="jg" role="img" aria-label="Klassen 7, 8, 9, 10"><i class="an">7</i><i class="an">8</i><i class="an">9</i><i class="an">10</i></span></div>
+      <p class="lead">Deine Klasse schreibt sich E-Mails, und die Aufgaben kommen als Post. Du brauchst den Code von deiner Lehrkraft.</p>
+    </div>
+  </section>
+
+  <section class="card t3">
+    <div id="kp"></div>
+    <details><summary>Was passiert mit meinen Mails?</summary><p>Dein Browser verschlüsselt jede Mail. Der Server reicht sie nur weiter und kann sie nicht lesen. Nach der Stunde sind alle Mails weg. Mehr steht in der <a href="../../datenschutz.html#klassenpost">Datenschutzerklärung</a>.</p></details>
+    <p>Kein Code? Üben kannst du auch allein: <a href="erste-email.html">Modul 1: Deine erste E-Mail</a>.</p>
+    <p class="note">Für die Lehrkraft: <a href="klassenpost-lehrkraft.html">Stunde öffnen</a></p>
+  </section>
+<p class="legende">Alle Personen und Adressen sind erfunden. Adressen mit der Endung .example gibt es nur für Beispiele.</p>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { quiz } = window.Kurs, B = window.Bausteine, $ = (id) => document.getElementById(id);
+  const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gemischt = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
+  const zeige = (id) => () => { $(id).hidden = false; };
+
+  KlassenpostFach.start($("kp"), { relay: "../../klassenpost/relay.php", domain: "wikpost.example", postfaecher: ["Robin Sommer", "Kim Berger", "Luca Stein", "Deniz Kaya", "Sascha Wolf", "Toni Lorenz", "Mika Novak", "Alex Brandt", "Sam Vogt", "Charlie Haas", "Jona Brunner", "Nika Pohl", "Kaya Seidel", "Elia Roth", "Quinn Maier", "Jamie Schuster", "Noel Frank", "Juli Kramer", "Sandy Keller", "Chris Lang", "Dominique Busch", "Eike Thoma", "Kersten Graf", "Nicola Simon", "Marin Jung", "Bente Horn", "Ilay Ernst", "Lou Heller", "Romy Fink", "Sidney Walter", "Tomke Reuter", "Yuki Sander"], anhaenge: [{"name": "plakat.pdf", "kb": 240}, {"name": "wegbeschreibung.pdf", "kb": 90}, {"name": "foto-werkstatt.jpg", "kb": 1800}, {"name": "einkaufsliste.ods", "kb": 22}] });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht E-Mail</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

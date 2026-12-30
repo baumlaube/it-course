@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klassenpost: Seite der Lehrkraft · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Klassenpost: Seite der Lehrkraft. Eine Klassenpost-Stunde öffnen, Module wählen und mitlesen. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<link rel="canonical" href="https://it.herrseibert.de/kommunikation/email/klassenpost-lehrkraft.html">
+<meta name="robots" content="noindex">
+<!-- vorschau -->
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=2b57c45483">
+<script src="../../assets/i18n.js?v=a631499461" data-page="kommunikation-email-klassenpost-lehrkraft" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/post.css?v=3e324b78df">
+<script src="../../assets/post.js?v=70834df073" defer></script>
+<script src="../../assets/post-module.js?v=83e4ce3b7b" defer></script>
+<link rel="stylesheet" href="../../assets/klassenpost.css?v=b88a865129">
+<script src="../../assets/klassenpost.js?v=f0a29db43c" defer></script>
+<script src="../../assets/klassenpost-amt.js?v=107403c75a" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Kommunikation</a></li><li><a href="index.html">E-Mail</a></li><li aria-current="page">Klassenpost: Seite der Lehrkraft</li></ol></nav>
+  <section class="hero bereichskopf t3">
+    <svg class="bild bereichsbild gross" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="5" y="16" width="50" height="36" rx="4"/><rect x="5" y="16" width="50" height="36" rx="4"/><path d="M5 20l25 18 25-18M5 48l18-14M55 48L37 34"/><circle class="v" cx="53" cy="15" r="7"/></svg>
+    <div>
+      <h1>Klassenpost: Seite der Lehrkraft</h1>
+      <div class="meta"><span class="jg" role="img" aria-label="Klassen 7, 8, 9, 10"><i class="an">7</i><i class="an">8</i><i class="an">9</i><i class="an">10</i></span></div>
+      <p class="lead">Sie öffnen die Stunde und wählen, was verfügbar ist. Hier sehen Sie live, wer woran arbeitet und was geschrieben wird.</p>
+    </div>
+  </section>
+
+  <section class="card t3">
+    <div id="kp"></div>
+  </section>
+
+  <section class="card t3">
+    <h2>So funktioniert es</h2>
+    <ul>
+      <li>Nach dem Öffnen bekommen Sie einen Code. Die Klasse gibt ihn auf der Seite <a href="klassenpost.html">Klassenpost</a> ein und wählt ein Postfach mit erfundenem Namen.</li>
+      <li>Die Aufträge der Module stellen und beantworten erfundene Personen automatisch. Sie müssen keine Mails beantworten.</li>
+      <li>Die Farbe an der Nummer zeigt, wie es lief: Grün heißt beim ersten Versuch gelöst, Gelb nach mehreren Versuchen. „Braucht Hilfe“ erscheint ab drei Versuchen bei einem Auftrag.</li>
+      <li>Module und Funktionen lassen sich auch während der Stunde umschalten.</li>
+      <li>Passt eine Mail nicht, löschen Sie sie mit einem Knopf bei allen, die sie bekommen haben.</li>
+      <li>Alles liegt nur in diesem Fenster. Mit „Stunde beenden“ ist es gelöscht. Es gibt keinen Verlauf.</li>
+    </ul>
+    <p class="note">Schule mit eigenem Server? Den Code gibt es frei auf GitHub. Wie man ein Passwort einrichtet, steht oben in der Datei relay.php.</p>
+  </section>
+<p class="legende">Alle Personen und Adressen sind erfunden. Adressen mit der Endung .example gibt es nur für Beispiele.</p>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { quiz } = window.Kurs, B = window.Bausteine, $ = (id) => document.getElementById(id);
+  const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gemischt = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
+  const zeige = (id) => () => { $(id).hidden = false; };
+
+  KlassenpostAmt.start($("kp"), { relay: "../../klassenpost/relay.php", adresse: location.host + "/klassenpost", domain: "wikpost.example", postfaecher: ["Robin Sommer", "Kim Berger", "Luca Stein", "Deniz Kaya", "Sascha Wolf", "Toni Lorenz", "Mika Novak", "Alex Brandt", "Sam Vogt", "Charlie Haas", "Jona Brunner", "Nika Pohl", "Kaya Seidel", "Elia Roth", "Quinn Maier", "Jamie Schuster", "Noel Frank", "Juli Kramer", "Sandy Keller", "Chris Lang", "Dominique Busch", "Eike Thoma", "Kersten Graf", "Nicola Simon", "Marin Jung", "Bente Horn", "Ilay Ernst", "Lou Heller", "Romy Fink", "Sidney Walter", "Tomke Reuter", "Yuki Sander"], module: [{"nr": 1, "titel": "Deine erste E-Mail", "fertig": true, "kann": []}, {"nr": 2, "titel": "Sicher mailen", "fertig": false}, {"nr": 3, "titel": "An wen geht das?", "fertig": false, "kann": ["cc", "anhang"]}, {"nr": 4, "titel": "Mailen im Betrieb", "fertig": false, "kann": ["cc", "anhang"]}, {"nr": 5, "titel": "Büroprofi", "fertig": false, "kann": ["cc", "anhang"]}], vorlagen: [{"titel": "Sich verabreden", "betreff": "Eure Aufgabe: Verabredet euch", "text": "Hallo zusammen,\n\nsucht euch im Adressbuch eine Person aus. Verabredet euch per E-Mail für etwas Schönes.\n\nAm Ende müssen drei Dinge klar sein:\n- Was macht ihr?\n- An welchem Tag und um wie viel Uhr?\n- Wo trefft ihr euch?\n\nDenkt an Betreff, Anrede, Gruß und den Namen von eurem Postfach.\n\nViele Grüße\nEure Lehrkraft"}, {"titel": "Etwas herausfinden und weiterleiten", "betreff": "Eure Aufgabe: Fragen und weiterleiten", "text": "Hallo zusammen,\n\n1. Fragt eine Person aus dem Adressbuch nach ihrem Lieblingsessen und warum sie es mag. Erfinden ist erlaubt.\n2. Leitet die Antwort an eine andere Person weiter. Schreibt einen eigenen Satz dazu.\n\nBekommt ihr selbst eine Frage, antwortet bitte.\n\nViele Grüße\nEure Lehrkraft"}, {"titel": "Mit CC schreiben (CC einschalten)", "betreff": "Eure Aufgabe: Jemand soll Bescheid wissen", "text": "Hallo zusammen,\n\nladet eine Person aus dem Adressbuch zu einem Spieleabend ein. Eine zweite Person soll es nur wissen, sie muss nicht antworten. Setzt sie bei CC ein.\n\nAntwortet auf Einladungen so, dass die Person bei CC eure Antwort auch bekommt.\n\nViele Grüße\nEure Lehrkraft"}] });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht E-Mail</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
