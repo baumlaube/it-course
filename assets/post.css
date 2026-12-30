@@ -1,0 +1,49 @@
+/* Übungs-Mailprogramm (post.js). CC BY-SA 4.0 · herrseibert.de */
+.post { margin: 16px 0; scroll-margin-top: 12px; }
+.post-start { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.post-start h3 { margin: 0 0 6px; }
+.post-wahl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; margin: 14px 0; }
+.post-fach { font: inherit; text-align: start; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); cursor: pointer; }
+.post-fach:hover { border-color: var(--tf, var(--accent)); }
+.post-fach b, .post-fach span { display: block; } .post-fach span { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.post-klein { font-size: 15px; color: var(--muted); margin: 10px 0 0; } .post-klein .btn { font-size: 15px; padding: 8px 12px; }
+.post-auftrag { padding: 14px 18px; border: 1px solid var(--line); border-inline-start: 6px solid var(--tf, var(--accent)); border-radius: var(--radius); background: var(--surface); }
+.post-auftrag h3 { margin: 10px 0 4px; } .post-tun { margin: 0 0 8px; font-size: 18px; }
+.post-nummern { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.post-nummern button { font: inherit; font-weight: 700; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.post-nummern .jetzt { border-color: var(--tf, var(--accent)); box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--tf, var(--accent)); }
+.post-nummern .gruen { background: #2e7d32; border-color: #2e7d32; color: #fff; } .post-nummern .gelb { background: #f2c230; border-color: #f2c230; color: #2b260c; }
+.post-auftrag details { margin: 8px 0; } .post-auftrag summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.post-erklaert > div { padding: 4px 14px 8px; border-radius: 10px; background: var(--surface-2); }
+.post-tipp { padding: 10px 14px; border-radius: 10px; background: var(--hint-bg); color: var(--hint-fg); } .post-ok { padding: 10px 14px; border-radius: 10px; background: var(--ok-bg); color: var(--ok-fg); font-weight: 600; }
+.post-melde { min-height: 1.6em; margin: 10px 2px; font-weight: 600; } .post-melde.da { color: var(--accent); }
+.post-programm { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); scroll-margin-top: 8px; }
+.post-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.post-ich { font-size: 15px; overflow-wrap: anywhere; } .post-kopf .btn { padding: 10px 16px; }
+.post-drei { display: grid; grid-template-columns: 146px minmax(0, 230px) minmax(0, 1fr); min-height: 430px; }
+.post-ordner { display: flex; flex-direction: column; gap: 4px; padding: 10px 8px; border-inline-end: 1px solid var(--line); }
+.post-ordner button { display: flex; justify-content: space-between; align-items: center; gap: 4px; font: inherit; font-size: 15px; min-height: 44px; padding: 6px 9px; border: 0; border-radius: 8px; background: none; color: var(--text); text-align: start; cursor: pointer; }
+.post-ordner .an { background: var(--surface-2); font-weight: 700; } .post-ordner i { font-style: normal; font-size: 13px; font-weight: 700; padding: 1px 7px; border-radius: 10px; background: var(--accent); color: var(--surface); }
+.post-liste { max-height: 640px; overflow: auto; }
+.post-zeile { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; width: 100%; font: inherit; font-size: 15px; text-align: start; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); cursor: pointer; }
+.post-zeile b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .post-zeile span { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.35; color: var(--muted); } .post-zeile small { color: var(--muted); }
+.post-zeile.neu b, .post-zeile.neu span { font-weight: 700; color: var(--text); } .post-liste { align-self: stretch; } .post-zeile em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--accent); }
+.post-zeile.an { background: var(--surface-2); box-shadow: inset 4px 0 0 var(--tf, var(--accent)); }
+.post-lese { border-inline-start: 1px solid var(--line); padding: 14px 16px; outline: none; min-width: 0; } .post-lese h4 { margin: 0 0 8px; font-size: 19px; overflow-wrap: anywhere; } .post-leer { color: var(--muted); padding: 10px 12px; }
+.post-daten { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 15px; } .post-daten dt { color: var(--muted); } .post-daten dd { margin: 0; overflow-wrap: anywhere; }
+.post-text { white-space: pre-wrap; overflow-wrap: anywhere; } blockquote.post-text { margin: 6px 0; padding: 8px 14px; border-inline-start: 4px solid var(--line); font-size: 16px; }
+.post-verlauf { margin-top: 14px; font-size: 15px; } .post-verlauf summary { cursor: pointer; color: var(--muted); padding: 6px 0; }
+.post-form label { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: center; gap: 8px; margin: 0 0 8px; } .post-form label:has(textarea) { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.post-form label span { font-weight: 600; font-size: 15px; } .post-form input, .post-form textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid var(--input-line); border-radius: 8px; background: var(--input-bg); color: var(--text); } .post-form textarea { resize: vertical; }
+.post-form ::placeholder { color: var(--muted); opacity: 1; }
+.post-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; } .post-chips .btn { font-size: 15px; padding: 7px 12px; }
+.post-fehler:not(:empty) { margin: 10px 0; padding: 10px 14px; border-radius: 10px; background: var(--hint-bg); color: var(--hint-fg); } .post-fehler p { margin: 0 0 6px; } .post-fehler .btn { margin: 4px 8px 0 0; }
+.post-anhang { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 8px; } .post-anhang > li, .post-anhang > span { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.post-zurueck { display: none; }
+.post-adresse { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; font-size: 18px; } .post-adresse span { padding: 6px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); text-align: center; } .post-adresse small { display: block; font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) {
+  .post-drei { grid-template-columns: minmax(0, 1fr); min-height: 0; } .post-ordner { flex-direction: row; flex-wrap: wrap; border: 0; border-bottom: 1px solid var(--line); }
+  .post-lese { display: none; border: 0; } .tief .post-lese { display: block; } .tief .post-liste, .tief .post-ordner { display: none; }
+  .post-zurueck { display: inline-block; margin-bottom: 12px; } .post-auftrag { padding: 12px; }
+}
+.post-merk { margin: 0 0 12px; padding: 4px 12px; border-radius: 10px; background: var(--surface-2); font-size: 16px; } .post-merk summary { cursor: pointer; font-weight: 600; padding: 6px 0; } .post-merk .post-text { padding-bottom: 8px; max-height: 260px; overflow: auto; }
