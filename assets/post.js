@@ -24,6 +24,11 @@
    Mailen im Betrieb (Modul 4): { …, server: true } am Modul = Fehlermeldungen wie in echt, vom „Mailer-Daemon“.
      Auftrag: panne: (m, z) => null | { an: [adresse], grund, code, tipp, weiter? } = geplante Fehlermeldung, die erste zählt nicht als Fehlversuch; weiter: andere Empfänger bekommen die Mail trotzdem.
      Regel mit frei: true = nützliche Rückfrage, zählt nicht als Fehlversuch. Datei mit klein: { name, kb } lässt sich beim Anhängen verkleinern.
+   Büroprofi (Modul 5): { …, buero: true } am Modul = „⚙ Einstellungen“ (Signatur, Abwesenheitsnotiz) und beim Schreiben Lese- und Übermittlungsbestätigung.
+     m.sig = Signatur (steht nicht in m.text) · m.lesen, m.zustell = Bestätigung angefordert; die Bestätigungen verschickt das Programm selbst.
+     Auftrag mit notiz: (z) => Mail: Beim Einschalten der Abwesenheitsnotiz kommt diese Mail, die Notiz geht als m.art "auto" durch die Regeln.
+     Mail: wunsch: true = bittet um Lesebestätigung · kopf: [[Zeile, Erklärung?], …] = Kopfzeilen zum Anzeigen · antwortAn: Adresse (Reply-To).
+     wahl darf eine Liste sein (Fragen nacheinander). Auftrag mit melden: true, kontakte, zeichen: { kürzel: "Grund" } = Betrug erkennen nur in diesem Auftrag.
    Post.regel: fertige Prüfungen für Anrede, Gruß, Betreff. Tolerant: lieber eine schwache Mail durchlassen als eine gute abweisen.
    Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function () {
@@ -61,9 +66,11 @@
     const ordner = { ein: [], aus: [], entwurf: [], spam: [], muell: [] };
     const NAMEN = { ein: "Posteingang", aus: "Gesendet", entwurf: "Entwürfe", spam: "Spam", muell: "Papierkorb" };
     const z = { ich: null, leute: o.leute, gemerkt: {}, vor: null };
-    let nr = -1, offen = "ein", mail = null, lfd = 0, gelesen = null, fehl = {}, versuche = 0, uhr = [], schreiben = null, geloest = false, getan = new Set(), gewaehlt = new Map(), gesehen = false, letzte = null;
+    let nr = -1, offen = "ein", mail = null, lfd = 0, gelesen = null, fehl = {}, versuche = 0, uhr = [], schreiben = null, geloest = false, getan = new Set(), gewaehlt = new Map(), gesehen = false, letzte = null, frage = 0, einst = false;
+    const konto = { sig: "", sigE: "", notiz: "", an: false }, buero = () => !!(modul && modul.buero), pruefen = () => !!(modul && (modul.melden || (auftraege()[nr] || {}).melden));
+    const voll = (m) => m.text + (m.sig ? "\n\n" + m.sig : "");
     const bekannt = new Set();
-    let leiste, seiten, liste, lese, melde, huelle;
+    let leiste, seiten, liste, lese, melde, huelle, zahnrad;
 
     if (o.ich) { z.ich = o.ich; bauen(); } else anmelden();
 
@@ -82,7 +89,8 @@
       box.innerHTML = "";
       leiste = el("div", "post-auftrag"); melde = el("p", "post-melde"); melde.setAttribute("role", "status");
       huelle = el("div", "post-programm"); const kopf = el("div", "post-kopf");
-      kopf.append(el("span", "post-ich", `${z.ich.name} · ${z.ich.adresse}`), knopf("✎ Neue E-Mail", () => verfassen("neu")));
+      zahnrad = knopf("⚙ Einstellungen", einstellungen, true); const rk = el("div", "post-knoepfe"); rk.append(zahnrad, knopf("✎ Neue E-Mail", () => verfassen("neu")));
+      kopf.append(el("span", "post-ich", `${z.ich.name} · ${z.ich.adresse}`), rk);
       seiten = el("nav", "post-ordner"); seiten.setAttribute("aria-label", T("Ordner")); liste = el("div", "post-liste"); lese = el("div", "post-lese");
       const drei = el("div", "post-drei"); drei.append(seiten, liste, lese); huelle.append(kopf, drei);
       box.append(leiste, melde, huelle); auftrag(auftraege().length ? 0 : -1);
@@ -90,7 +98,7 @@
 
     /* ---------- Aufträge ---------- */
     function auftrag(i) {
-      uhr.forEach(clearTimeout); uhr = []; nr = i; fehl = {}; versuche = 0; geloest = false; getan = new Set(); gewaehlt = new Map(); gesehen = false; letzte = null;
+      uhr.forEach(clearTimeout); uhr = []; nr = i; fehl = {}; versuche = 0; geloest = false; getan = new Set(); gewaehlt = new Map(); gesehen = false; letzte = null; frage = 0; konto.an = false; einst = false;
       const a = auftraege()[i]; ((a && a.kennt) || []).forEach((k) => bekannt.add(k)); zeigeAuftrag();
       const p = (a && a.post ? a.post(z) : []); if (p.length) spaeter(p, i ? 900 : 300); zeichne();
     }
@@ -104,10 +112,10 @@
       const h = el("h3", "", a.titel); leiste.append(n, h);
       const t = el("p", "post-tun"); t.innerHTML = T(a.tun); leiste.append(t);
       if (a.erklaert) { const d = el("details", "post-erklaert"); d.open = !versuche && !geloest; d.append(el("summary", "", "Kurz erklärt")); const c = el("div"); c.innerHTML = T(a.erklaert); d.append(c); leiste.append(d); }
-      if (modul.kontakte) { const d = el("details", "post-erklaert"), u = el("ul"); d.append(el("summary", "", "📒 Deine Kontakte: Diese Adressen sind echt")); modul.kontakte.forEach((k) => { const li = el("li"); li.textContent = `${z.leute[k].name}: ${z.leute[k].adresse}`; u.append(li); }); d.append(u); leiste.append(d); }
+      if (modul.kontakte || a.kontakte) { const d = el("details", "post-erklaert"), u = el("ul"); d.append(el("summary", "", "📒 Deine Kontakte: Diese Adressen sind echt")); (a.kontakte || modul.kontakte).forEach((k) => { const li = el("li"); li.textContent = `${z.leute[k].name}: ${z.leute[k].adresse}`; u.append(li); }); d.append(u); leiste.append(d); }
       if (a.wahl && !geloest) {
-        const w = el("div", "post-wahlfrage"); w.append(el("p", "", gesehen ? a.wahl.frage : "Öffne zuerst die Mail. Danach kannst du hier antworten."));
-        if (gesehen) a.wahl.antworten.forEach((x) => { const b = knopf(x.text, () => { gewaehlt.set(x, true); if (x.richtig) geschafft(!versuche); else { versuche++; zeigeAuftrag(); } }, true); b.disabled = gewaehlt.has(x); w.append(b); if (gewaehlt.has(x)) w.append(el("p", "post-tipp", x.folge)); });
+        const fragen = [].concat(a.wahl), f = fragen[Math.min(frage, fragen.length - 1)], w = el("div", "post-wahlfrage"); w.append(el("p", "", gesehen ? (fragen.length > 1 ? `${T("Frage")} ${frage + 1} ${T("von")} ${fragen.length}: ` : "") + T(f.frage) : T(a.erst || "Öffne zuerst die Mail. Danach kannst du hier antworten.")));
+        if (gesehen) f.antworten.forEach((x) => { const b = knopf(x.text, () => { gewaehlt.set(x, true); if (x.richtig) { if (frage < fragen.length - 1) { frage++; zeigeAuftrag(); } else geschafft(!versuche); } else { versuche++; zeigeAuftrag(); } }, true); b.disabled = gewaehlt.has(x); w.append(b); if (gewaehlt.has(x)) w.append(el("p", "post-tipp", x.folge)); });
         leiste.append(w);
       }
       if (letzte) leiste.append(sicht(letzte));
@@ -121,7 +129,7 @@
       sichernKnopf();
     }
     function sichernKnopf() { if (ordner.aus.length) { const s = el("p", "post-klein"); s.append(knopf("Meine gesendeten Mails als Datei speichern", sichern, true)); leiste.append(s); } }
-    const zitat = (m) => `${T("Von")}: ${m.name} <${m.adresse}>\n${T("Betreff")}: ${m.betreff}\n\n${m.text}${m.verlauf ? "\n\n" + m.verlauf : ""}`;
+    const zitat = (m) => `${T("Von")}: ${m.name} <${m.adresse}>\n${T("Betreff")}: ${m.betreff}\n\n${voll(m)}${m.verlauf ? "\n\n" + m.verlauf : ""}`;
     // Wer sieht welche Adressen? An und CC sehen alle, BCC niemand außer der Person selbst.
     function sicht(m) {
       const name = (a) => { const l = Object.values(z.leute).find((x) => x.adresse === a) || (K ? K.liste().find((x) => x.adresse === a) : null); return a === z.ich.adresse ? z.ich.name : l ? l.name : a; }, reihe = (l) => l.map(name).join(" · ") || "–";
@@ -138,7 +146,7 @@
         if (n !== nr || mo !== modul) return;
         const wer = (m.ich && z.ich) || (m.server && { name: "Mailer-Daemon", adresse: "mailer-daemon@" + o.domain }) || z.leute[m.von] || { name: "Postdienst", adresse: "postdienst@" + o.domain };
         ordner.ein.unshift({ id: ++lfd, name: wer.name, adresse: wer.adresse, an: m.an || [z.ich.adresse], cc: m.cc || [], betreff: m.betreff, text: m.text, anhang: m.anhang || [], zeit: zeit(), neu: true, wer: m.von, verlauf: m.verlauf,
-          link: m.link, falsch: m.falsch, echt: m.echt, statt: m.statt, pruef: !!(mo && mo.melden && m.von), ort: [mo, n], k: m.k === undefined ? k : m.k });
+          link: m.link, falsch: m.falsch, echt: m.echt, statt: m.statt, wunsch: m.wunsch, kopf: m.kopf, antwortAn: m.antwortAn, pruef: pruefen() && !!m.von, ort: [mo, n], k: m.k === undefined ? k : m.k });
         if (m.von && !wer.falsch) bekannt.add(m.von);
         melde.textContent = `✉ ${T("Neue E-Mail von")} ${wer.name}: ${m.betreff}`; melde.classList.add("da"); zeichne();
       }, ms + k * 1200)));
@@ -146,10 +154,10 @@
 
     function bewerte(m) {
       const a = auftraege()[nr], anKlasse = K ? m.alle.filter(K.kennt) : [];
-      if (K) { if (anKlasse.length) K.sende(m); else K.kopie(m); }
+      if (K) { const x = m.sig ? { ...m, text: voll(m) } : m; if (anKlasse.length) K.sende(x); else K.kopie(x); }
       const re = /^(aw|re):/i.test(m.betreff) ? m.betreff : "AW: " + (m.betreff || T("(kein Betreff)"));
       const alt = zitat(m); letzte = mitCC() && (m.alle.length > 1 || m.bcc.length) ? m : null;
-      if (m.alle.includes(z.ich.adresse) && !K) spaeter([{ von: null, ich: true, an: m.an, cc: m.cc, betreff: m.betreff, text: m.text, anhang: m.anhang, k: -1 }], 900);
+      if (m.alle.includes(z.ich.adresse) && !K) spaeter([{ von: null, ich: true, an: m.an, cc: m.cc, betreff: m.betreff, text: voll(m), anhang: m.anhang, k: -1 }], 900);
       const falsch = m.alle.filter((x) => x !== z.ich.adresse && !Object.values(z.leute).some((l) => l.adresse === x) && !anKlasse.includes(x));
       const serverpost = (adressen, grund, code) => ({ von: null, server: true, betreff: "Nicht zugestellt: " + (m.betreff || T("(kein Betreff)")), verlauf: alt,
         text: `Das ist eine automatische Nachricht vom Mailserver.\n\nDeine E-Mail konnte nicht zugestellt werden.\n\nEmpfänger:\n${adressen.join("\n")}\n\nGrund:\n${grund}\n${code}` });
@@ -166,6 +174,8 @@
         spaeter([{ von: null, betreff: "Nicht zugestellt: " + (m.betreff || T("(kein Betreff)")), text: `Deine E-Mail konnte nicht zugestellt werden.\n\nDiese Adresse gibt es nicht:\n${falsch.join("\n")}\n\nVergleich die Adresse Zeichen für Zeichen. Öffne dann deine Mail unter „Gesendet“ und wähle „Noch einmal bearbeiten“.` }], 1500);
         zeigeAuftrag(); return;
       }
+      if (m.zustell) spaeter([{ von: null, server: true, k: -1, betreff: "Zugestellt: " + m.betreff, text: `Das ist eine automatische Nachricht vom Mailserver.\n\nDeine E-Mail ist im Postfach angekommen:\n${m.alle.join("\n")}\n\nOb sie dort im Spam liegt oder ob jemand sie gelesen hat, wissen wir nicht.` }], 800);
+      if (m.lesen) { const k = Object.keys(z.leute).find((w) => m.alle.includes(z.leute[w].adresse)); if (k) spaeter([{ von: k, k: -1, betreff: "Gelesen: " + m.betreff, text: `Automatische Lesebestätigung\n\nDeine E-Mail wurde geöffnet.\nVon: ${z.leute[k].name}\nBetreff: ${m.betreff}` }], 1250); }
       if (!a || geloest || anKlasse.length === m.alle.length) { zeigeAuftrag(); return; }
       if (!a.regeln) {                                                                  // Betrugsmails: Die Gegenseite antwortet, gelöst wird durch Melden
         const k = Object.keys(z.leute).find((w) => m.alle.includes(z.leute[w].adresse)), r = k && a.auf && a.auf(k, m, z); if (r) { if (r.fehler) versuche++; spaeter([{ von: k, betreff: re, verlauf: alt, k: -1, ...r }], 1700); }
@@ -196,15 +206,15 @@
     const zu = (text) => knopf(text || "Schließen", () => lesen(), true);
     const sage = (text) => kasten(el("p", "", text), zu());
     function melden(m) {
-      const wahl = Object.entries(ZEICHEN).map(([k, t]) => { const l = el("label"), i = el("input"); i.type = "checkbox"; i.value = k; l.append(i, el("span", "", t)); return l; }), mel = el("p", "post-fehler"), r = el("div", "btn-row"); mel.setAttribute("role", "alert");
+      const zeichen = (auftraege()[nr] || {}).zeichen || ZEICHEN, wahl = Object.entries(zeichen).map(([k, t]) => { const l = el("label"), i = el("input"); i.type = "checkbox"; i.value = k; l.append(i, el("span", "", t)); return l; }), mel = el("p", "post-fehler"), r = el("div", "btn-row"); mel.setAttribute("role", "alert");
       r.append(knopf("⚠ Jetzt melden", () => {
         const x = wahl.map((l) => l.firstChild).filter((i) => i.checked).map((i) => i.value); if (!x.length) { mel.textContent = T("Kreuze mindestens einen Grund an."); return; }
         if (m.statt) return sage(m.statt);
         if (!m.falsch) { fehler(m); return sage(m.echt || "Diese Mail ist echt. Du kannst sie behalten."); }
         const nein = x.find((k) => !m.falsch.ja.includes(k) && !(m.falsch.egal || []).includes(k));
-        if (nein) { fehler(m); mel.textContent = `${T("Das stimmt bei dieser Mail nicht:")} „${T(ZEICHEN[nein])}“ ${T("Lies sie noch einmal genau.")}`; return; }
+        if (nein) { fehler(m); mel.textContent = `${T("Das stimmt bei dieser Mail nicht:")} „${T(zeichen[nein])}“ ${T("Lies sie noch einmal genau.")}`; return; }
         if (!x.some((k) => m.falsch.ja.includes(k))) { mel.textContent = T("Es gibt noch ein deutlicheres Zeichen. Lies die Mail noch einmal genau."); return; }
-        const mehr = m.falsch.ja.filter((k) => !x.includes(k)).map((k) => T(ZEICHEN[k]));
+        const mehr = m.falsch.ja.filter((k) => !x.includes(k)).map((k) => T(zeichen[k]));
         ["ein", "muell"].forEach((k) => { ordner[k] = ordner[k].filter((y) => y !== m); }); ordner.spam.unshift(m); mail = null; if (gelesen === m) gelesen = null;
         melde.textContent = `✔ ${T("Gemeldet. Die Mail liegt jetzt im Ordner „Spam“.")}${mehr.length ? ` ${T("Dazu kommt noch:")} ${mehr.join(" ")}` : ""}`; melde.classList.remove("da"); erledigt(m, "falsch");
         if (jetzt(m) && !auftraege()[nr].wahl && !auftraege()[nr].regeln) melde.textContent += " " + T(auftraege()[nr].post(z).some((y, k) => y.falsch && !getan.has("falsch" + k)) ? "Im Posteingang liegt noch eine falsche Mail." : "Jetzt fehlt noch der Anhang, der sicher ist. Öffne ihn.");
@@ -222,18 +232,18 @@
 
     /* ---------- Ordner, Liste, Lesen ---------- */
     function zeichne() {
-      seiten.innerHTML = ""; const neu = ordner.ein.filter((m) => m.neu).length;
-      Object.keys(ordner).filter((k) => k !== "spam" || ordner.spam.length || module.some((x) => x.melden)).forEach((k) => { const b = el("button", k === offen ? "an" : ""); b.type = "button"; b.append(el("span", "", NAMEN[k])); const n = k === "ein" ? neu : k === "entwurf" ? ordner.entwurf.length : 0; if (n) b.append(el("i", "", String(n)));
-        if (k === offen) b.setAttribute("aria-current", "true"); b.addEventListener("click", () => { if (schreiben) entwurfSichern(); offen = k; mail = null; zeichne(); }); seiten.append(b); });
+      seiten.innerHTML = ""; const neu = ordner.ein.filter((m) => m.neu).length; zahnrad.hidden = !buero();
+      Object.keys(ordner).filter((k) => k !== "spam" || ordner.spam.length || module.some((x) => x.melden) || pruefen()).forEach((k) => { const b = el("button", k === offen ? "an" : ""); b.type = "button"; b.append(el("span", "", NAMEN[k])); const n = k === "ein" ? neu : k === "entwurf" ? ordner.entwurf.length : 0; if (n) b.append(el("i", "", String(n)));
+        if (k === offen) b.setAttribute("aria-current", "true"); b.addEventListener("click", () => { if (schreiben) entwurfSichern(); einst = false; offen = k; mail = null; zeichne(); }); seiten.append(b); });
       liste.innerHTML = "";
       if (!ordner[offen].length) liste.append(el("p", "post-leer", "Hier ist nichts."));
       ordner[offen].forEach((m) => { const b = el("button", "post-zeile" + (m.neu ? " neu" : "") + (m === mail ? " an" : "")); b.type = "button";
         const wer = offen === "ein" || (offen === "muell" && m.wer !== undefined) || offen === "spam" ? m.name : `${T("An")}: ${m.anText || "…"}`; b.append(el("b", "", wer), el("small", "", m.zeit), el("span", "", m.betreff || "(kein Betreff)")); if (m.neu) b.append(el("em", "", "neu"));
-        b.addEventListener("click", () => { if (schreiben) entwurfSichern(); if (offen === "entwurf") { ordner.entwurf = ordner.entwurf.filter((x) => x !== m); verfassen(m.art, m.quelle, m); return; } mail = m; m.neu = false; if (offen === "ein") gelesen = m; if (!gesehen && jetzt(m)) { gesehen = true; if (auftraege()[nr].wahl) zeigeAuftrag(); } zeichne(); lese.focus({ preventScroll: true }); if (schmal()) huelle.scrollIntoView({ block: "start" }); }); liste.append(b); });
-      if (!schreiben) lesen();
-      huelle.classList.toggle("tief", !!(mail || schreiben));
+        b.addEventListener("click", () => { if (schreiben) entwurfSichern(); einst = false; if (offen === "entwurf") { ordner.entwurf = ordner.entwurf.filter((x) => x !== m); verfassen(m.art, m.quelle, m); return; } mail = m; m.neu = false; if (offen === "ein") gelesen = m; if (!gesehen && jetzt(m) && !m.kopf) { gesehen = true; if (auftraege()[nr].wahl) zeigeAuftrag(); } zeichne(); lese.focus({ preventScroll: true }); if (schmal()) huelle.scrollIntoView({ block: "start" }); }); liste.append(b); });
+      if (!schreiben && !einst) lesen();
+      huelle.classList.toggle("tief", !!(mail || schreiben || einst));
     }
-    const zurueck = () => { const b = knopf("← Zur Liste", () => { if (schreiben) entwurfSichern(); mail = null; zeichne(); }, true); b.classList.add("post-zurueck"); return b; };
+    const zurueck = () => { const b = knopf("← Zur Liste", () => { if (schreiben) entwurfSichern(); einst = false; mail = null; zeichne(); }, true); b.classList.add("post-zurueck"); return b; };
     function lesen() {
       lese.innerHTML = ""; lese.tabIndex = -1;
       if (!mail) { lese.append(el("p", "post-leer", "Tippe links auf eine E-Mail, um sie zu lesen.")); return; }
@@ -241,7 +251,8 @@
       const dl = el("dl", "post-daten"), zeile = (k, v) => { dl.append(el("dt", "", k)); const d = el("dd"); d.textContent = v; dl.append(d); };
       if (m.pruef && !m.zeig) { dl.append(el("dt", "", "Von")); const d = el("dd"), b = knopf("Adresse zeigen", () => { m.zeig = true; lesen(); }, true); d.textContent = m.name + " "; d.append(b); dl.append(d); }
       else zeile("Von", `${m.name} <${m.adresse}>`); zeile("An", m.an.join(", ")); if (m.cc.length) zeile("CC", m.cc.join(", ")); if (m.bcc && m.bcc.length) zeile("BCC", m.bcc.join(", ")); zeile("Zeit", `${T("heute")}, ${m.zeit}`);
-      lese.append(dl); const t = el("div", "post-text"); t.textContent = m.text; lese.append(t);
+      lese.append(dl); const t = el("div", "post-text"); t.textContent = voll(m); lese.append(t);
+      if (m.wunsch) { const k = el("div", "post-frage"), ja = knopf("Bestätigung senden", () => { m.wunsch = false; lesen(); melde.textContent = T("✔ Bestätigung gesendet. Die andere Person weiß jetzt, dass du die Mail geöffnet hast."); }), nein = knopf("Nicht senden", () => { m.wunsch = false; lesen(); melde.textContent = T("Keine Bestätigung gesendet. Das darfst du selbst entscheiden."); }, true), br = el("div", "btn-row"); melde.classList.remove("da"); br.append(ja, nein); k.append(el("p", "", "Diese Mail bittet um eine Lesebestätigung."), br); lese.append(k); }
       if (m.link) { const b = el("button", "post-link", m.link.text); b.type = "button"; b.addEventListener("click", () => oeffnen(m, "link", m.link)); lese.append(b); }
       if (m.verlauf) lese.append(verlaufKasten(m.verlauf, offen === "ein" ? "Frühere Nachrichten" : ""));
       if (m.anhang.length) { const a = el("ul", "post-anhang"); m.anhang.forEach((x) => { const li = el("li"); if (m.pruef) li.append(knopf(`📎 ${x.name} (${gross(x.kb)})`, () => oeffnen(m, "anhang", x), true)); else li.textContent = `📎 ${x.name} (${gross(x.kb)})`; a.append(li); }); lese.append(a); }
@@ -252,24 +263,46 @@
         if (offen === "ein" && m.wer) { r.append(knopf("↩ Antworten", () => verfassen("antwort", m))); if (mitCC()) r.append(knopf("↩↩ Allen antworten", () => verfassen("allen", m), true)); }
         if (offen === "aus") r.append(knopf("✎ Noch einmal bearbeiten", () => verfassen(m.art, m.quelle, m)));
         if (offen === "ein" && m.pruef) r.append(knopf("⚠ Melden", () => melden(m), true));
+        if (m.kopf) r.append(knopf("🔎 Kopfzeilen anzeigen", () => kopfzeilen(m), true));
         r.append(knopf("↪ Weiterleiten", () => verfassen("weiter", m), true), knopf("🗑 Löschen", () => { ordner[offen] = ordner[offen].filter((x) => x !== m); ordner.muell.unshift(m); mail = null; if (m.pruef && m.falsch && jetzt(m)) { melde.textContent = T("Löschen ist nicht falsch. Hier sollst du die Mail aber melden. Sie liegt im Papierkorb, dort kannst du sie noch melden."); melde.classList.remove("da"); } zeichne(); }, true));
       }
       lese.append(r);
     }
+    function kopfzeilen(m) {
+      const p = el("pre", "post-kopfzeilen"), e = el("ul"), b = knopf("Wichtige Zeilen markieren", () => { const an = p.classList.toggle("markiert"); e.hidden = !an; b.textContent = T(an ? "Alles gleich zeigen" : "Wichtige Zeilen markieren"); }), r = el("div", "btn-row"); p.tabIndex = 0; e.hidden = true; const schon = new Set();
+      m.kopf.forEach(([zl, sinn]) => { const s = el(sinn ? "mark" : "span"); s.textContent = zl + "\n"; p.append(s); if (sinn && !schon.has(sinn)) { schon.add(sinn); const li = el("li"); li.append(el("b", "", zl.split(":")[0] + ": "), document.createTextNode(T(sinn))); e.append(li); } });
+      r.append(b, zu()); kasten(p, e, r); if (!gesehen && jetzt(m)) { gesehen = true; zeigeAuftrag(); }
+    }
+    function einstellungen() {
+      if (schreiben) entwurfSichern(); einst = true; mail = null; zeichne(); lese.innerHTML = "";
+      const f = el("div", "post-form post-einst"), feld = (name, wert, zl) => { const l = el("label"), t = el("textarea"); t.rows = zl; t.value = wert; l.append(el("span", "", name), t); f.append(l); return t; };
+      f.append(zurueck(), el("h4", "", "Einstellungen")); merkzettel(f, ordner.ein.filter((m) => m.ort && m.ort[0] === modul && m.ort[1] === nr).pop());   // die erste Mail des Auftrags: dort stehen die Angaben
+      const s = feld("Signatur: Das steht unter jeder Mail", konto.sigE, 6), r1 = el("div", "btn-row"); s.addEventListener("input", () => { konto.sigE = s.value; });
+      r1.append(knopf("Signatur speichern", () => { konto.sig = s.value.trim(); melde.classList.remove("da"); melde.textContent = T(konto.sig ? "✔ Signatur gespeichert. Sie steht ab jetzt unter jeder neuen Mail." : "Die Signatur ist leer."); box.scrollIntoView({ block: "start" }); })); f.append(r1);
+      const n = feld("Abwesenheitsnotiz: Das antwortet dein Postfach von selbst", konto.notiz, 7), r2 = el("div", "btn-row"), st = el("p", "post-klein", konto.an ? "Die Notiz ist eingeschaltet." : "Die Notiz ist ausgeschaltet."); n.addEventListener("input", () => { konto.notiz = n.value; });
+      r2.append(knopf("Speichern und einschalten", () => {
+        melde.classList.remove("da"); if (!n.value.trim()) { melde.textContent = T("Die Notiz ist leer. Schreib zuerst einen Text."); box.scrollIntoView({ block: "start" }); return; }
+        konto.an = true; einst = false; const a = auftraege()[nr]; melde.textContent = T("✔ Abwesenheitsnotiz eingeschaltet."); zeichne(); box.scrollIntoView({ block: "start" });
+        if (a && a.notiz && !geloest) { const x = a.notiz(z), n0 = nr, mo = modul; spaeter([{ k: -1, ...x }], 1100); uhr.push(setTimeout(() => { if (n0 !== nr || mo !== modul || geloest) return; const an = [z.leute[x.von].adresse];
+          const m = { id: ++lfd, art: "auto", anText: an[0], name: z.ich.name, adresse: z.ich.adresse, an, cc: [], bcc: [], alle: an, betreff: "Automatische Antwort: " + x.betreff, text: konto.notiz.trim(), sig: konto.sig, anhang: [], zeit: zeit(), verlauf: "" }; ordner.aus.unshift(m); bewerte(m); zeichne(); }, 2300)); }
+      }), knopf("Ausschalten", () => { konto.an = false; st.textContent = T("Die Notiz ist ausgeschaltet."); }, true)); f.append(r2, st);
+      lese.append(f); if (schmal()) huelle.scrollIntoView({ block: "start" });
+    }
+    function merkzettel(f, welche) { const m = welche || gelesen; if (!m) return; const d = el("details", "post-merk"); d.open = !schmal(); const s = el("summary"); s.textContent = `${T("Zum Nachlesen")}: ${m.name}, „${m.betreff}“`; const q = el("div", "post-text"); q.textContent = m.text; d.append(s, q); f.append(d); }
     function verlaufKasten(v, titel) { const d = el("details", "post-verlauf"); d.open = !titel; d.append(el("summary", "", titel || "Das hängt unten an deiner Mail")); const q = el("blockquote", "post-text"); q.textContent = v; d.append(q); return d; }
 
     /* ---------- Schreiben ---------- */
     function verfassen(art, quelle, vorlage) {
-      if (schreiben) entwurfSichern();
+      if (schreiben) entwurfSichern(); einst = false; if (art === "auto") art = "neu";
       const b0 = quelle ? quelle.betreff.replace(/^((aw|wg|re|fwd?):\s*)+/i, "") : "";
-      const v = vorlage || { anText: art === "antwort" ? quelle.adresse : art === "allen" ? [quelle.adresse, ...quelle.an, ...quelle.cc].filter((x, i, a) => x !== z.ich.adresse && a.indexOf(x) === i).join(", ") : "", ccText: "", bccText: "",
+      const v = vorlage || { anText: art === "antwort" ? quelle.antwortAn || quelle.adresse : art === "allen" ? [quelle.adresse, ...quelle.an, ...quelle.cc].filter((x, i, a) => x !== z.ich.adresse && a.indexOf(x) === i).join(", ") : "", ccText: "", bccText: "",
         betreff: art === "neu" ? "" : (art === "weiter" ? "WG: " : "AW: ") + b0, text: "", anhang: art === "weiter" ? [...quelle.anhang] : [] };
       const verlauf = art !== "neu" && quelle ? zitat(quelle) : "";
       mail = null; lese.innerHTML = "";
       const f = el("form", "post-form"); f.noValidate = true;
       const feld = (name, wert, hilfe) => { const l = el("label"), i = el("input"); i.type = "text"; i.autocomplete = "off"; i.autocapitalize = "off"; i.spellcheck = false; i.value = wert || ""; if (hilfe) i.placeholder = T(hilfe); l.append(el("span", "", name), i); f.append(l); return i; };
       f.append(zurueck(), el("h4", "", { neu: "Neue E-Mail", antwort: "Antworten", allen: "Allen antworten", weiter: "Weiterleiten" }[art]));
-      if (gelesen && gelesen !== quelle && art !== "weiter") { const d = el("details", "post-merk"); d.open = !schmal(); const s = el("summary"); s.textContent = `${T("Zum Nachlesen")}: ${gelesen.name}, „${gelesen.betreff}“`; const q = el("div", "post-text"); q.textContent = gelesen.text; d.append(s, q); f.append(d); }
+      if (gelesen !== quelle && art !== "weiter") merkzettel(f);
       const an = feld("An", v.anText, "E-Mail-Adresse"); let ziel = an;
       if (bekannt.size && art !== "antwort") { const c = el("div", "post-chips"); [...bekannt].forEach((k) => { const l = z.leute[k]; c.append(Object.assign(knopf("+ " + l.name, () => { const f = ziel, da = teile(f.value); if (!da.includes(l.adresse)) f.value = [...da, l.adresse].join(", "); f.focus(); }, true), { title: l.adresse })); }); if (!(auftraege()[nr] || {}).tippen) { if (mitCC()) f.append(el("p", "post-klein", "Tippe zuerst in „An“, „CC“ oder „BCC“, dann auf einen Namen.")); f.append(c); } }
       if (K && art !== "antwort") { const d = el("details", "post-buch"); d.append(el("summary", "", "📒 Adressbuch der Klasse")); const c = el("div", "post-chips"); d.append(el("p", "post-klein", "Tippe zuerst in ein Adressfeld, dann auf einen Namen."), c);
@@ -278,6 +311,8 @@
       const cc = mitCC() ? feld("CC", v.ccText) : null, bcc = mitCC() ? feld("BCC", v.bccText) : null; [an, cc, bcc].forEach((x) => x && x.addEventListener("focus", () => { ziel = x; }));
       const be = feld("Betreff", v.betreff); be.autocapitalize = "sentences"; be.spellcheck = true;
       const l = el("label"), t = el("textarea"); t.rows = 9; t.value = v.text; l.append(el("span", "", "Text"), t); f.append(l);
+      if (konto.sig && buero()) { const d = el("div", "post-sig"); d.append(el("small", "", "Deine Signatur, sie kommt von selbst dazu:")); const q = el("div", "post-text"); q.textContent = konto.sig; d.append(q); f.append(d); }
+      const haken = {}; if (buero()) { const d = el("div", "post-haken"); [["lesen", "Lesebestätigung anfordern"], ["zustell", "Übermittlungsbestätigung anfordern"]].forEach(([k, n]) => { const l = el("label"), i = el("input"); i.type = "checkbox"; i.checked = !!v[k]; haken[k] = i; l.append(i, el("span", "", n)); d.append(l); }); f.append(d); }
       const anhang = [...(v.anhang || [])], ah = el("div", "post-anhang");
       if (dateien() || anhang.length) {
         const male = () => { ah.innerHTML = ""; anhang.forEach((x) => { const s = el("span"); s.textContent = `📎 ${x.name} (${gross(x.kb)}) `; if (x.klein) s.append(knopf("Bild verkleinern", () => { anhang.splice(anhang.indexOf(x), 1, x.klein); male(); }, true)); s.append(knopf("✕", () => { anhang.splice(anhang.indexOf(x), 1); male(); }, true)); ah.append(s); });
@@ -287,7 +322,7 @@
       if (verlauf) f.append(verlaufKasten(verlauf));
       const mel = el("div", "post-fehler"); mel.setAttribute("role", "alert");
       const r = el("div", "btn-row"), senden = el("button", "btn", "Senden ➤"); senden.type = "submit"; r.append(senden, knopf("Verwerfen", () => { schreiben = null; zeichne(); }, true)); f.append(mel, r);
-      const stand = () => ({ art, quelle, anText: an.value.trim(), ccText: cc ? cc.value.trim() : "", bccText: bcc ? bcc.value.trim() : "", betreff: be.value.trim(), text: t.value.trim(), anhang: [...anhang], zeit: zeit() });
+      const stand = () => ({ art, quelle, anText: an.value.trim(), ccText: cc ? cc.value.trim() : "", bccText: bcc ? bcc.value.trim() : "", betreff: be.value.trim(), text: t.value.trim(), sig: buero() ? konto.sig : "", lesen: !!(haken.lesen && haken.lesen.checked), zustell: !!(haken.zustell && haken.zustell.checked), anhang: [...anhang], zeit: zeit() });
       const anfang = JSON.stringify([an.value, be.value, t.value]);
       schreiben = { stand, leer: () => !vorlage && JSON.stringify([an.value, be.value, t.value]) === anfang };
       const ab = (trotz) => {
@@ -308,7 +343,7 @@
     function entwurfSichern() { if (!schreiben.leer()) { const s = schreiben.stand(); ordner.entwurf.unshift(s); melde.textContent = T("Deine angefangene Mail liegt jetzt unter „Entwürfe“."); melde.classList.remove("da"); } schreiben = null; }
 
     function sichern() {
-      const t = [...ordner.aus].reverse().map((m) => `${T("Von")}: ${m.adresse}\n${T("An")}: ${m.an.join(", ")}${m.cc.length ? "\nCC: " + m.cc.join(", ") : ""}\n${T("Betreff")}: ${m.betreff}\n${T("Zeit")}: ${m.zeit}\n\n${m.text}\n`).join("\n----------------------------------------\n\n");
+      const t = [...ordner.aus].reverse().map((m) => `${T("Von")}: ${m.adresse}\n${T("An")}: ${m.an.join(", ")}${m.cc.length ? "\nCC: " + m.cc.join(", ") : ""}\n${T("Betreff")}: ${m.betreff}\n${T("Zeit")}: ${m.zeit}\n\n${voll(m)}\n`).join("\n----------------------------------------\n\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t.replace(/\n/g, "\r\n")], { type: "text/plain;charset=utf-8" })); a.download = "meine-mails.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     }
     function einwerfen(m) {
