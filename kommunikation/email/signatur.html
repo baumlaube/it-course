@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorlage: Signatur zum Anpassen · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Vorlage: Signatur zum Anpassen. Eine eigene E-Mail-Signatur für Praktikum, Betrieb, Bewerbung oder Verein bauen und kopieren. Nichts wird gespeichert. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<link rel="canonical" href="https://it.herrseibert.de/kommunikation/email/signatur.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/kommunikation/email/signatur.html">
+<meta property="og:title" content="Vorlage: Signatur zum Anpassen · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Vorlage: Signatur zum Anpassen. Eine eigene E-Mail-Signatur für Praktikum, Betrieb, Bewerbung oder Verein bauen und kopieren. Nichts wird gespeichert. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=2b57c45483">
+<script src="../../assets/i18n.js?v=a631499461" data-page="kommunikation-email-signatur" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/probebuehne.css?v=42016d99d0">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/register.js?v=f2ee0d8fb2" defer></script>
+<script src="../../assets/probebuehne.js?v=35c78af0a4" defer></script>
+<link rel="stylesheet" href="../../assets/post.css?v=77b98191e1">
+<script src="../../assets/post.js?v=4a259cfcfc" defer></script>
+<script src="../../assets/post-module.js?v=a094d562f8" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Kommunikation</a></li><li><a href="index.html">E-Mail</a></li><li aria-current="page">Vorlage: Signatur zum Anpassen</li></ol></nav>
+  <section class="hero bereichskopf t3">
+    <svg class="bild bereichsbild gross" viewBox="0 0 64 64" aria-hidden="true"><rect class="f" x="5" y="16" width="50" height="36" rx="4"/><rect x="5" y="16" width="50" height="36" rx="4"/><path d="M5 20l25 18 25-18M5 48l18-14M55 48L37 34"/><circle class="v" cx="53" cy="15" r="7"/></svg>
+    <div>
+      <h1>Vorlage: Signatur zum Anpassen</h1>
+      <div class="meta"><span class="jg" role="img" aria-label="Klasse 10"><i>7</i><i>8</i><i>9</i><i class="an">10</i></span></div>
+      <p class="lead">Eine Signatur steht unter jeder Mail und sagt, wer du bist und wie man dich erreicht. Hier baust du deine eigene.</p>
+    </div>
+  </section>
+
+  <section class="card t3">
+    <h2>Deine Signatur</h2>
+    <p><strong>1. Wofür brauchst du sie?</strong></p>
+    <div class="btn-row" id="sig-wahl">
+      <button class="btn" type="button" data-art="betrieb" aria-pressed="true">Praktikum oder Betrieb</button>
+      <button class="btn secondary" type="button" data-art="bewerbung" aria-pressed="false">Bewerbung</button>
+      <button class="btn secondary" type="button" data-art="gruppe" aria-pressed="false">Verein oder Schülerfirma</button>
+    </div>
+    <p><strong>2. Trag deine Angaben ein.</strong> Was du nicht brauchst, lässt du leer.</p>
+    <form class="post-form sig-form" id="sig-form" autocomplete="off"></form>
+    <p class="note" id="sig-rat"></p>
+    <p><strong>3. Kopiere die fertige Signatur.</strong></p>
+    <div class="post-sig"><small id="sig-was"></small><div class="post-text" id="sig-text"></div></div>
+    <div class="btn-row"><button class="btn" type="button" id="sig-kopie">Kopieren</button><button class="btn secondary" type="button" id="sig-datei">Als Textdatei speichern</button></div>
+    <p class="post-melde" id="sig-melde" role="status"></p>
+    <p class="note">Deine Angaben bleiben in diesem Browserfenster. Nichts wird verschickt oder gespeichert. Schließt du die Seite, sind sie weg.</p>
+  </section>
+
+  <section class="card t3">
+    <h2>So kommt sie in dein Mailprogramm</h2>
+    <ol>
+      <li>Öffne in deinem Mailprogramm die Einstellungen und such nach „Signatur“.</li>
+      <li>Füge deine Signatur ein: mit <kbd>Strg</kbd> + <kbd>V</kbd>, am Handy lange in das Feld tippen und „Einfügen“ wählen.</li>
+      <li>Speichere die Einstellungen.</li>
+      <li>Schick dir selbst eine Mail. Sieht alles richtig aus?</li>
+    </ol>
+    <p>Die Anrede und „Freundliche Grüße“ schreibst du weiter selbst. Dein Name kommt dann mit der Signatur.</p>
+    <p>Üben kannst du das im Übungspostfach von <a href="bueroprofi.html">Modul 5: Büroprofi</a>.</p>
+  </section>
+
+  <section class="merke"><h2>Merke</h2><ul>
+    <li>Kurz halten: Vier bis sechs Zeilen genügen.</li>
+    <li>In einer Firma stehen nur Angaben der Firma, nicht deine private Handynummer.</li>
+    <li>Viele Firmen müssen weitere Angaben machen, zum Beispiel, wer die Firma leitet. Frag im Betrieb nach der fertigen Signatur und ändere daran nichts.</li>
+    <li>Manche Handys schreiben von selbst „Gesendet von meinem Handy“ unter jede Mail. Auch das ist eine Signatur. Du kannst sie ersetzen.</li></ul></section>
+<p class="legende">Alle Personen und Adressen sind erfunden. Adressen mit der Endung .example gibt es nur für Beispiele.</p>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { quiz } = window.Kurs, B = window.Bausteine, $ = (id) => document.getElementById(id);
+  const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gemischt = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
+  const zeige = (id) => () => { $(id).hidden = false; };
+
+  const FELDER = {"betrieb": [["name", "Vor- und Nachname", "Robin Sommer"], ["aufgabe", "Deine Aufgabe", "Praktikum im Büro"], ["firma", "Firma", "Schreinerei Brandl"], ["ort", "Straße und Ort", "Holzweg 3, 12345 Musterstadt"], ["tel", "Telefon der Firma", "089 99998 610"], ["mail", "E-Mail der Firma", "buero@schreinerei-brandl.example"]], "bewerbung": [["name", "Vor- und Nachname", "Robin Sommer"], ["ort", "Straße und Ort", "Lindenweg 7, 12345 Musterstadt"], ["tel", "Telefon", "089 99998 615"], ["mail", "E-Mail", "robin.sommer@wikpost.example"]], "gruppe": [["name", "Vor- und Nachname", "Robin Sommer"], ["aufgabe", "Deine Aufgabe", "Einkauf"], ["firma", "Verein oder Schülerfirma", "Schülerfirma Pausenkiosk"], ["mail", "E-Mail der Gruppe", "pausenkiosk@wikpost.example"]]}, RAT = { betrieb: "Nimm die Telefonnummer und die E-Mail-Adresse der Firma, nicht deine privaten.", bewerbung: "Nimm eine E-Mail-Adresse, in der dein Name steht. Spitznamen passen nicht zu einer Bewerbung.", gruppe: "Nimm eine gemeinsame E-Mail-Adresse, wenn ihr eine habt. Eine private Telefonnummer brauchst du hier nicht." };
+  const alle = { betrieb: {}, bewerbung: {}, gruppe: {} }; let art = "betrieb", werte = alle.betrieb;
+  const zeilen = (w) => { const z = FELDER[art].map(([k]) => [k, (w[k] || "").trim()]).filter(([, x]) => x); return z.map(([k, x]) => k === "tel" ? "Telefon: " + x : k === "mail" ? "E-Mail: " + x : x).join("\n"); };
+  const eigene = () => zeilen(werte);
+  function male() { const e = eigene(); $("sig-text").textContent = e || zeilen(Object.fromEntries(FELDER[art].map(([k, , b]) => [k, b]))); $("sig-was").textContent = e ? "Deine Signatur:" : "Beispiel, alle Angaben sind erfunden:"; $("sig-melde").textContent = ""; }
+  function formular() {
+    const f = $("sig-form"); f.innerHTML = ""; $("sig-rat").textContent = RAT[art];
+    FELDER[art].forEach(([k, name, beispiel]) => { const l = document.createElement("label"), s = document.createElement("span"), i = document.createElement("input"); s.textContent = name; i.type = k === "mail" ? "email" : k === "tel" ? "tel" : "text"; i.autocomplete = "off"; i.spellcheck = false; i.placeholder = "z. B. " + beispiel; i.value = werte[k] || ""; i.addEventListener("input", () => { werte[k] = i.value; male(); }); l.append(s, i); f.append(l); });
+    document.querySelectorAll("#sig-wahl button").forEach((b) => { const an = b.dataset.art === art; b.classList.toggle("secondary", !an); b.setAttribute("aria-pressed", String(an)); }); male();
+  }
+  document.querySelectorAll("#sig-wahl button").forEach((b) => b.addEventListener("click", () => { if (b.dataset.art === art) return; const name = werte.name; art = b.dataset.art; werte = alle[art]; werte.name = name; formular(); }));
+  $("sig-form").addEventListener("submit", (e) => e.preventDefault());
+  const sage = (t) => { $("sig-melde").textContent = t; };
+  // Erst prüfen: eigener Name da? E-Mail-Adresse vollständig?
+  const fehlt = () => !(werte.name || "").trim() ? "Trag zuerst deinen Vor- und Nachnamen ein." : (werte.mail || "").trim() && !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(werte.mail.trim()) ? "Die E-Mail-Adresse ist nicht vollständig. Sieh noch einmal nach." : "";
+  $("sig-kopie").addEventListener("click", async () => {
+    const f = fehlt(); if (f) return sage(f);
+    try { await navigator.clipboard.writeText(eigene()); sage("✔ Kopiert. Jetzt kannst du die Signatur einfügen."); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("sig-text")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); sage("Die Signatur ist markiert. Drück Strg + C, oder tippe am Handy lange darauf und wähle „Kopieren“."); }
+  });
+  $("sig-datei").addEventListener("click", () => {
+    const f = fehlt(); if (f) return sage(f);
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([eigene().replace(/\n/g, "\r\n") + "\r\n"], { type: "text/plain;charset=utf-8" })); a.download = "meine-signatur.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); sage("✔ Gespeichert als meine-signatur.txt.");
+  });
+  formular();
+});
+</script>
+
+  <p><a href="index.html">← Übersicht E-Mail</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

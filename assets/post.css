@@ -59,6 +59,7 @@
 /* Büroprofi (Modul 5) */
 .post-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; } .post-kopf .btn[hidden] { display: none; }
 .post-sig { margin: 0 0 12px; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 8px; } .post-sig small { color: var(--muted); } .post-einst .btn-row { margin: 0 0 18px; }
+.sig-form label { grid-template-columns: 190px minmax(0, 1fr); } @media (max-width: 560px) { .sig-form label { grid-template-columns: minmax(0, 1fr); gap: 3px; } }
 .post-form .post-haken label { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; cursor: pointer; } .post-form .post-haken input { width: 22px; height: 22px; flex: none; } .post-form .post-haken label span { font-weight: 400; font-size: 16px; }
 .post-kopfzeilen { margin: 0 0 10px; padding: 10px 12px; max-height: 340px; overflow: auto; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .post-kopfzeilen mark { background: none; color: inherit; } .post-kopfzeilen.markiert mark { background: var(--hint-bg); color: var(--hint-fg); font-weight: 700; } .post-kopfzeilen.markiert span { opacity: .55; }
