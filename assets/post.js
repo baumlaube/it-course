@@ -4,8 +4,8 @@
      domain: "wikpost.example", postfaecher: ["Robin Sommer", …],
      leute: { noah: { name: "Noah Winter", adresse: "noah.winter@…" }, … },
      cc: false, anhaenge: null | [{ name: "plakat.pdf", kb: 240 }, …],          // spätere Module: CC/BCC und Anhänge einschalten
-     auftraege: [{ titel, tun: "ein Satz", erklaert: "HTML", stern: false,
-                   post: (z) => [{ von: "mira", betreff, text }],                 // kommt zu Beginn; z = Zustand { ich, vor, gemerkt }
+     auftraege: [{ titel, tun: "ein Satz", erklaert: "HTML", stern: false, kennt: ["mira"],   // kennt: schon bekannte Adressen zum Antippen
+                   post: (z) => [{ von: "mira", betreff, text, an?, cc? }],       // kommt zu Beginn; z = Zustand { ich, vor, gemerkt }
                    regeln: [{ ok: (m, z) => bool, von: "mira", betreff?, antwort: "Text" | (m, z) => "Text", tipp: "…" }],
                    gut: (m, z) => [{ von, betreff?, text }], beispiel: { an, betreff, text } }],
      onDone,
@@ -78,7 +78,7 @@
     /* ---------- Aufträge ---------- */
     function auftrag(i) {
       uhr.forEach(clearTimeout); uhr = []; nr = i; fehl = {}; versuche = 0; geloest = false;
-      const a = auftraege()[i]; zeigeAuftrag();
+      const a = auftraege()[i]; ((a && a.kennt) || []).forEach((k) => bekannt.add(k)); zeigeAuftrag();
       const p = (a && a.post ? a.post(z) : []); if (p.length) spaeter(p, i ? 900 : 300); zeichne();
     }
     function zeigeAuftrag(tipp) {
@@ -109,7 +109,7 @@
       mails.forEach((m, k) => uhr.push(setTimeout(() => {
         if (n !== nr || mo !== modul) return;
         const wer = z.leute[m.von] || { name: "Postdienst", adresse: "postdienst@" + o.domain };
-        ordner.ein.unshift({ id: ++lfd, name: wer.name, adresse: wer.adresse, an: [z.ich.adresse], cc: m.cc || [], betreff: m.betreff, text: m.text, anhang: m.anhang || [], zeit: zeit(), neu: true, wer: m.von, verlauf: m.verlauf });
+        ordner.ein.unshift({ id: ++lfd, name: wer.name, adresse: wer.adresse, an: m.an || [z.ich.adresse], cc: m.cc || [], betreff: m.betreff, text: m.text, anhang: m.anhang || [], zeit: zeit(), neu: true, wer: m.von, verlauf: m.verlauf });
         if (m.von) bekannt.add(m.von);
         melde.textContent = `✉ ${T("Neue E-Mail von")} ${wer.name}: ${m.betreff}`; melde.classList.add("da"); zeichne();
       }, ms + k * 1200)));
