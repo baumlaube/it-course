@@ -20,6 +20,7 @@
        · link: { text, ziel } · anhang: [{ name, kb, zeigt }] · oeffnen: true = muss geöffnet werden.
      Auftrag ohne regeln: gelöst, wenn alles Falsche gemeldet und alles Nötige geöffnet ist · auf: (wer, m, z) => ({ text, fehler?, tipp? }) antwortet auf Mails
        · wahl: { frage, antworten: [{ text, richtig?, folge }] } · danach: "HTML nach dem Lösen".
+   An wen geht das? (Modul 3): { …, cc: true, dateien: [{ name, kb }, …] } am Modul schaltet CC/BCC mit „Wer sieht was?“ und eigene Dateien zum Anhängen ein.
    Post.regel: fertige Prüfungen für Anrede, Gruß, Betreff. Tolerant: lieber eine schwache Mail durchlassen als eine gute abweisen.
    Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function () {
@@ -50,12 +51,13 @@
 
   function start(box, o) {
     const K = o.klasse; let module = o.module || [{ auftraege: o.auftraege }], modul = module[0]; const farben = new Map();
+    const mitCC = () => !!(o.cc || (modul && modul.cc)), dateien = () => (modul && modul.dateien) || o.anhaenge;
     const auftraege = () => (modul ? modul.auftraege : []), farbe = () => { if (!farben.has(modul)) farben.set(modul, auftraege().map(() => "")); return farben.get(modul); };
     box.classList.add("post", "schrittweise");
     const ordner = { ein: [], aus: [], entwurf: [], spam: [], muell: [] };
     const NAMEN = { ein: "Posteingang", aus: "Gesendet", entwurf: "Entwürfe", spam: "Spam", muell: "Papierkorb" };
     const z = { ich: null, leute: o.leute, gemerkt: {}, vor: null };
-    let nr = -1, offen = "ein", mail = null, lfd = 0, gelesen = null, fehl = {}, versuche = 0, uhr = [], schreiben = null, geloest = false, getan = new Set(), gewaehlt = new Map(), gesehen = false;
+    let nr = -1, offen = "ein", mail = null, lfd = 0, gelesen = null, fehl = {}, versuche = 0, uhr = [], schreiben = null, geloest = false, getan = new Set(), gewaehlt = new Map(), gesehen = false, letzte = null;
     const bekannt = new Set();
     let leiste, seiten, liste, lese, melde, huelle;
 
@@ -84,7 +86,7 @@
 
     /* ---------- Aufträge ---------- */
     function auftrag(i) {
-      uhr.forEach(clearTimeout); uhr = []; nr = i; fehl = {}; versuche = 0; geloest = false; getan = new Set(); gewaehlt = new Map(); gesehen = false;
+      uhr.forEach(clearTimeout); uhr = []; nr = i; fehl = {}; versuche = 0; geloest = false; getan = new Set(); gewaehlt = new Map(); gesehen = false; letzte = null;
       const a = auftraege()[i]; ((a && a.kennt) || []).forEach((k) => bekannt.add(k)); zeigeAuftrag();
       const p = (a && a.post ? a.post(z) : []); if (p.length) spaeter(p, i ? 900 : 300); zeichne();
     }
@@ -104,6 +106,7 @@
         if (gesehen) a.wahl.antworten.forEach((x) => { const b = knopf(x.text, () => { gewaehlt.set(x, true); if (x.richtig) geschafft(!versuche); else { versuche++; zeigeAuftrag(); } }, true); b.disabled = gewaehlt.has(x); w.append(b); if (gewaehlt.has(x)) w.append(el("p", "post-tipp", x.folge)); });
         leiste.append(w);
       }
+      if (letzte) leiste.append(sicht(letzte));
       if (tipp) { const p = el("p", "post-tipp"); p.textContent = "💡 " + T(tipp); leiste.append(p); }
       if (geloest) {
         const f = el("p", "post-ok", a.gut ? "✔ Geschafft! Lies noch die Antwort im Posteingang." : "✔ Geschafft!"), r = el("div", "btn-row");
@@ -115,13 +118,21 @@
     }
     function sichernKnopf() { if (ordner.aus.length) { const s = el("p", "post-klein"); s.append(knopf("Meine gesendeten Mails als Datei speichern", sichern, true)); leiste.append(s); } }
     const zitat = (m) => `${T("Von")}: ${m.name} <${m.adresse}>\n${T("Betreff")}: ${m.betreff}\n\n${m.text}${m.verlauf ? "\n\n" + m.verlauf : ""}`;
+    // Wer sieht welche Adressen? An und CC sehen alle, BCC niemand außer der Person selbst.
+    function sicht(m) {
+      const name = (a) => { const l = Object.values(z.leute).find((x) => x.adresse === a) || (K ? K.liste().find((x) => x.adresse === a) : null); return a === z.ich.adresse ? z.ich.name : l ? l.name : a; }, reihe = (l) => l.map(name).join(" · ") || "–";
+      const d = el("details", "post-sicht"), t = el("table"), zeile = (art, ...x) => { const r = el("tr"); x.forEach((y) => { const c = el(art); c.textContent = y; r.append(c); }); t.append(r); };
+      d.append(el("summary", "", "👁 Wer sieht was in deiner letzten Mail?")); zeile("th", T("Diese Person"), T("sieht bei An"), T("sieht bei CC"), T("sieht bei BCC"));
+      [...new Set(m.alle)].forEach((a) => zeile("td", name(a), reihe(m.an), reihe(m.cc), m.bcc.includes(a) ? T("nur sich selbst") : m.bcc.length ? T("nichts") : "–"));
+      const w = el("div", "post-tabelle"); w.append(t); d.append(w); d.open = true; return d;
+    }
     const darfWeg = () => { if (schreiben) entwurfSichern(); return true; };
 
     function spaeter(mails, ms) {
       const n = nr, mo = modul;
       mails.forEach((m, k) => uhr.push(setTimeout(() => {
         if (n !== nr || mo !== modul) return;
-        const wer = z.leute[m.von] || { name: "Postdienst", adresse: "postdienst@" + o.domain };
+        const wer = (m.ich && z.ich) || z.leute[m.von] || { name: "Postdienst", adresse: "postdienst@" + o.domain };
         ordner.ein.unshift({ id: ++lfd, name: wer.name, adresse: wer.adresse, an: m.an || [z.ich.adresse], cc: m.cc || [], betreff: m.betreff, text: m.text, anhang: m.anhang || [], zeit: zeit(), neu: true, wer: m.von, verlauf: m.verlauf,
           link: m.link, falsch: m.falsch, echt: m.echt, statt: m.statt, pruef: !!(mo && mo.melden && m.von), ort: [mo, n], k: m.k === undefined ? k : m.k });
         if (m.von && !wer.falsch) bekannt.add(m.von);
@@ -133,8 +144,9 @@
       const a = auftraege()[nr], anKlasse = K ? m.alle.filter(K.kennt) : [];
       if (K) { if (anKlasse.length) K.sende(m); else K.kopie(m); }
       const re = /^(aw|re):/i.test(m.betreff) ? m.betreff : "AW: " + (m.betreff || T("(kein Betreff)"));
-      const alt = zitat(m);
-      const falsch = m.alle.filter((x) => !Object.values(z.leute).some((l) => l.adresse === x) && !anKlasse.includes(x));
+      const alt = zitat(m); letzte = mitCC() && (m.alle.length > 1 || m.bcc.length) ? m : null;
+      if (m.alle.includes(z.ich.adresse) && !K) spaeter([{ von: null, ich: true, an: m.an, cc: m.cc, betreff: m.betreff, text: m.text, anhang: m.anhang, k: -1 }], 900);
+      const falsch = m.alle.filter((x) => x !== z.ich.adresse && !Object.values(z.leute).some((l) => l.adresse === x) && !anKlasse.includes(x));
       if (a && !geloest && !a.auf && anKlasse.length < m.alle.length && !(K && falsch.length)) versuche++;   // Post an die Klasse zählt nicht als Versuch
       if (falsch.length) {
         spaeter([{ von: null, betreff: "Nicht zugestellt: " + (m.betreff || T("(kein Betreff)")), text: `Deine E-Mail konnte nicht zugestellt werden.\n\nDiese Adresse gibt es nicht:\n${falsch.join("\n")}\n\nVergleich die Adresse Zeichen für Zeichen. Öffne dann deine Mail unter „Gesendet“ und wähle „Noch einmal bearbeiten“.` }], 1500);
@@ -148,7 +160,7 @@
       const i = a.regeln.findIndex((r) => !r.ok(m, z));
       if (i >= 0) {
         const r = a.regeln[i]; fehl[i] = (fehl[i] || 0) + 1;
-        const von = r.von || Object.keys(z.leute).find((k) => z.leute[k].adresse === m.alle[0]);
+        const von = r.von || (r.anders && Object.keys(z.leute).find((k) => m.alle.includes(z.leute[k].adresse) && k !== "adler")) || Object.keys(z.leute).find((k) => z.leute[k].adresse === m.alle[0]);
         spaeter([{ von, betreff: r.betreff || re, text: typeof r.antwort === "function" ? r.antwort(m, z) : r.antwort, verlauf: alt }], 1700);
         zeigeAuftrag(fehl[i] > 1 ? r.tipp : ""); return;
       }
@@ -223,7 +235,7 @@
       if (offen === "muell" && m.pruef && m.falsch) r.append(knopf("⚠ Melden", () => melden(m)));
       if (offen === "muell" || offen === "spam") r.append(knopf("Zurückholen", () => { ordner[offen] = ordner[offen].filter((x) => x !== m); ordner[m.wer !== undefined ? "ein" : "aus"].unshift(m); mail = null; zeichne(); }));
       else {
-        if (offen === "ein" && m.wer) { r.append(knopf("↩ Antworten", () => verfassen("antwort", m))); if (o.cc) r.append(knopf("↩↩ Allen antworten", () => verfassen("allen", m), true)); }
+        if (offen === "ein" && m.wer) { r.append(knopf("↩ Antworten", () => verfassen("antwort", m))); if (mitCC()) r.append(knopf("↩↩ Allen antworten", () => verfassen("allen", m), true)); }
         if (offen === "aus") r.append(knopf("✎ Noch einmal bearbeiten", () => verfassen(m.art, m.quelle, m)));
         if (offen === "ein" && m.pruef) r.append(knopf("⚠ Melden", () => melden(m), true));
         r.append(knopf("↪ Weiterleiten", () => verfassen("weiter", m), true), knopf("🗑 Löschen", () => { ordner[offen] = ordner[offen].filter((x) => x !== m); ordner.muell.unshift(m); mail = null; if (m.pruef && m.falsch && jetzt(m)) { melde.textContent = T("Löschen ist nicht falsch. Hier sollst du die Mail aber melden. Sie liegt im Papierkorb, dort kannst du sie noch melden."); melde.classList.remove("da"); } zeichne(); }, true));
@@ -245,17 +257,17 @@
       f.append(zurueck(), el("h4", "", { neu: "Neue E-Mail", antwort: "Antworten", allen: "Allen antworten", weiter: "Weiterleiten" }[art]));
       if (gelesen && gelesen !== quelle && art !== "weiter") { const d = el("details", "post-merk"); d.open = !schmal(); const s = el("summary"); s.textContent = `${T("Zum Nachlesen")}: ${gelesen.name}, „${gelesen.betreff}“`; const q = el("div", "post-text"); q.textContent = gelesen.text; d.append(s, q); f.append(d); }
       const an = feld("An", v.anText, "E-Mail-Adresse"); let ziel = an;
-      if (bekannt.size && art !== "antwort") { const c = el("div", "post-chips"); [...bekannt].forEach((k) => { const l = z.leute[k]; c.append(Object.assign(knopf("+ " + l.name, () => { const da = teile(an.value); if (!da.includes(l.adresse)) an.value = [...da, l.adresse].join(", "); an.focus(); }, true), { title: l.adresse })); }); if (!(auftraege()[nr] || {}).tippen) f.append(c); }
+      if (bekannt.size && art !== "antwort") { const c = el("div", "post-chips"); [...bekannt].forEach((k) => { const l = z.leute[k]; c.append(Object.assign(knopf("+ " + l.name, () => { const f = ziel, da = teile(f.value); if (!da.includes(l.adresse)) f.value = [...da, l.adresse].join(", "); f.focus(); }, true), { title: l.adresse })); }); if (!(auftraege()[nr] || {}).tippen) { if (mitCC()) f.append(el("p", "post-klein", "Tippe zuerst in „An“, „CC“ oder „BCC“, dann auf einen Namen.")); f.append(c); } }
       if (K && art !== "antwort") { const d = el("details", "post-buch"); d.append(el("summary", "", "📒 Adressbuch der Klasse")); const c = el("div", "post-chips"); d.append(el("p", "post-klein", "Tippe zuerst in ein Adressfeld, dann auf einen Namen."), c);
         const fuelle = () => { c.innerHTML = ""; const l = K.liste(); if (!l.length) c.append(el("p", "post-leer", "Noch ist niemand anderes da.")); l.forEach((l) => c.append(knopf("+ " + l.name, () => { const da = teile(ziel.value); if (!da.includes(l.adresse)) ziel.value = [...da, l.adresse].join(", "); }, true))); };
         d.addEventListener("toggle", fuelle); fuelle(); f.append(d); }
-      const cc = o.cc ? feld("CC", v.ccText) : null, bcc = o.cc ? feld("BCC", v.bccText) : null; [an, cc, bcc].forEach((x) => x && x.addEventListener("focus", () => { ziel = x; }));
+      const cc = mitCC() ? feld("CC", v.ccText) : null, bcc = mitCC() ? feld("BCC", v.bccText) : null; [an, cc, bcc].forEach((x) => x && x.addEventListener("focus", () => { ziel = x; }));
       const be = feld("Betreff", v.betreff); be.autocapitalize = "sentences"; be.spellcheck = true;
       const l = el("label"), t = el("textarea"); t.rows = 9; t.value = v.text; l.append(el("span", "", "Text"), t); f.append(l);
       const anhang = [...(v.anhang || [])], ah = el("div", "post-anhang");
-      if (o.anhaenge || anhang.length) {
+      if (dateien() || anhang.length) {
         const male = () => { ah.innerHTML = ""; anhang.forEach((x) => { const s = el("span"); s.textContent = `📎 ${x.name} (${x.kb} KB) `; s.append(knopf("✕", () => { anhang.splice(anhang.indexOf(x), 1); male(); }, true)); ah.append(s); });
-          if (o.anhaenge) { const d = el("details"); d.append(el("summary", "", "📎 Datei anhängen")); o.anhaenge.filter((x) => !anhang.includes(x)).forEach((x) => d.append(knopf(`${x.name} (${x.kb} KB)`, () => { anhang.push(x); male(); }, true))); ah.append(d); } };
+          if (dateien()) { const d = el("details"); d.append(el("summary", "", "📎 Datei anhängen")); dateien().filter((x) => !anhang.includes(x)).forEach((x) => d.append(knopf(`${x.name} (${x.kb} KB)`, () => { anhang.push(x); male(); }, true))); ah.append(d); } };
         male(); f.append(ah);
       }
       if (verlauf) f.append(verlaufKasten(verlauf));
