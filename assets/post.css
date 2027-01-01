@@ -47,3 +47,9 @@
   .post-zurueck { display: inline-block; margin-bottom: 12px; } .post-auftrag { padding: 12px; }
 }
 .post-merk { margin: 0 0 12px; padding: 4px 12px; border-radius: 10px; background: var(--surface-2); font-size: 16px; } .post-merk summary { cursor: pointer; font-weight: 600; padding: 6px 0; } .post-merk .post-text { padding-bottom: 8px; max-height: 260px; overflow: auto; }
+/* Betrug erkennen (Modul 2) */
+.post-frage, .post-wahlfrage { margin: 14px 0; padding: 12px 16px; border: 2px solid var(--tf, var(--accent)); border-radius: 12px; background: var(--surface-2); outline: none; } .post-frage p, .post-wahlfrage p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.post-frage label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; } .post-frage input { width: 22px; height: 22px; flex: none; }
+.post-wahlfrage .btn { display: block; width: 100%; text-align: start; margin: 0 0 8px; } .post-daten .btn { font-size: 14px; padding: 6px 10px; margin-inline-start: 6px; }
+.post-link { display: inline-block; font: inherit; padding: 10px 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; text-align: start; }
+.post-danach { margin: 0 0 10px; }
