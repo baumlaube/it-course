@@ -29,6 +29,11 @@
      Auftrag mit notiz: (z) => Mail: Beim Einschalten der Abwesenheitsnotiz kommt diese Mail, die Notiz geht als m.art "auto" durch die Regeln.
      Mail: wunsch: true = bittet um Lesebestätigung · kopf: [[Zeile, Erklärung?], …] = Kopfzeilen zum Anzeigen · antwortAn: Adresse (Reply-To).
      wahl darf eine Liste sein (Fragen nacheinander). Auftrag mit melden: true, kontakte, zeichen: { kürzel: "Grund" } = Betrug erkennen nur in diesem Auftrag.
+   Eine Woche im Postfach (komplexe Aufgabe): Auftrag = ein Tag mit mehreren Aufgaben zugleich, faelle statt regeln. Fertig erst mit „Feierabend“.
+     { titel, kurz: "Mo", tun, zettel: "HTML, immer offen", erklaert, post: (z) => [{ …, fall: "id" }], danach,
+       faelle: [{ id, was: "erledigt, wenn …", hinweis, passt: (m, z) => bool, regeln, gut, beispiel } | { id, was, hinweis } = gelöst durch Melden der Mail] }
+     Regeln sehen m.bisher (frühere Texte zu diesem Fall: Nachreichen genügt) und m.schon (Empfänger früherer Teilmails). Regel mit teil: true = Mail war gut, es fehlen nur noch andere Empfänger.
+     Am Modul: name statt „Modul 6“, sonst: (wer, m, z) => ({ text, fehler? }) = Antwort auf Mails, die zu keinem Fall gehören.
    Post.regel: fertige Prüfungen für Anrede, Gruß, Betreff. Tolerant: lieber eine schwache Mail durchlassen als eine gute abweisen.
    Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function () {
@@ -66,7 +71,7 @@
     const ordner = { ein: [], aus: [], entwurf: [], spam: [], muell: [] };
     const NAMEN = { ein: "Posteingang", aus: "Gesendet", entwurf: "Entwürfe", spam: "Spam", muell: "Papierkorb" };
     const z = { ich: null, leute: o.leute, gemerkt: {}, vor: null };
-    let nr = -1, offen = "ein", mail = null, lfd = 0, gelesen = null, fehl = {}, versuche = 0, uhr = [], schreiben = null, geloest = false, getan = new Set(), gewaehlt = new Map(), gesehen = false, letzte = null, frage = 0, einst = false;
+    let nr = -1, offen = "ein", mail = null, lfd = 0, gelesen = null, fehl = {}, versuche = 0, uhr = [], schreiben = null, geloest = false, getan = new Set(), gewaehlt = new Map(), gesehen = false, letzte = null, frage = 0, einst = false, faelle = new Map(), abends = 0, beginn = 0;
     const konto = { sig: "", sigE: "", notiz: "", an: false }, buero = () => !!(modul && modul.buero), pruefen = () => !!(modul && (modul.melden || (auftraege()[nr] || {}).melden));
     const voll = (m) => m.text + (m.sig ? "\n\n" + m.sig : "");
     const bekannt = new Set();
@@ -98,35 +103,62 @@
 
     /* ---------- Aufträge ---------- */
     function auftrag(i) {
-      uhr.forEach(clearTimeout); uhr = []; nr = i; fehl = {}; versuche = 0; geloest = false; getan = new Set(); gewaehlt = new Map(); gesehen = false; letzte = null; frage = 0; konto.an = false; einst = false;
+      uhr.forEach(clearTimeout); uhr = []; nr = i; fehl = {}; versuche = 0; geloest = false; getan = new Set(); gewaehlt = new Map(); gesehen = false; letzte = null; frage = 0; faelle = new Map(); abends = 0; beginn = Date.now(); konto.an = false; einst = false;
       const a = auftraege()[i]; ((a && a.kennt) || []).forEach((k) => bekannt.add(k)); zeigeAuftrag();
       const p = (a && a.post ? a.post(z) : []); if (p.length) spaeter(p, i ? 900 : 300); zeichne();
     }
     function zeigeAuftrag(tipp) {
       const a = auftraege()[nr]; leiste.innerHTML = "";
       if (K) K.stand({ modul: modul ? modul.nr : 0, nr, titel: a ? a.titel : "", farben: [...farbe()], versuche, geloest });
-      if (module.length > 1) { const w = el("div", "post-module"); module.forEach((x) => { const b = knopf(`${T("Modul")} ${x.nr}: ${T(x.titel)}`, () => { if (x !== modul && darfWeg()) { modul = x; auftrag(0); } }, x !== modul); if (x === modul) b.setAttribute("aria-current", "true"); w.append(b); }); leiste.append(w); }
+      if (module.length > 1) { const w = el("div", "post-module"); module.forEach((x) => { const b = knopf(`${x.name ? T(x.name) : T("Modul") + " " + x.nr}: ${T(x.titel)}`, () => { if (x !== modul && darfWeg()) { modul = x; auftrag(0); } }, x !== modul); if (x === modul) b.setAttribute("aria-current", "true"); w.append(b); }); leiste.append(w); }
       if (!a) { leiste.append(el("h3", "", "Klassenpost"), el("p", "post-tun", "Schreib den anderen Postfächern. Tippe dazu auf „Neue E-Mail“ und öffne das Adressbuch.")); sichernKnopf(); return; }
-      const n = el("ol", "post-nummern"); auftraege().forEach((x, i) => { const li = el("li"), b = el("button", farbe()[i] + (i === nr ? " jetzt" : ""), x.stern ? "★" : String(i + 1)); b.type = "button";
+      const n = el("ol", "post-nummern"); auftraege().forEach((x, i) => { const li = el("li"), b = el("button", farbe()[i] + (i === nr ? " jetzt" : ""), x.stern ? "★" : x.kurz || String(i + 1)); b.type = "button";
         b.setAttribute("aria-label", `${T("Auftrag")} ${i + 1}: ${T(x.titel)}${farbe()[i] ? ", " + T("gelöst") : ""}`); if (i === nr) b.setAttribute("aria-current", "step"); b.addEventListener("click", () => { if (i !== nr && darfWeg()) auftrag(i); }); li.append(b); n.append(li); });
       const h = el("h3", "", a.titel); leiste.append(n, h);
       const t = el("p", "post-tun"); t.innerHTML = T(a.tun); leiste.append(t);
-      if (a.erklaert) { const d = el("details", "post-erklaert"); d.open = !versuche && !geloest; d.append(el("summary", "", "Kurz erklärt")); const c = el("div"); c.innerHTML = T(a.erklaert); d.append(c); leiste.append(d); }
+      if (a.zettel) { const d = el("div", "post-zettel"); d.innerHTML = T(a.zettel); leiste.append(d); }
+      if (a.erklaert) { const d = el("details", "post-erklaert"); d.open = !versuche && !geloest && !a.faelle; d.append(el("summary", "", a.faelle ? "Hilfe für heute" : "Kurz erklärt")); const c = el("div"); c.innerHTML = T(a.erklaert); d.append(c); leiste.append(d); }
       if (modul.kontakte || a.kontakte) { const d = el("details", "post-erklaert"), u = el("ul"); d.append(el("summary", "", "📒 Deine Kontakte: Diese Adressen sind echt")); (a.kontakte || modul.kontakte).forEach((k) => { const li = el("li"); li.textContent = `${z.leute[k].name}: ${z.leute[k].adresse}`; u.append(li); }); d.append(u); leiste.append(d); }
       if (a.wahl && !geloest) {
         const fragen = [].concat(a.wahl), f = fragen[Math.min(frage, fragen.length - 1)], w = el("div", "post-wahlfrage"); w.append(el("p", "", gesehen ? (fragen.length > 1 ? `${T("Frage")} ${frage + 1} ${T("von")} ${fragen.length}: ` : "") + T(f.frage) : T(a.erst || "Öffne zuerst die Mail. Danach kannst du hier antworten.")));
         if (gesehen) f.antworten.forEach((x) => { const b = knopf(x.text, () => { gewaehlt.set(x, true); if (x.richtig) { if (frage < fragen.length - 1) { frage++; zeigeAuftrag(); } else geschafft(!versuche); } else { versuche++; zeigeAuftrag(); } }, true); b.disabled = gewaehlt.has(x); w.append(b); if (gewaehlt.has(x)) w.append(el("p", "post-tipp", x.folge)); });
         leiste.append(w);
       }
+      if (a.faelle) { const da = a.faelle.filter((f) => fall(f.id).fertig); if (da.length) { const u = el("ul", "post-erledigt"); da.forEach((f) => u.append(el("li", "", "✔ " + T(f.was)))); leiste.append(u); } }
       if (letzte) leiste.append(sicht(letzte));
       if (tipp) { const p = el("p", "post-tipp"); p.textContent = "💡 " + T(tipp); leiste.append(p); }
       if (geloest) {
-        const f = el("p", "post-ok", a.gut ? "✔ Geschafft! Lies noch die Antwort im Posteingang." : "✔ Geschafft!"), r = el("div", "btn-row");
-        if (auftraege()[nr + 1]) r.append(knopf(auftraege()[nr + 1].stern ? "★ Freiwilliger Auftrag" : "Nächster Auftrag →", () => { if (darfWeg()) auftrag(nr + 1); }));
+        const f = el("p", "post-ok", a.gut ? "✔ Geschafft! Lies noch die Antwort im Posteingang." : a.faelle ? "✔ Feierabend! Für heute ist alles erledigt." : "✔ Geschafft!"), r = el("div", "btn-row");
+        if (auftraege()[nr + 1]) r.append(knopf(auftraege()[nr + 1].stern ? "★ Freiwilliger Auftrag" : a.faelle ? "Nächster Tag →" : "Nächster Auftrag →", () => { if (darfWeg()) auftrag(nr + 1); }));
         leiste.append(f); if (a.danach) { const d = el("div", "post-danach"); d.innerHTML = T(a.danach); leiste.append(d); } leiste.append(r);
       }
-      if (a.beispiel && (geloest || versuche >= 3)) { const d = el("details", "post-beispiel"); d.append(el("summary", "", "So könnte die Mail aussehen")); const q = el("blockquote", "post-text"); const b = typeof a.beispiel === "function" ? a.beispiel(z) : a.beispiel; q.textContent = `${T("An")}: ${b.an}\n${T("Betreff")}: ${b.betreff}\n\n${b.text}`; d.append(q); leiste.append(d); }
+      if (a.faelle) {
+        if (!geloest) { const r = el("div", "btn-row"); r.append(knopf("🏠 Feierabend: Für heute ist alles erledigt", feierabend)); leiste.append(r); }
+        a.faelle.filter((f) => f.beispiel && (geloest || fall(f.id).versuche >= 3)).forEach((f) => beispielKasten(f.beispiel, `${T("Beispiel")}: ${T(f.was)}`));
+      }
+      if (a.beispiel && (geloest || versuche >= 3)) beispielKasten(a.beispiel, "So könnte die Mail aussehen");
       sichernKnopf();
+    }
+    function beispielKasten(x, titel) { const d = el("details", "post-beispiel"), s = el("summary"), q = el("blockquote", "post-text"), b = typeof x === "function" ? x(z) : x; s.textContent = T(titel); q.textContent = `${T("An")}: ${b.an}\n${T("Betreff")}: ${b.betreff}\n\n${b.text}`; d.append(s, q); leiste.append(d); }
+
+    /* ---------- Ein Tag mit mehreren Aufgaben ---------- */
+    function fall(id) { if (!faelle.has(id)) faelle.set(id, { fertig: false, versuche: 0, fehl: {}, bisher: "", schon: [] }); return faelle.get(id); }
+    function feierabend() {
+      const a = auftraege()[nr], offene = a.faelle.filter((f) => !fall(f.id).fertig); if (schreiben) { entwurfSichern(); zeichne(); }
+      if (Date.now() - beginn < 1400 + 1200 * a.post(z).length) { zeigeAuftrag("Warte kurz, es kommt gerade noch Post."); return; }
+      if (!offene.length) { geschafft(!versuche); return; }
+      versuche++; abends++; const n = offene.length === 1 ? T("Eine Aufgabe ist noch offen.") : `${offene.length} ${T("Aufgaben sind noch offen.")}`;
+      zeigeAuftrag(abends < 2 ? `${n} ${T("Lies die Mails von heute noch einmal: Wer wartet auf etwas?")}` : `${n} ${offene.map((f) => T(f.hinweis)).join(" ")}`);
+    }
+    function tagesmail(a, m, re, alt) {
+      const passend = a.faelle.filter((f) => f.regeln && f.passt(m, z)), q = m.quelle && m.quelle.fall, f = passend.find((x) => x.id === q) || passend.find((x) => !fall(x.id).fertig) || passend[0] || a.faelle.find((x) => x.id === q && x.regeln);
+      const wer = Object.keys(z.leute).find((w) => m.alle.includes(z.leute[w].adresse));
+      if (!f) { const r = wer && modul.sonst && modul.sonst(wer, m, z); if (r) { if (r.fehler) versuche++; spaeter([{ von: wer, betreff: re, verlauf: alt, k: -1, text: r.text }], 1700); } zeigeAuftrag(); return; }
+      const s = fall(f.id); if (s.fertig) { zeigeAuftrag(); return; }
+      const x = { ...m, bisher: s.bisher, schon: s.schon }, r = f.regeln.find((y) => !y.ok(x, z)); s.bisher += `\n${m.betreff}\n${m.text}${m.art === "weiter" ? "\n" + m.verlauf : ""}`;
+      if (!r) { s.fertig = true; spaeter(f.gut(x, z).map((g) => (g.betreff ? { k: -1, fall: f.id, ...g } : { k: -1, fall: f.id, betreff: re, verlauf: alt, ...g })), 1700); zeigeAuftrag(); return; }
+      const i = f.regeln.indexOf(r); s.fehl[i] = (s.fehl[i] || 0) + 1; if (r.teil) s.schon.push(...m.alle); if (!r.frei && !r.teil) { s.versuche++; versuche++; }
+      spaeter([{ von: typeof r.von === "function" ? r.von(x, z) : r.von || wer, k: -1, fall: f.id, betreff: r.betreff || re, text: r.antwort(x, z), verlauf: r.betreff ? undefined : alt }], 1700); zeigeAuftrag(s.fehl[i] > 1 ? r.tipp : "");
     }
     function sichernKnopf() { if (ordner.aus.length) { const s = el("p", "post-klein"); s.append(knopf("Meine gesendeten Mails als Datei speichern", sichern, true)); leiste.append(s); } }
     const zitat = (m) => `${T("Von")}: ${m.name} <${m.adresse}>\n${T("Betreff")}: ${m.betreff}\n\n${voll(m)}${m.verlauf ? "\n\n" + m.verlauf : ""}`;
@@ -146,7 +178,7 @@
         if (n !== nr || mo !== modul) return;
         const wer = (m.ich && z.ich) || (m.server && { name: "Mailer-Daemon", adresse: "mailer-daemon@" + o.domain }) || z.leute[m.von] || { name: "Postdienst", adresse: "postdienst@" + o.domain };
         ordner.ein.unshift({ id: ++lfd, name: wer.name, adresse: wer.adresse, an: m.an || [z.ich.adresse], cc: m.cc || [], betreff: m.betreff, text: m.text, anhang: m.anhang || [], zeit: zeit(), neu: true, wer: m.von, verlauf: m.verlauf,
-          link: m.link, falsch: m.falsch, echt: m.echt, statt: m.statt, wunsch: m.wunsch, kopf: m.kopf, antwortAn: m.antwortAn, pruef: pruefen() && !!m.von, ort: [mo, n], k: m.k === undefined ? k : m.k });
+          link: m.link, falsch: m.falsch, echt: m.echt, statt: m.statt, fall: m.fall, wunsch: m.wunsch, kopf: m.kopf, antwortAn: m.antwortAn, pruef: pruefen() && !!m.von, ort: [mo, n], k: m.k === undefined ? k : m.k });
         if (m.von && !wer.falsch) bekannt.add(m.von);
         melde.textContent = `✉ ${T("Neue E-Mail von")} ${wer.name}: ${m.betreff}`; melde.classList.add("da"); zeichne();
       }, ms + k * 1200)));
@@ -167,7 +199,7 @@
         spaeter([serverpost(p.an, p.grund, p.code)], 1500); m = { ...m }; ["an", "cc", "bcc", "alle"].forEach((k) => { m[k] = m[k].filter((x) => !p.an.includes(x)); });
         if (!p.weiter || !m.alle.length) { zeigeAuftrag(fehl.p > 1 ? p.tipp : ""); return; }
       }
-      if (a && !geloest && !a.auf && anKlasse.length < m.alle.length && !(K && falsch.length)) versuche++;   // Post an die Klasse zählt nicht als Versuch
+      if (a && !geloest && !a.auf && !a.faelle && anKlasse.length < m.alle.length && !(K && falsch.length)) versuche++;   // Post an die Klasse zählt nicht als Versuch
       if (falsch.length) {
         if (modul && modul.server) { const domain = falsch[0].split("@")[1], da = Object.values(z.leute).some((l) => l.adresse.endsWith("@" + domain));
           spaeter([serverpost(falsch, da ? "Den Namen vor dem @ gibt es dort nicht." : "Der Teil nach dem @ wurde nicht gefunden.", da ? "User unknown (Fehler 5.1.1)" : "Host not found (Fehler 5.1.2)")], 1500); zeigeAuftrag(); return; }
@@ -177,6 +209,7 @@
       if (m.zustell) spaeter([{ von: null, server: true, k: -1, betreff: "Zugestellt: " + m.betreff, text: `Das ist eine automatische Nachricht vom Mailserver.\n\nDeine E-Mail ist im Postfach angekommen:\n${m.alle.join("\n")}\n\nOb sie dort im Spam liegt oder ob jemand sie gelesen hat, wissen wir nicht.` }], 800);
       if (m.lesen) { const k = Object.keys(z.leute).find((w) => m.alle.includes(z.leute[w].adresse)); if (k) spaeter([{ von: k, k: -1, betreff: "Gelesen: " + m.betreff, text: `Automatische Lesebestätigung\n\nDeine E-Mail wurde geöffnet.\nVon: ${z.leute[k].name}\nBetreff: ${m.betreff}` }], 1250); }
       if (!a || geloest || anKlasse.length === m.alle.length) { zeigeAuftrag(); return; }
+      if (a.faelle) { tagesmail(a, m, re, alt); return; }
       if (!a.regeln) {                                                                  // Betrugsmails: Die Gegenseite antwortet, gelöst wird durch Melden
         const k = Object.keys(z.leute).find((w) => m.alle.includes(z.leute[w].adresse)), r = k && a.auf && a.auf(k, m, z); if (r) { if (r.fehler) versuche++; spaeter([{ von: k, betreff: re, verlauf: alt, k: -1, ...r }], 1700); }
         zeigeAuftrag(r && r.tipp); return;
@@ -199,7 +232,7 @@
     const jetzt = (m) => !geloest && m.ort && m.ort[0] === modul && m.ort[1] === nr;      // gehört die Mail zum laufenden Auftrag?
     function fehler(m) { if (jetzt(m)) { versuche++; zeigeAuftrag(); } }
     function erledigt(m, was) {
-      if (!jetzt(m)) return; getan.add(was + m.k); const a = auftraege()[nr]; if (a.regeln || a.wahl) return;
+      if (!jetzt(m)) return; getan.add(was + m.k); const a = auftraege()[nr]; if (a.faelle) { if (m.fall && was === "falsch") fall(m.fall).fertig = true; zeigeAuftrag(); return; } if (a.regeln || a.wahl) return;
       if (a.post(z).every((x, k) => (!x.falsch || getan.has("falsch" + k)) && (!x.oeffnen || getan.has("auf" + k)))) geschafft(!versuche);
     }
     function kasten(...kinder) { const alt = lese.querySelector(".post-frage"); if (alt) alt.remove(); const k = el("div", "post-frage"); k.tabIndex = -1; k.append(...kinder); lese.querySelector(".btn-row").before(k); k.focus({ preventScroll: true }); k.scrollIntoView({ block: "nearest" }); return k; }
@@ -217,7 +250,7 @@
         const mehr = m.falsch.ja.filter((k) => !x.includes(k)).map((k) => T(zeichen[k]));
         ["ein", "muell"].forEach((k) => { ordner[k] = ordner[k].filter((y) => y !== m); }); ordner.spam.unshift(m); mail = null; if (gelesen === m) gelesen = null;
         melde.textContent = `✔ ${T("Gemeldet. Die Mail liegt jetzt im Ordner „Spam“.")}${mehr.length ? ` ${T("Dazu kommt noch:")} ${mehr.join(" ")}` : ""}`; melde.classList.remove("da"); erledigt(m, "falsch");
-        if (jetzt(m) && !auftraege()[nr].wahl && !auftraege()[nr].regeln) melde.textContent += " " + T(auftraege()[nr].post(z).some((y, k) => y.falsch && !getan.has("falsch" + k)) ? "Im Posteingang liegt noch eine falsche Mail." : "Jetzt fehlt noch der Anhang, der sicher ist. Öffne ihn.");
+        if (jetzt(m) && !auftraege()[nr].wahl && !auftraege()[nr].regeln && !auftraege()[nr].faelle) melde.textContent += " " + T(auftraege()[nr].post(z).some((y, k) => y.falsch && !getan.has("falsch" + k)) ? "Im Posteingang liegt noch eine falsche Mail." : "Jetzt fehlt noch der Anhang, der sicher ist. Öffne ihn.");
         zeichne(); box.scrollIntoView({ block: "start" });
       }), zu("Abbrechen"));
       const h = el("p"); h.append(el("b", "", "Was ist an dieser Mail verdächtig?")); kasten(h, el("p", "post-klein", "Kreuze alles an, was du siehst."), ...wahl, mel, r);

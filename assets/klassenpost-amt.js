@@ -26,7 +26,7 @@
       const f = el("fieldset", "kp-schalter"); f.append(el("legend", "", "Module"));
       const alle = {};
       const haken = (text, an, aus, tun, name) => { const l = el("label"), i = el("input"); i.type = "checkbox"; i.checked = an; i.disabled = aus; i.addEventListener("change", () => tun(i.checked)); l.append(i, el("span", "", text)); if (name) alle[name] = i; return l; };
-      o.module.forEach((m) => f.append(haken(`Modul ${m.nr}: ${m.titel}${m.fertig ? "" : " (noch nicht fertig)"}`, ein.module.includes(m.nr), !m.fertig, (an) => {
+      o.module.forEach((m) => f.append(haken(`${m.name || "Modul " + m.nr}: ${m.titel}${m.fertig ? "" : " (noch nicht fertig)"}`, ein.module.includes(m.nr), !m.fertig, (an) => {
         ein.module = o.module.filter((x) => (x.nr === m.nr ? an : ein.module.includes(x.nr))).map((x) => x.nr);
         if (an) (m.kann || []).forEach((k) => { ein[k] = true; alle[k].checked = true; });
         tu(); })));
@@ -153,7 +153,7 @@
       kacheln.innerHTML = ""; if (!alle.length) kacheln.append(el("p", "note", "Noch ist niemand da. Zeigen Sie der Klasse den Code."));
       alle.forEach((f) => {
         const k = el("div", "kp-kachel" + (gewaehlt === f.adresse ? " an" : "") + (hilfe(f) ? " hilfe" : "") + (da(f) ? "" : " fort")), b = el("button"); b.type = "button"; b.dataset.id = "f" + f.adresse; b.setAttribute("aria-pressed", String(gewaehlt === f.adresse));
-        b.append(el("b", "", f.name)); const s = f.stand, a = el("span", "kp-ampel"); if (s && s.modul) { a.append(el("small", "", `M${s.modul}`)); s.farben.forEach((x, i) => { const p = el("i", x + (i === s.nr ? " jetzt" : ""), String(i + 1)); a.append(p); }); a.setAttribute("aria-label", `Modul ${s.modul}, Auftrag ${s.nr + 1}, gelöst: ${s.farben.filter(Boolean).length} von ${s.farben.length}`); } b.append(a);
+        b.append(el("b", "", f.name)); const s = f.stand, a = el("span", "kp-ampel"); if (s && s.modul) { a.append(el("small", "", s.modul === 6 ? "KA" : `M${s.modul}`)); s.farben.forEach((x, i) => { const p = el("i", x + (i === s.nr ? " jetzt" : ""), String(i + 1)); a.append(p); }); a.setAttribute("aria-label", `${s.modul === 6 ? "Komplexe Aufgabe" : "Modul " + s.modul}, Auftrag ${s.nr + 1}, gelöst: ${s.farben.filter(Boolean).length} von ${s.farben.length}`); } b.append(a);
         b.append(el("small", "", !da(f) ? "nicht verbunden" : hilfe(f) ? `braucht Hilfe: ${s.versuche} Versuche` : ((n) => `${n} ${n === 1 ? "Mail" : "Mails"} geschrieben`)(mails.filter((m) => m.von.adresse === f.adresse).length)));
         b.addEventListener("click", () => { gewaehlt = gewaehlt === f.adresse ? null : f.adresse; zeichne(); }); k.append(b);
         if (f.will) { const w = el("div", "btn-row"); w.append(el("small", "", "möchte wieder hinein"), knopf("Einlassen", () => { einlassen(f, f.will); male(); }), knopf("Nein", () => { an(f.will, { art: "besetzt", liste: freie(), belegt: belegte() }); f.will = null; male(); }, true)); k.append(w); }
