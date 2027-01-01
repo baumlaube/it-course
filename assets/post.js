@@ -21,6 +21,9 @@
      Auftrag ohne regeln: gelöst, wenn alles Falsche gemeldet und alles Nötige geöffnet ist · auf: (wer, m, z) => ({ text, fehler?, tipp? }) antwortet auf Mails
        · wahl: { frage, antworten: [{ text, richtig?, folge }] } · danach: "HTML nach dem Lösen".
    An wen geht das? (Modul 3): { …, cc: true, dateien: [{ name, kb }, …] } am Modul schaltet CC/BCC mit „Wer sieht was?“ und eigene Dateien zum Anhängen ein.
+   Mailen im Betrieb (Modul 4): { …, server: true } am Modul = Fehlermeldungen wie in echt, vom „Mailer-Daemon“.
+     Auftrag: panne: (m, z) => null | { an: [adresse], grund, code, tipp, weiter? } = geplante Fehlermeldung, die erste zählt nicht als Fehlversuch; weiter: andere Empfänger bekommen die Mail trotzdem.
+     Regel mit frei: true = nützliche Rückfrage, zählt nicht als Fehlversuch. Datei mit klein: { name, kb } lässt sich beim Anhängen verkleinern.
    Post.regel: fertige Prüfungen für Anrede, Gruß, Betreff. Tolerant: lieber eine schwache Mail durchlassen als eine gute abweisen.
    Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function () {
@@ -30,6 +33,7 @@
   const knopf = (text, tu, zweit) => { const b = el("button", "btn" + (zweit ? " secondary" : ""), text); b.type = "button"; b.addEventListener("click", tu); return b; };
   const zeit = () => new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
   const adr = (name, domain) => name.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/\s+/g, ".") + "@" + domain;
+  const gross = (kb) => kb < 1000 ? kb + " KB" : (kb / 1000).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " MB";
   const schmal = () => window.matchMedia("(max-width: 760px)").matches;
   const zeilen = (t) => t.split("\n").map((z) => z.trim()).filter(Boolean);
   const LEER = /^(hallo|hi|hey|wichtig|sehr wichtig|dringend|frage|eine frage|mail|e-?mail|nachricht|info|betreff|test|bitte lesen|lies das|antwort|ohne betreff|kein betreff|moin|servus|an \S+|für \S+)$/i;
@@ -132,7 +136,7 @@
       const n = nr, mo = modul;
       mails.forEach((m, k) => uhr.push(setTimeout(() => {
         if (n !== nr || mo !== modul) return;
-        const wer = (m.ich && z.ich) || z.leute[m.von] || { name: "Postdienst", adresse: "postdienst@" + o.domain };
+        const wer = (m.ich && z.ich) || (m.server && { name: "Mailer-Daemon", adresse: "mailer-daemon@" + o.domain }) || z.leute[m.von] || { name: "Postdienst", adresse: "postdienst@" + o.domain };
         ordner.ein.unshift({ id: ++lfd, name: wer.name, adresse: wer.adresse, an: m.an || [z.ich.adresse], cc: m.cc || [], betreff: m.betreff, text: m.text, anhang: m.anhang || [], zeit: zeit(), neu: true, wer: m.von, verlauf: m.verlauf,
           link: m.link, falsch: m.falsch, echt: m.echt, statt: m.statt, pruef: !!(mo && mo.melden && m.von), ort: [mo, n], k: m.k === undefined ? k : m.k });
         if (m.von && !wer.falsch) bekannt.add(m.von);
@@ -147,8 +151,18 @@
       const alt = zitat(m); letzte = mitCC() && (m.alle.length > 1 || m.bcc.length) ? m : null;
       if (m.alle.includes(z.ich.adresse) && !K) spaeter([{ von: null, ich: true, an: m.an, cc: m.cc, betreff: m.betreff, text: m.text, anhang: m.anhang, k: -1 }], 900);
       const falsch = m.alle.filter((x) => x !== z.ich.adresse && !Object.values(z.leute).some((l) => l.adresse === x) && !anKlasse.includes(x));
+      const serverpost = (adressen, grund, code) => ({ von: null, server: true, betreff: "Nicht zugestellt: " + (m.betreff || T("(kein Betreff)")), verlauf: alt,
+        text: `Das ist eine automatische Nachricht vom Mailserver.\n\nDeine E-Mail konnte nicht zugestellt werden.\n\nEmpfänger:\n${adressen.join("\n")}\n\nGrund:\n${grund}\n${code}` });
+      const p = a && !geloest && a.panne && a.panne(m, z);
+      if (p) {
+        fehl.p = (fehl.p || 0) + 1; if (fehl.p > 1) versuche++;
+        spaeter([serverpost(p.an, p.grund, p.code)], 1500); m = { ...m }; ["an", "cc", "bcc", "alle"].forEach((k) => { m[k] = m[k].filter((x) => !p.an.includes(x)); });
+        if (!p.weiter || !m.alle.length) { zeigeAuftrag(fehl.p > 1 ? p.tipp : ""); return; }
+      }
       if (a && !geloest && !a.auf && anKlasse.length < m.alle.length && !(K && falsch.length)) versuche++;   // Post an die Klasse zählt nicht als Versuch
       if (falsch.length) {
+        if (modul && modul.server) { const domain = falsch[0].split("@")[1], da = Object.values(z.leute).some((l) => l.adresse.endsWith("@" + domain));
+          spaeter([serverpost(falsch, da ? "Den Namen vor dem @ gibt es dort nicht." : "Der Teil nach dem @ wurde nicht gefunden.", da ? "User unknown (Fehler 5.1.1)" : "Host not found (Fehler 5.1.2)")], 1500); zeigeAuftrag(); return; }
         spaeter([{ von: null, betreff: "Nicht zugestellt: " + (m.betreff || T("(kein Betreff)")), text: `Deine E-Mail konnte nicht zugestellt werden.\n\nDiese Adresse gibt es nicht:\n${falsch.join("\n")}\n\nVergleich die Adresse Zeichen für Zeichen. Öffne dann deine Mail unter „Gesendet“ und wähle „Noch einmal bearbeiten“.` }], 1500);
         zeigeAuftrag(); return;
       }
@@ -159,7 +173,7 @@
       }
       const i = a.regeln.findIndex((r) => !r.ok(m, z));
       if (i >= 0) {
-        const r = a.regeln[i]; fehl[i] = (fehl[i] || 0) + 1;
+        const r = a.regeln[i]; fehl[i] = (fehl[i] || 0) + 1; if (r.frei) versuche--;
         const von = r.von || (r.anders && Object.keys(z.leute).find((k) => m.alle.includes(z.leute[k].adresse) && k !== "adler")) || Object.keys(z.leute).find((k) => z.leute[k].adresse === m.alle[0]);
         spaeter([{ von, betreff: r.betreff || re, text: typeof r.antwort === "function" ? r.antwort(m, z) : r.antwort, verlauf: alt }], 1700);
         zeigeAuftrag(fehl[i] > 1 ? r.tipp : ""); return;
@@ -230,7 +244,7 @@
       lese.append(dl); const t = el("div", "post-text"); t.textContent = m.text; lese.append(t);
       if (m.link) { const b = el("button", "post-link", m.link.text); b.type = "button"; b.addEventListener("click", () => oeffnen(m, "link", m.link)); lese.append(b); }
       if (m.verlauf) lese.append(verlaufKasten(m.verlauf, offen === "ein" ? "Frühere Nachrichten" : ""));
-      if (m.anhang.length) { const a = el("ul", "post-anhang"); m.anhang.forEach((x) => { const li = el("li"); if (m.pruef) li.append(knopf(`📎 ${x.name} (${x.kb} KB)`, () => oeffnen(m, "anhang", x), true)); else li.textContent = `📎 ${x.name} (${x.kb} KB)`; a.append(li); }); lese.append(a); }
+      if (m.anhang.length) { const a = el("ul", "post-anhang"); m.anhang.forEach((x) => { const li = el("li"); if (m.pruef) li.append(knopf(`📎 ${x.name} (${gross(x.kb)})`, () => oeffnen(m, "anhang", x), true)); else li.textContent = `📎 ${x.name} (${gross(x.kb)})`; a.append(li); }); lese.append(a); }
       const r = el("div", "btn-row");
       if (offen === "muell" && m.pruef && m.falsch) r.append(knopf("⚠ Melden", () => melden(m)));
       if (offen === "muell" || offen === "spam") r.append(knopf("Zurückholen", () => { ordner[offen] = ordner[offen].filter((x) => x !== m); ordner[m.wer !== undefined ? "ein" : "aus"].unshift(m); mail = null; zeichne(); }));
@@ -266,8 +280,8 @@
       const l = el("label"), t = el("textarea"); t.rows = 9; t.value = v.text; l.append(el("span", "", "Text"), t); f.append(l);
       const anhang = [...(v.anhang || [])], ah = el("div", "post-anhang");
       if (dateien() || anhang.length) {
-        const male = () => { ah.innerHTML = ""; anhang.forEach((x) => { const s = el("span"); s.textContent = `📎 ${x.name} (${x.kb} KB) `; s.append(knopf("✕", () => { anhang.splice(anhang.indexOf(x), 1); male(); }, true)); ah.append(s); });
-          if (dateien()) { const d = el("details"); d.append(el("summary", "", "📎 Datei anhängen")); dateien().filter((x) => !anhang.includes(x)).forEach((x) => d.append(knopf(`${x.name} (${x.kb} KB)`, () => { anhang.push(x); male(); }, true))); ah.append(d); } };
+        const male = () => { ah.innerHTML = ""; anhang.forEach((x) => { const s = el("span"); s.textContent = `📎 ${x.name} (${gross(x.kb)}) `; if (x.klein) s.append(knopf("Bild verkleinern", () => { anhang.splice(anhang.indexOf(x), 1, x.klein); male(); }, true)); s.append(knopf("✕", () => { anhang.splice(anhang.indexOf(x), 1); male(); }, true)); ah.append(s); });
+          if (dateien()) { const d = el("details"); d.append(el("summary", "", "📎 Datei anhängen")); dateien().filter((x) => !anhang.includes(x)).forEach((x) => d.append(knopf(`${x.name} (${gross(x.kb)})`, () => { anhang.push(x); male(); }, true))); ah.append(d); } };
         male(); f.append(ah);
       }
       if (verlauf) f.append(verlaufKasten(verlauf));
