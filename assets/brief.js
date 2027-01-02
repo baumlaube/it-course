@@ -4,8 +4,9 @@
    Brief.abstand(el, { teile: [{ k, t }], onDone })      freie Zeilen zwischen den Teilen mit − und + einstellen
    Brief.werkstatt(el, fall)                             selbst schreiben; geprüft wird nur die Form, den Inhalt prüft man mit einer Liste selbst
    Brief.detektiv(el)                                    sechs Briefe, in den meisten steckt ein Fehler
-   Brief.porto(el, { stufe: 1|2 })                       endlos neue Sendungen: Welche Marke reicht?
+   Brief.portotrainer(el, { stufe: 1|2 })                    endlos neue Sendungen: Welche Marke reicht?
    fall: { art: "privat"|"halb", text: HTML der Lage, name: "Frau Kern", punkte: [Inhalt], muster: { betreff, anrede, text, gruss } }
+   fall.bewerbung: true prüft zusätzlich Betreff und ersten Satz einer Bewerbung (Thema Bewerbung)
    Regeln und Quellen: docs/bereiche/privatbrief.md. Nichts wird gespeichert.
    Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function (root) {
@@ -61,6 +62,7 @@
       if (!b) f("betreff", "Der Betreff fehlt. Worum geht es, in wenigen Wörtern?");
       else if (/^(betreff|betr\b|betrifft)/i.test(b)) f("betreff", "Das Wort „Betreff“ schreibst du nicht dazu. Die Zeile steht für sich.");
       else if (/[.,;:]$/.test(b)) f("betreff", "Am Ende vom Betreff steht kein Satzzeichen.");
+      else if (fall.bewerbung && !/bewerb|praktik|ausbildung/i.test(b)) f("betreff", "Im Betreff soll sofort stehen, worum du dich bewirbst.");
       else if (b.length > 90) f("betreff", "Das ist schon fast ein ganzer Satz. Nimm nur die wichtigsten Wörter.");
     }
     if (!a) f("anrede", "Die Anrede fehlt. Wen sprichst du an?");
@@ -76,6 +78,7 @@
       const wort = (t.match(/^\p{L}+/u) || [""])[0];
       if (/,$/.test(a) && KLEIN.includes(wort)) f("text", `Nach dem Komma geht der Satz weiter. Darum beginnt dein Text klein: „${wort.toLowerCase()} …“`);
       if (/!$/.test(a) && /^\p{Ll}/u.test(t)) f("text", "Nach einem Ausrufezeichen beginnt ein neuer Satz, also groß.");
+      if (fall.bewerbung && /^hiermit/i.test(t)) f("text", "So fangen sehr viele Bewerbungen an. Beginn mit etwas, das nur zu dir passt.");
       if (halb && /(^|[^\p{L}])(du|dich|dir|dein|deine|deinen|euch|euer|eure)(?![\p{L}])/iu.test(t)) f("text", "Du schreibst an jemanden, den du nicht duzt. Nimm „Sie“, „Ihnen“ und „Ihr“, immer großgeschrieben.");
       if (!/[.!?…)“"]$/.test(t)) f("text", "Am Ende vom letzten Satz fehlt ein Satzzeichen.");
       if (t.length > 320 && !/\n/.test(String(x.text).trim())) f("text", "Dein Text ist ein langer Block. Mach Absätze: Für jeden neuen Gedanken eine freie Zeile.");
@@ -180,16 +183,16 @@
       e.autocomplete = "off"; e.maxLength = gross ? 3000 : 160; felder[k] = { e, hin, l }; e.addEventListener("input", () => { hin.textContent = ""; l.classList.remove("offen"); });
     };
     if (halb) feld("betreff", "Betreff"); feld("anrede", "Anrede"); feld("text", "Text", true); feld("gruss", "Gruß");
-    const liste = rechts.appendChild(h("fieldset", "br-liste", "<legend>Steht das alles in deinem Brief? Lies nach und hak ab.</legend>")); fall.punkte.forEach((p) => liste.appendChild(h("label", "", `<input type="checkbox"> <span>${p}</span>`)));
+    const liste = rechts.appendChild(h("fieldset", "br-liste", "<legend>Steht das alles drin? Lies nach und hak ab.</legend>")); fall.punkte.forEach((p) => liste.appendChild(h("label", "", `<input type="checkbox"> <span>${p}</span>`)));
     const leiste = rechts.appendChild(h("div", "btn-row")), pruefen = leiste.appendChild(knopf("Prüfen")), melde = meldung(rechts);
     pruefen.addEventListener("click", () => {
       const x = Object.fromEntries(Object.entries(felder).map(([k, f]) => [k, f.e.value])), r = pruefeForm(fall, x); Object.values(felder).forEach((f) => { f.hin.textContent = ""; f.l.classList.remove("offen"); });
       r.forEach((z) => { const f = felder[z.feld]; if (!f.hin.textContent) { f.hin.textContent = z.text; f.l.classList.add("offen"); } });
       const offen = [...liste.querySelectorAll("input")].filter((c) => !c.checked).length;
       if (r.length) { melde(r.length === 1 ? "Eine Stelle noch, dann passt die Form." : "Schau dir die markierten Stellen an.", "no"); return; }
-      if (offen) { melde("Die Form stimmt. Geh jetzt noch die Liste durch: Steht alles im Brief?", "no"); return; }
-      el.classList.add("fertig"); melde("✔ Die Form stimmt. Ob dein Brief freundlich und klar klingt, kann dir nur ein Mensch sagen. Lass ihn jemanden lesen.", "ok"); pruefen.hidden = true;
-      const aus = el.appendChild(h("div", "br-ergebnis", `<h4>So sieht dein Brief aus</h4>${alsBrief({ ...x, name: fall.von }, halb)}`)), z = aus.appendChild(h("div", "btn-row")), kopie = z.appendChild(knopf("Text kopieren", "btn secondary"));
+      if (offen) { melde("Die Form stimmt. Geh jetzt noch die Liste durch: Steht alles drin?", "no"); return; }
+      el.classList.add("fertig"); melde("✔ Die Form stimmt. Ob es freundlich und klar klingt, kann dir nur ein Mensch sagen. Lass es jemanden lesen.", "ok"); pruefen.hidden = true;
+      const aus = el.appendChild(h("div", "br-ergebnis", `<h4>So sieht es aus</h4>${alsBrief({ ...x, name: fall.von }, halb)}`)), z = aus.appendChild(h("div", "btn-row")), kopie = z.appendChild(knopf("Text kopieren", "btn secondary"));
       kopie.addEventListener("click", async () => { const t = [x.betreff, x.anrede, x.text, x.gruss].filter(Boolean).join("\n\n"); try { await navigator.clipboard.writeText(t); kopie.textContent = "✔ Kopiert"; } catch (_) { kopie.textContent = "Markier den Text und kopier ihn mit Strg + C"; } });
       aus.appendChild(h("details", "", `<summary>Zum Vergleichen: So könnte es auch gehen</summary>${alsBrief({ ...fall.muster, name: fall.von }, halb)}`));
     });
