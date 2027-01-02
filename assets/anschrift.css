@@ -1,0 +1,31 @@
+/* WiK-Kurs · Anschriften (anschrift.js) · CC BY-SA 4.0 · herrseibert.de */
+.af-block { margin: 12px 0; }
+.af-spalten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+@media (max-width: 720px) { .af-spalten { grid-template-columns: minmax(0, 1fr); } }
+.af-quelle { background: var(--surface-2); border-radius: 10px; padding: 12px 16px; } .af-quelle p { margin: 0 0 8px; } .af-quelle ul { margin: 0 0 8px; padding-left: 20px; }
+.af-art { font-size: 14px; color: var(--muted); font-weight: 700; } .af-hilfe { font-size: 15px; color: var(--muted); }
+.af { border: 2px solid var(--line); border-radius: 8px; background: var(--surface); max-width: 560px; overflow: hidden; }
+.af-zone { padding: 6px 10px 8px 4px; } .af-v { border-bottom: 2px dashed var(--line); background: var(--surface-2); } .af-name { margin: 0 0 2px 34px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.af-reihe { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr) 24px; gap: 4px; align-items: center; }
+.af-nr { text-align: right; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.af-ein, .af-platz { width: 100%; min-height: 40px; font: inherit; text-align: left; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 4px 8px; }
+.af-ein:focus, .af-platz:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--input-bg); }
+button.af-platz { cursor: pointer; overflow-wrap: anywhere; } button.af-platz:disabled { cursor: default; opacity: 1; } .af-platz.voll { font-weight: 600; }
+.af-v .af-ein, .af-v .af-platz { min-height: 34px; }
+.af-haken::before { content: ""; font-weight: 800; } .gut > .af-haken::before { content: "✔"; color: var(--ok-fg); } .offen > .af-haken::before { content: "?"; color: var(--hint-fg); }
+.af-reihe.gut > .af-ein, .af-reihe.gut > .af-platz { background: var(--ok-bg); } .af-reihe.offen > .af-ein, .af-reihe.offen > .af-platz { background: var(--hint-bg); }
+.af-von { position: absolute; left: 38px; right: 28px; bottom: 3px; font-size: 11.5px; line-height: 1.2; color: var(--muted); text-decoration: underline; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.af-hatvon .af-ein:focus ~ .af-von { visibility: hidden; }
+.af-karten { display: flex; flex-wrap: wrap; gap: 8px; } .af-karte { font: inherit; min-height: 42px; padding: 6px 12px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; text-align: left; } .af-karte[hidden] { display: none; }
+.af-karte.an { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.af-fb { min-height: 1.6em; font-weight: 600; margin: 8px 0; } .af-fb:empty { min-height: 0; margin: 0; } .af-fb.ok, .af-fb.no { padding: 8px 12px; border-radius: 8px; } .af-fb.ok { background: var(--ok-bg); color: var(--ok-fg); } .af-fb.no { background: var(--hint-bg); color: var(--hint-fg); }
+.af-loesung { border-left: 4px solid var(--ok-fg); padding: 6px 14px; margin: 8px 0; line-height: 1.5; }
+.af-punkte:empty { display: none; } .af-punkte i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 4px; vertical-align: -2px; background: var(--line); } .af-punkte i.gut { background: #2e9d5b; } .af-punkte i.spaeter { background: #e0a800; } .af-punkte i.nicht { background: #c9453f; } .af-punkte span { margin-left: 6px; }
+.af-schalter { border: 2px solid var(--line); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 8px 16px 12px; } .af-schalter legend { font-weight: 700; padding: 0 6px; } .af-schalter label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; } .af-schalter input { width: 20px; height: 20px; }
+.af-stand { color: var(--muted); margin: 0 0 4px; } .af-ergebnis { font-size: 22px; border-left: 10px solid var(--line); padding-left: 14px; } .af-ergebnis.gut { border-color: #2e9d5b; } .af-ergebnis.spaeter { border-color: #e0a800; } .af-ergebnis.nicht { border-color: #c9453f; }
+.choice.falsch { opacity: .6; }
+.af-muster { margin: 12px 0; } .af-muster .af-text { padding: 5px 8px; border-bottom: 1px solid var(--line); min-height: 34px; } .af-muster .af-reihe { grid-template-columns: 26px minmax(0, 1fr) minmax(0, .9fr); } .af-muster .af-was { font-size: 14px; color: var(--muted); padding-left: 6px; } .af-muster .af-klein { font-size: 12px; text-decoration: underline; color: var(--muted); align-self: end; }
+.umschlag { position: relative; max-width: 560px; height: 300px; border: 2px solid var(--line); border-radius: 6px; background: #fbf7ec; color: #26303c; margin: 12px 0; } .umschlag p { margin: 0; line-height: 1.4; }
+.umschlag .ab { position: absolute; left: 4%; top: 6%; font-size: 13px; } .umschlag .an { position: absolute; left: 44%; top: 50%; font-size: 17px; } .umschlag .marke { position: absolute; right: 4%; top: 7%; width: 54px; height: 64px; border: 3px dotted #8a93a0; background: #dce9f5; display: grid; place-items: center; font-size: 12px; }
+.umschlag .stempel { position: absolute; left: 5%; bottom: 9%; transform: rotate(-7deg); border: 3px solid #b3261e; color: #b3261e; font-weight: 800; padding: 4px 10px; border-radius: 6px; font-size: 15px; max-width: 37%; line-height: 1.2; }
+@media (max-width: 560px) { .umschlag { height: 230px; } .umschlag .an { left: 46%; font-size: 16px; } .umschlag .stempel { font-size: 13px; } }
