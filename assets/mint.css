@@ -1,0 +1,4 @@
+/* WiK-Kurs · Linux Mint pflegen (mint.js, zusammen mit rechner.css und info.css) · CC BY-SA 4.0 · herrseibert.de */
+.mi-fenster { max-width: 560px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); margin: 0 0 14px; } .mi-fenster > b { display: block; padding: 8px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); text-align: center; }
+.mi-fenster > div { padding: 12px 14px; display: grid; gap: 8px; } .mi-fenster p { margin: 0; } .mi-zeile { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 6px; } .mi-zeile small { color: var(--muted); font-size: 15px; }
+.mi-knopf { display: inline-block; border: 1px solid var(--accent); border-radius: 6px; padding: 4px 12px; font-weight: 600; } .mi-liste { margin: 0 0 12px; padding-inline-start: 22px; }

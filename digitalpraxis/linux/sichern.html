@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul 1: Daten sichern · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Modul 1: Daten sichern. Die Regel 3-2-1, Kopien am richtigen Ort und Speichergrößen. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<link rel="canonical" href="https://it.herrseibert.de/digitalpraxis/linux/sichern.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/digitalpraxis/linux/sichern.html">
+<meta property="og:title" content="Modul 1: Daten sichern · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Modul 1: Daten sichern. Die Regel 3-2-1, Kopien am richtigen Ort und Speichergrößen. Freier Kurs Wirtschaft und Kommunikation (WiK).">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=f0edb25e96">
+<script src="../../assets/i18n.js?v=a631499461" data-page="digitalpraxis-linux-sichern" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/probebuehne.css?v=42016d99d0">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/register.js?v=f2ee0d8fb2" defer></script>
+<script src="../../assets/probebuehne.js?v=35c78af0a4" defer></script>
+<link rel="stylesheet" href="../../assets/rechner.css?v=da42484a50">
+<script src="../../assets/rechner.js?v=c7b8e50f28" defer></script>
+<link rel="stylesheet" href="../../assets/info.css?v=97d6f4e364">
+<link rel="stylesheet" href="../../assets/mint.css?v=00991dd7eb">
+<script src="../../assets/mint.js?v=9b2b2875a5" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Digitalpraxis</a></li><li><a href="index.html">Linux Mint pflegen</a></li><li aria-current="page">Modul 1: Daten sichern</li></ol></nav>
+  <section class="hero bereichskopf t7">
+    <svg class="bild bereichsbild gross" viewBox="0 0 64 64" aria-hidden="true"><path d="M50 24A20 20 0 0 0 14 22M14 40a20 20 0 0 0 36 2"/><path class="v" d="M52 12v14H38zM12 52V38h14z"/><rect class="f" x="22" y="24" width="20" height="16" rx="2"/><rect x="22" y="24" width="20" height="16" rx="2"/></svg>
+    <div>
+      <h1>Modul 1: Daten sichern</h1>
+      <div class="meta"><span class="jg" role="img" aria-label="Klasse 9"><i>7</i><i>8</i><i class="an">9</i><i>10</i></span></div>
+      <p class="lead">Geräte kann man neu kaufen. Deine Fotos und Texte nicht. Mit zwei Kopien kann dir fast nichts passieren.</p>
+    </div>
+  </section>
+
+  <p class="vorwissen t7">Das brauchst du dafür: <a href="../computer/speicher.html">Wohin mit den Daten?</a></p>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für dieses Modul</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">die Datensicherung</th><td>eine Kopie deiner Dateien für den Notfall</td></tr><tr><th class="wort" lang="de">das Backup</th><td>sprich: Bäck-app; englisches Wort für Datensicherung</td></tr><tr><th class="wort" lang="de">das Original</th><td>die Fassung, mit der du arbeitest</td></tr><tr><th class="wort" lang="de">extern</th><td>außen; ein Gerät, das man ansteckt</td></tr><tr><th class="wort" lang="de">auswerfen</th><td>dem Computer sagen: Ich ziehe den Stick gleich heraus</td></tr><tr><th class="wort" lang="de">wiederherstellen</th><td>aus der Kopie zurückholen</td></tr><tr><th class="wort" lang="de">unersetzlich</th><td>das bekommst du nie wieder</td></tr><tr><th class="wort" lang="de">das Erpressungsprogramm</th><td>es macht Dateien unlesbar und verlangt Geld dafür</td></tr><tr><th class="wort" lang="de">der Abgleich</th><td>zwei Orte werden immer auf denselben Stand gebracht</td></tr></tbody></table>
+  </details>
+  <div id="lernen">
+  <section class="card" id="wichtig" data-tab="Was musst du sichern?">
+    <h2><span class="step-no">1</span> Was musst du sichern?</h2>
+    <p class="lead">Nicht alles. Nur das, was du nicht wieder bekommst.</p>
+    <div id="sort-wichtig"></div>
+  </section>
+  <section class="card" id="drei" data-tab="Die Regel 3-2-1">
+    <h2><span class="step-no">2</span> Die Regel 3-2-1</h2>
+    <p class="lead">Drei Zahlen reichen, um sich eine gute Sicherung zu merken.</p>
+    <div id="quiz-drei"></div>
+  </section>
+  <section class="card" id="noch" data-tab="Was ist noch da?">
+    <h2><span class="step-no">3</span> Was ist noch da?</h2>
+    <p class="lead">Ein Unglück passiert. Überleg bei jeder Kopie: Wo war sie in diesem Moment?</p>
+    <div id="ko-fest"></div>
+  </section>
+  <section class="card" id="gross" data-tab="Passt das darauf?">
+    <h2><span class="step-no">4</span> Passt das darauf?</h2>
+    <p class="lead">Zähl zusammen, was du sichern willst. 1000 MB sind 1 GB.</p>
+    <div id="gr-fest"></div>
+  </section>
+  <section class="card" id="machen" data-tab="So sicherst du">
+    <h2><span class="step-no">5</span> So sicherst du</h2>
+    <p class="lead">Bring die Schritte in die richtige Reihenfolge.</p>
+    <div id="folge-sichern"></div><p>In Linux Mint gibt es dafür auch ein eigenes Programm. Es heißt <strong>Datensicherungswerkzeug</strong> und packt deinen persönlichen Ordner in eine einzige Datei. Kopieren mit der Maus reicht für den Anfang aber völlig.</p>
+  </section>
+  </div>
+
+  <section class="card ueben-block t7" id="ueben">
+    <h2>Üben</h2>
+    <p class="note">Beim Kurz-Check zählt der erste Versuch. Die Farbe an der Nummer oben zeigt, wie gut es lief.</p>
+    <div id="uebungen">
+      <section class="card" id="u-check" data-tab="Kurz-Check"><h3>Kurz-Check</h3><div id="quiz-check"></div></section>
+      <section class="card" id="u-noch" data-tab="●● Was ist noch da?"><h3>●● Was ist noch da?</h3><div id="ko-endlos"></div></section>
+      <section class="card" id="u-gross" data-tab="●● Größe ausrechnen"><h3>●● Größe ausrechnen</h3><div id="gr-endlos"></div></section>
+      <section class="card" id="u-echt" data-tab="●● Eine echte Sicherung"><h3>●● Eine echte Sicherung</h3><p>Du brauchst einen USB-Stick. Wenn du keinen hast, mach die Aufgabe mit jemandem zusammen. Am Schulcomputer fragst du vorher, ob Sticks erlaubt sind.</p><ol><li>Leg auf dem Stick einen Ordner an. Der Name beginnt mit dem Datum von heute, zum Beispiel <code>2027-01-18_Sicherung</code>.</li><li>Kopiere drei eigene Dateien hinein, die dir wichtig sind.</li><li>Öffne sie vom Stick aus. Gehen alle auf?</li><li>Probier den Ernstfall: Leg am Computer eine Testdatei an und kopiere sie auf den Stick. Lösch sie am Computer. Hol sie dann vom Stick zurück. Das heißt wiederherstellen.</li><li>Wirf den Stick aus und zieh ihn ab.</li><li>Wo bewahrst du ihn auf? Nicht in der Laptoptasche.</li></ol></section>
+      <section class="card" id="u-plan" data-tab="●●● Sicherungsplan für zu Hause"><h3>●●● Sicherungsplan für zu Hause</h3><p>Frag zu Hause nach: Was wäre schlimm, wenn es weg wäre? Denk auch an die Fotos auf den Handys.</p><ol><li>Mach eine Tabelle: <b>Was?</b> · <b>Wo liegt es jetzt?</b> · <b>Wohin kommt die erste Kopie?</b> · <b>Wohin die zweite?</b> · <b>Wie oft?</b> · <b>Wer macht es?</b></li><li>Prüf jede Zeile mit 3-2-1.</li><li>Was kostet der Plan? Schau nach, was eine externe Festplatte ungefähr kostet.</li></ol></section>
+    </div>
+    <p>Mehr davon: <a href="trainer.html">Mint-Trainer</a> · <a href="linux-merkblatt.pdf">Merkblatt: Linux Mint pflegen (PDF)</a></p>
+  </section>
+
+  <section class="merke"><h2>Merke</h2><ul><li>3 Fassungen, 2 Arten von Speicher, 1 an einem anderen Ort.</li><li>Nach dem Sichern: zwei Dateien öffnen, auswerfen, abziehen.</li><li>Ein zweiter Ordner auf demselben Computer ist keine Sicherung.</li><li>Ein Cloud-Ordner mit Abgleich ist auch keine: Was du löschst, löscht er mit. Von Hand hochgeladen zählt als Kopie.</li></ul></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { quiz } = window.Kurs, B = window.Bausteine, $ = (id) => document.getElementById(id);
+  const mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const gemischt = (f) => { const idx = mix(f.options.map((_, i) => i)); return { ...f, options: idx.map((i) => f.options[i]), right: idx.indexOf(f.right) }; };
+  const zeige = (id) => () => { $(id).hidden = false; };
+  B.sortieren($("sort-wichtig"), { aufgabe: "Was davon musst du sichern?", koerbe: ["Sichern", "Bekomme ich wieder"], karten: [{"text": "Fotos von deiner Familie", "korb": 0, "tipp": "Kannst du sie noch einmal machen?"}, {"text": "LibreOffice", "korb": 1, "tipp": "Gibt es das noch einmal im Netz?"}, {"text": "deine Bewerbung", "korb": 0, "tipp": "Wie lange hast du daran geschrieben?"}, {"text": "ein Spiel aus der Anwendungsverwaltung", "korb": 1, "tipp": "Kannst du es wieder installieren?"}, {"text": "ein halb fertiges Referat", "korb": 0, "tipp": "Was wäre, wenn es morgen weg ist?"}, {"text": "ein heruntergeladener Fahrplan", "korb": 1, "tipp": "Findest du ihn wieder?"}, {"text": "ein selbst aufgenommenes Video", "korb": 0, "tipp": "Gibt es das irgendwo noch einmal?"}], ok: "✔ Richtig!" });
+  quiz($("quiz-drei"), [{"q": "Was heißt „3“ in der Regel 3-2-1?", "options": ["drei Fassungen: das Original und zwei Kopien", "drei Ordner auf einem Computer", "drei Tage lang sichern"], "right": 0, "why": "Geht eine kaputt, sind noch zwei da."}, {"q": "Was heißt „2“?", "options": ["zwei verschiedene Arten von Speicher, zum Beispiel Computer und externe Festplatte", "zwei Dateinamen", "zwei Leute müssen zustimmen"], "right": 0, "why": "Was ein Gerät kaputt macht, trifft so nicht gleich alles."}, {"q": "Was heißt „1“?", "options": ["eine Kopie liegt an einem anderen Ort", "eine Kopie reicht", "einmal im Leben sichern"], "right": 0, "why": "Bei Feuer, Wasser oder Diebstahl hilft nur, was woanders liegt. Das kann bei Verwandten sein. Oder in der Cloud, wenn du die Datei dort von Hand hochlädst."}].map(gemischt));
+  Mint.kopien($("ko-fest"), { fest: true });
+  Mint.groesse($("gr-fest"), { fest: true });
+  B.reihenfolge($("folge-sichern"), { aufgabe: "Was kommt zuerst, was danach?", schritte: ["Die externe Festplatte oder den USB-Stick anstecken", "Die wichtigen Ordner darauf kopieren", "Auf dem Stick oder der Festplatte zwei Dateien öffnen: Sind sie heil?", "Auswerfen und abziehen", "An einen sicheren Ort legen, weg vom Computer"], ok: "✔ Richtig! Nur eine geprüfte Kopie ist eine gute Kopie." });
+  quiz($("quiz-check"), mix([{"q": "Was ist eine Datensicherung?", "options": ["eine zweite Fassung deiner Dateien auf einem anderen Gerät", "ein Passwort für Dateien", "ein Programm gegen Viren"], "right": 0, "why": "Auf Englisch heißt das Backup."}, {"q": "Warum ziehst du die Festplatte nach dem Sichern wieder ab?", "options": ["damit ein Schadprogramm oder ein Stromschlag sie nicht auch trifft", "damit sie nicht müde wird", "weil sie sonst die Dateien löscht"], "right": 0, "why": "Eine Kopie, die immer angesteckt ist, ist nur halb so sicher."}, {"q": "Wie oft solltest du sichern?", "options": ["so oft, dass du den Verlust seit dem letzten Mal verschmerzen kannst", "einmal im Leben", "nur, wenn der Computer schon komisch klingt"], "right": 0, "why": "Wer täglich an der Bewerbung arbeitet, sichert sie täglich. Für Fotos reicht vielleicht einmal im Monat."}, {"q": "Du hast eine Sicherung gemacht und nie hineingeschaut. Was ist das Problem?", "options": ["Du weißt nicht, ob sie funktioniert.", "Keines.", "Sie wird dadurch kleiner."], "right": 0, "why": "Öffne nach dem Sichern immer ein paar Dateien von der Kopie."}]).map(gemischt));
+  Mint.kopien($("ko-endlos"));
+  Mint.groesse($("gr-endlos"));
+  new Register($("lernen"), { key: "mi-m1", after: "ueben", nr: "Modul 1" });
+  new Register($("uebungen"), { offen: true, key: "mi-m1-ueben" });
+});
+</script>
+
+  <p><a href="index.html">← Übersicht Linux Mint pflegen</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
