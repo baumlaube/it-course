@@ -3,10 +3,12 @@
    Brief.legen(el, { form: "blatt"|"umschlag"|"hand", aufgabe, teile: [{ k, t, tipp }], stoer: [html], ok, onDone })   Karten an ihren Platz auf dem Blatt
    Brief.abstand(el, { teile: [{ k, t }], onDone })      freie Zeilen zwischen den Teilen mit − und + einstellen
    Brief.werkstatt(el, fall)                             selbst schreiben; geprüft wird nur die Form, den Inhalt prüft man mit einer Liste selbst
-   Brief.detektiv(el)                                    sechs Briefe, in den meisten steckt ein Fehler
+   Brief.detektiv(el, { briefe, fehler, stellen, klasse, frage })  sechs Briefe, in den meisten steckt ein Fehler (ohne Angaben: halbprivate Briefe)
    Brief.portotrainer(el, { stufe: 1|2 })                    endlos neue Sendungen: Welche Marke reicht?
    fall: { art: "privat"|"halb", text: HTML der Lage, name: "Frau Kern", punkte: [Inhalt], muster: { betreff, anrede, text, gruss } }
    fall.bewerbung: true prüft zusätzlich Betreff und ersten Satz einer Bewerbung (Thema Bewerbung)
+   fall.firma und fall.von setzen im fertigen Brief den Briefschluss einer Firma (Thema Geschäftsbrief, geschaeft.js)
+   fall.anlage: Anlagenvermerk, den das Programm unter den fertigen Brief setzt
    Regeln und Quellen: docs/bereiche/privatbrief.md. Nichts wird gespeichert.
    Lizenz: CC BY-SA 4.0 · herrseibert.de · Erstellt von der KI Claude von Anthropic. */
 (function (root) {
@@ -53,7 +55,7 @@
   }
 
   /* ---------- Schreibwerkstatt: Prüfung der Form (reine Funktion, getestet in tools/privatbrief_test.mjs) ---------- */
-  const KLEIN = "Ich Wir Mein Meine Meinen Am Im In An Vielen Danke Es Heute Gestern Morgen Letzte Letzten Letztes Seit Hiermit Gerne Gern Da Weil Wie Auf Für Mit Bei Vor Nach Ein Eine Einen Der Die Das Den Unser Unsere Und Wenn Als Ob Hier Jetzt Leider Bitte Zu Zum Zur Von Vom Aus Über Durch Könnten Können Haben Hast Habt Bist Erst Nun Endlich Hoffentlich Schon Nächste Nächsten Herzlichen Diese Dieser Dieses Zuerst Weißt Geht Kannst Ist".split(" ");
+  const KLEIN = "Ich Wir Mein Meine Meinen Am Im In An Vielen Danke Es Heute Gestern Morgen Letzte Letzten Letztes Seit Hiermit Gerne Gern Da Weil Wie Auf Für Mit Bei Vor Nach Ein Eine Einen Der Die Das Den Unser Unsere Und Wenn Als Ob Hier Jetzt Leider Bitte Zu Zum Zur Von Vom Aus Über Durch Könnten Können Haben Hast Habt Bist Erst Nun Endlich Hoffentlich Schon Nächste Nächsten Herzlichen Diese Dieser Dieses Zuerst Weißt Geht Kannst Ist Laut Bisher Bis Falls Würden Könnte Sollten Trotz Nachdem Obwohl Dafür".split(" ");
   const glatt = (s) => String(s || "").replace(/[ \t\u00a0]+/g, " ").trim();
   function pruefeForm(fall, x) {
     const halb = fall.art === "halb", b = glatt(x.betreff), a = glatt(x.anrede), t = glatt(x.text), g = glatt(x.gruss), r = [];
@@ -110,8 +112,8 @@
     anlage: ["anlage", "Im Text steht, dass etwas beiliegt. Unten fehlt der Hinweis „Anlage“.", (b) => { b.anlage = ""; }],
     plz: ["absender", "In der Adresse oben fehlt die Postleitzahl.", (b) => { b.absender = b.absender.replace("86998 ", ""); }],
   };
-  function fehlerbrief(art) {
-    const b = { ...wahl(BRIEFE) }; if (art !== "ok") FEHLER[art][2](b);
+  function fehlerbrief(art, briefe = BRIEFE, FEHLER = API.FEHLER) {
+    const b = { ...wahl(briefe) }; if (art !== "ok") FEHLER[art][2](b);
     const andere = art === "ok" ? [] : mix(Object.keys(FEHLER).filter((k) => k !== art && FEHLER[k][0] !== FEHLER[art][0])).slice(0, 2).map((k) => FEHLER[k][1]);
     return { b, art, wo: art === "ok" ? "" : FEHLER[art][0], grund: art === "ok" ? "" : FEHLER[art][1], falsch: andere };
   }
@@ -130,7 +132,7 @@
     const p = el.appendChild(h("p", "br-punkte")), reihe = []; p.setAttribute("aria-live", "polite"); let gut = 0, alle = 0;
     return (art) => { alle++; if (art === "gut") gut++; reihe.push(`<i class="${art}"></i>`); p.innerHTML = `${reihe.slice(-15).join("")} <span>${gut} von ${alle} beim ersten Versuch</span>`; };
   };
-  const PLATZ = { absender: "oben links", anschrift: "im Anschriftfeld", datum: "rechts, unter dem Anschriftfeld", ort: "oben rechts", betreff: "in der Zeile über der Anrede", anrede: "über dem Text", text: "in der Mitte", gruss: "unter dem Text", name: "unter dem Gruß", anlage: "ganz unten", marke: "oben rechts", ziel: "rechts unten" };
+  const PLATZ = { absender: "oben links", anschrift: "im Anschriftfeld", datum: "rechts, unter dem Anschriftfeld", ort: "oben rechts", betreff: "in der Zeile über der Anrede", anrede: "über dem Text", text: "in der Mitte", gruss: "unter dem Text", name: "unter dem Gruß", anlage: "ganz unten", marke: "oben rechts", ziel: "rechts unten", kopf: "ganz oben", info: "rechts neben der Anschrift", schluss: "unter dem Text", fuss: "ganz unten am Rand" };
 
   function legen(el, o) {
     el.innerHTML = ""; el.classList.add("br-block", "schrittweise"); el.classList.remove("fertig");
@@ -162,7 +164,7 @@
     const blatt = el.appendChild(h("div", "br-blatt br-zeilen")), leiste = el.appendChild(h("div", "btn-row")), pruefen = leiste.appendChild(knopf("Prüfen")), melde = meldung(el), luecken = []; let versuche = 0;
     o.teile.forEach((t, i) => {
       blatt.appendChild(h("div", `br-teil t-${t.k}`, t.t)); if (i === o.teile.length - 1) return;
-      const l = blatt.appendChild(h("div", "br-luecke")), x = { n: 0, soll: FREI[t.k], el: l, nach: t.n }, weniger = l.appendChild(knopf("−", "br-pm")), z = l.appendChild(h("span", "br-n")), mehr = l.appendChild(knopf("+", "br-pm"));
+      const l = blatt.appendChild(h("div", "br-luecke")), x = { n: 0, soll: t.frei == null ? FREI[t.k] : t.frei, el: l, nach: t.n }, weniger = l.appendChild(knopf("−", "br-pm")), z = l.appendChild(h("span", "br-n")), mehr = l.appendChild(knopf("+", "br-pm"));
       const zeig = () => { z.textContent = x.n === 1 ? "1 Zeile frei" : `${x.n} Zeilen frei`; l.style.minHeight = `${Math.max(40, x.n * 24)}px`; l.classList.remove("gut", "offen"); };
       weniger.setAttribute("aria-label", `Nach ${t.n}: eine Zeile weniger`); mehr.setAttribute("aria-label", `Nach ${t.n}: eine Zeile mehr`);
       weniger.addEventListener("click", () => { if (x.n > 0) x.n--; zeig(); }); mehr.addEventListener("click", () => { if (x.n < 5) x.n++; zeig(); }); zeig(); luecken.push(x);
@@ -174,7 +176,7 @@
     });
   }
 
-  const alsBrief = (x, halb) => `<div class="br-blatt br-fertig">${halb ? `<p><b>${sicher(x.betreff)}</b></p>` : ""}<p>${sicher(x.anrede)}</p><p>${sicher(x.text)}</p><p>${sicher(x.gruss)}</p><p class="br-hand">${sicher(x.name || "")}</p></div>`;
+  const alsBrief = (x, halb) => `<div class="br-blatt br-fertig">${halb ? `<p><b>${sicher(x.betreff)}</b></p>` : ""}<p>${sicher(x.anrede)}</p><p>${sicher(x.text)}</p><p>${sicher(x.gruss)}</p>${x.firma ? `<p>${sicher(x.firma)}</p><p class="br-hand">${sicher(String(x.name).replace(/^i\. A\. /, ""))}</p><p>${sicher(x.name)}</p>` : `<p class="br-hand">${sicher(x.name || "")}</p>`}${x.anlage ? `<p>${sicher(x.anlage)}</p>` : ""}</div>`;
   function werkstatt(el, fall) {
     const halb = fall.art === "halb"; el.innerHTML = ""; el.classList.add("br-block", "schrittweise"); el.classList.remove("fertig");
     const sp = el.appendChild(h("div", "br-spalten")), links = sp.appendChild(h("div", "br-quelle", fall.text)), rechts = sp.appendChild(h("div", "br-form")), felder = {};
@@ -192,23 +194,23 @@
       if (r.length) { melde(r.length === 1 ? "Eine Stelle noch, dann passt die Form." : "Schau dir die markierten Stellen an.", "no"); return; }
       if (offen) { melde("Die Form stimmt. Geh jetzt noch die Liste durch: Steht alles drin?", "no"); return; }
       el.classList.add("fertig"); melde("✔ Die Form stimmt. Ob es freundlich und klar klingt, kann dir nur ein Mensch sagen. Lass es jemanden lesen.", "ok"); pruefen.hidden = true;
-      const aus = el.appendChild(h("div", "br-ergebnis", `<h4>So sieht es aus</h4>${alsBrief({ ...x, name: fall.von }, halb)}`)), z = aus.appendChild(h("div", "btn-row")), kopie = z.appendChild(knopf("Text kopieren", "btn secondary"));
+      const aus = el.appendChild(h("div", "br-ergebnis", `<h4>So sieht es aus</h4>${alsBrief({ ...x, name: fall.von, firma: fall.firma, anlage: fall.anlage }, halb)}`)), z = aus.appendChild(h("div", "btn-row")), kopie = z.appendChild(knopf("Text kopieren", "btn secondary"));
       kopie.addEventListener("click", async () => { const t = [x.betreff, x.anrede, x.text, x.gruss].filter(Boolean).join("\n\n"); try { await navigator.clipboard.writeText(t); kopie.textContent = "✔ Kopiert"; } catch (_) { kopie.textContent = "Markier den Text und kopier ihn mit Strg + C"; } });
-      aus.appendChild(h("details", "", `<summary>Zum Vergleichen: So könnte es auch gehen</summary>${alsBrief({ ...fall.muster, name: fall.von }, halb)}`));
+      aus.appendChild(h("details", "", `<summary>Zum Vergleichen: So könnte es auch gehen</summary>${alsBrief({ ...fall.muster, name: fall.von, firma: fall.firma, anlage: fall.anlage }, halb)}`));
     });
   }
 
-  function detektiv(el) {
-    const N = 6; let nr = 0, gut = 0, arten = []; el.classList.add("br-block");
+  function detektiv(el, o = {}) {
+    const N = 6, FEHLER = o.fehler || API.FEHLER, stellen = o.stellen || ["absender", "anschrift", "datum", "betreff", "anrede", "text", "gruss", "name", "anlage"]; let nr = 0, gut = 0, arten = []; el.classList.add("br-block");
     const neu = () => {
       if (!nr) { arten = mix([...mix(Object.keys(FEHLER)).slice(0, N - 1), "ok"]); gut = 0; }
-      const f = fehlerbrief(arten[nr]), b = f.b; nr++; let erst = true; el.innerHTML = "";
+      const f = fehlerbrief(arten[nr], o.briefe, FEHLER), b = f.b; nr++; let erst = true; el.innerHTML = "";
       el.appendChild(h("p", "br-stand", `Brief ${nr} von ${N}`)); el.appendChild(h("p", "bs-aufgabe", "Stimmt dieser Brief? Tipp die Stelle mit dem Fehler an. Ist nichts falsch, drück „Alles richtig“."));
-      const blatt = el.appendChild(h("div", "br-blatt br-detektiv")), leiste = el.appendChild(h("div", "btn-row")), ok = leiste.appendChild(knopf("Alles richtig", "btn secondary")), melde = meldung(el);
+      const blatt = el.appendChild(h("div", `br-blatt br-detektiv ${o.klasse || ""}`)), leiste = el.appendChild(h("div", "btn-row")), ok = leiste.appendChild(knopf("Alles richtig", "btn secondary")), melde = meldung(el);
       const sperren = () => { blatt.querySelectorAll("button").forEach((x) => { x.disabled = true; }); ok.hidden = true; };
       const fertig = () => { sperren(); if (erst) gut++; const w = el.appendChild(h("div", "btn-row")).appendChild(knopf(nr < N ? "Nächster Brief →" : "Zum Ergebnis")); w.addEventListener("click", () => (nr < N ? neu() : ergebnis())); w.focus({ preventScroll: true }); };
-      ["absender", "anschrift", "datum", "betreff", "anrede", "text", "gruss", "name", "anlage"].forEach((k) => {
-        const t = blatt.appendChild(knopf(b[k] ? sicher(b[k]) : "&nbsp;", `br-stelle s-${k}`)); if (!b[k]) t.setAttribute("aria-label", "Leere Stelle ganz unten");
+      stellen.forEach((k) => {
+        const t = blatt.appendChild(knopf(b[k] ? sicher(b[k]) : "&nbsp;", `br-stelle s-${k}`)); if (!b[k]) t.setAttribute("aria-label", "Leere Stelle");
         t.addEventListener("click", () => {
           if (k !== f.wo) { erst = false; t.disabled = true; t.classList.add("gut"); melde("Hier ist alles in Ordnung. Such weiter.", "no"); return; }
           sperren(); t.classList.add("offen"); melde("✔ Gefunden! Was stimmt hier nicht?", "ok"); const c = el.appendChild(h("div", "choices"));
