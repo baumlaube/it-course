@@ -424,6 +424,7 @@ details.woerter td { text-align: start; }
 /* Themenkarte noch in Planung: grau, gestrichelt (Farbe kommt, sobald das Thema gebaut wird; AKTIV in tools/themen.py) */
 .bereich.geplant a { --tf: var(--muted); }   /* am Link setzen, damit es auch im Dunkelmodus greift */
 .bereich.geplant a { border-style: dashed; border-top-style: solid; box-shadow: none; }
+.bereich.t7.geplant a { opacity: .62; }   /* Digitalpraxis ist selbst grau: geplante Karten blasser */
 .bereich.geplant a:hover, .bereich.geplant a:focus-visible { transform: none; }
 /* Jahrgangsleiste 7–10 (wie herrseibert.de, dort 5–10): die passenden Klassen in der Bereichsfarbe gefüllt */
 .jg { display: inline-flex; gap: 3px; vertical-align: middle; }
