@@ -7,3 +7,5 @@
 .ws-name { font-size: clamp(26px, 7vw, 44px); font-weight: 800; line-height: 1.2; margin: 6px 0 12px; color: var(--text); overflow-wrap: anywhere; min-height: 1.2em; }
 .tb-svg .du { fill: none; stroke-width: 1.2; } .tb-svg .di { fill: none; stroke-width: 3; }
 .ws-text { border: 2px solid var(--line); border-radius: 10px; padding: 4px 14px; margin: 10px 0; } .ws-text summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; } .ws-text p { max-width: 62ch; }
+.ws-rolle.hell { background: #fff; } .ws-breit { width: 100%; min-width: 640px; height: auto; display: block; }
+.ws-heft { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); margin: 12px 0 18px; } .ws-heft .blatt { background: #fff; color: #222; border: 1px solid #999; padding: 16px; min-height: 230px; } .ws-heft p { margin: 0 0 8px; font-size: 14px; line-height: 1.4; } .ws-heft .u1 { font-size: var(--g1, 17px); line-height: 1.15; font-weight: 700; color: var(--u1, #111); } .ws-heft .u2 { font-weight: var(--d2, 700); color: var(--u1, #111); margin-top: 12px; }

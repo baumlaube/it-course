@@ -52,5 +52,17 @@
     los();
   }
 
-  window.Werkstatt = { neu, knopf, wahl, dickte, bandname };
+  /* Formatvorlagen: eine Vorlage ändern, alle Überschriften im kleinen Heft ändern sich. */
+  function vorlagen(el) {
+    const R = [["Nudeln mit Tomatensoße", "250 g Nudeln, 1 Dose Tomaten", "Zwiebel weich braten, Tomaten dazu"], ["Pfannkuchen", "200 g Mehl, 350 ml Milch, 2 Eier", "Teig rühren, in der Pfanne backen"], ["Rote Linsensuppe", "150 g rote Linsen, 1 Karotte", "Alles 15 Minuten kochen"]];
+    const heft = neu("div", "ws-heft", R.map(([n, z, g]) => `<div class="blatt"><p class="u1">${n}</p><p class="u2">Zutaten</p><p>${z}</p><p class="u2">So geht es</p><p>${g}</p></div>`).join(""));
+    const reihe = neu("div", "ws-regler");
+    const feld = (name, werte, tun) => { const l = neu("label", "", name + " "), s = neu("select"); werte.forEach(([t, v]) => s.append(new Option(t, v))); s.addEventListener("change", () => tun(s.value)); l.append(s); reihe.append(l); };
+    feld("Überschrift 1:", [["schwarz", "#111"], ["rot", "#b0301f"], ["grün", "#1f5a53"], ["blau", "#2b3f9e"]], (v) => heft.style.setProperty("--u1", v));
+    feld("Größe:", [["klein", "17px"], ["mittel", "21px"], ["groß", "26px"]], (v) => heft.style.setProperty("--g1", v));
+    feld("Überschrift 2:", [["fett", "700"], ["dünn", "400"]], (v) => heft.style.setProperty("--d2", v));
+    el.append(reihe, heft);
+  }
+
+  window.Werkstatt = { vorlagen, neu, knopf, wahl, dickte, bandname };
 })();
