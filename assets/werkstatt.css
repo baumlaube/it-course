@@ -6,3 +6,4 @@
 .ws-regler { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin: 12px 0; } .ws-regler input[type="range"] { width: 220px; max-width: 100%; min-height: 44px; } .ws-regler input[type="text"], .ws-regler select { font: inherit; min-height: 44px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); max-width: 100%; }
 .ws-name { font-size: clamp(26px, 7vw, 44px); font-weight: 800; line-height: 1.2; margin: 6px 0 12px; color: var(--text); overflow-wrap: anywhere; min-height: 1.2em; }
 .tb-svg .du { fill: none; stroke-width: 1.2; } .tb-svg .di { fill: none; stroke-width: 3; }
+.ws-text { border: 2px solid var(--line); border-radius: 10px; padding: 4px 14px; margin: 10px 0; } .ws-text summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; } .ws-text p { max-width: 62ch; }
