@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabellen: vom Spiel zum Samentütchen · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Tabellen in LibreOffice Writer lernen: Zelle, Zeile, Spalte und fünf Stationen vom Spielplan bis zum Samentütchen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<link rel="canonical" href="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen.html">
+<meta property="og:title" content="Tabellen: vom Spiel zum Samentütchen · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Tabellen in LibreOffice Writer lernen: Zelle, Zeile, Spalte und fünf Stationen vom Spielplan bis zum Samentütchen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=f0edb25e96">
+<script src="../../assets/i18n.js?v=a631499461" data-page="dokumentgestaltung-klasse-7-tabellen" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/tabelle.css?v=fe2d4b8f4d">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/gestaltung.js?v=c2919ae498" defer></script>
+<script src="../../assets/tabelle.js?v=c9924fcfcd" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id), B = window.Bausteine;
+  document.querySelectorAll(".tb-zaehl").forEach((el) => Tabelle.plan(el, { zeilen: +el.dataset.zeilen, spalten: +el.dataset.spalten, tipp: el.dataset.tippText, ok: el.dataset.ok }));
+  if ($("sudoku")) Tabelle.sudoku($("sudoku"));
+  if ($("buchstabe")) Tabelle.buchstabe($("buchstabe"));
+  if ($("klick")) { const z = [["Apfel", "Birne", "Kirsche"], ["Hund", "Katze", "Maus"], ["rot", "blau", "gelb"], ["eins", "zwei", "drei"]], a = (aufgabe, richtig, ok) => (el) => B.anklicken(el, { aufgabe, zeilen: z, art: "zellen", richtig, ok });
+    B.folge($("klick"), [a("Klick alle Zellen der <strong>zweiten Zeile</strong> an.", ["1,0", "1,1", "1,2"], "✔ Die Zeile liegt waagrecht: Hund, Katze, Maus."),
+      a("Klick alle Zellen der <strong>dritten Spalte</strong> an.", ["0,2", "1,2", "2,2", "3,2"], "✔ Die Spalte steht senkrecht: Kirsche, Maus, gelb, drei."),
+      a("Klick die Zelle an, die in der <strong>dritten Zeile</strong> und in der <strong>ersten Spalte</strong> steht.", ["2,0"], "✔ Genau: rot.")]); }
+});
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="t2">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Dokumentgestaltung</a></li><li><a href="index.html">7. Klasse</a></li><li aria-current="page">Tabellen-Reihe</li></ol></nav>
+  <section class="hero bereichskopf t2">
+    <div>
+      <h1>Tabellen: vom Spiel zum Samentütchen</h1>
+      <p class="lead">Mit Tabellen kann man mehr bauen als Listen: Spielpläne, Gutscheine, sogar eine kleine Tüte. Du fängst einfach an und baust jedes Mal etwas Kniffligeres.</p>
+      <p class="werkzeuge"><span class="stufe s2">●● Sicher</span> <span class="t">Das übst du dabei:</span> <span class="chip werkzeug">Tabelle</span> <span class="chip werkzeug">Erst zählen</span> <span class="chip werkzeug">Rahmen</span> <span class="chip werkzeug">Basteln</span></p>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">1</span> Zelle, Zeile, Spalte</h2>
+    <p>Eine Tabelle besteht aus <strong>Zellen</strong>. Eine <strong>Zeile</strong> liegt waagrecht, von links nach rechts. Eine <strong>Spalte</strong> steht senkrecht, von oben nach unten.</p>
+    <svg class="tb-svg" viewBox="0 0 480 116" role="img" aria-label="Drei Tabellen. Links ist eine Zelle gefärbt, in der Mitte eine Zeile (waagrecht), rechts eine Spalte (senkrecht)."><rect x="6" y="6" width="34" height="24"/><rect x="40" y="6" width="34" height="24"/><rect x="74" y="6" width="34" height="24"/><rect x="108" y="6" width="34" height="24"/><rect x="6" y="30" width="34" height="24"/><rect class="an" x="40" y="30" width="34" height="24"/><rect x="74" y="30" width="34" height="24"/><rect x="108" y="30" width="34" height="24"/><rect x="6" y="54" width="34" height="24"/><rect x="40" y="54" width="34" height="24"/><rect x="74" y="54" width="34" height="24"/><rect x="108" y="54" width="34" height="24"/><text x="74" y="100" text-anchor="middle">Zelle</text><rect x="172" y="6" width="34" height="24"/><rect x="206" y="6" width="34" height="24"/><rect x="240" y="6" width="34" height="24"/><rect x="274" y="6" width="34" height="24"/><rect class="an" x="172" y="30" width="34" height="24"/><rect class="an" x="206" y="30" width="34" height="24"/><rect class="an" x="240" y="30" width="34" height="24"/><rect class="an" x="274" y="30" width="34" height="24"/><rect x="172" y="54" width="34" height="24"/><rect x="206" y="54" width="34" height="24"/><rect x="240" y="54" width="34" height="24"/><rect x="274" y="54" width="34" height="24"/><text x="240" y="100" text-anchor="middle">Zeile</text><rect x="338" y="6" width="34" height="24"/><rect class="an" x="372" y="6" width="34" height="24"/><rect x="406" y="6" width="34" height="24"/><rect x="440" y="6" width="34" height="24"/><rect x="338" y="30" width="34" height="24"/><rect class="an" x="372" y="30" width="34" height="24"/><rect x="406" y="30" width="34" height="24"/><rect x="440" y="30" width="34" height="24"/><rect x="338" y="54" width="34" height="24"/><rect class="an" x="372" y="54" width="34" height="24"/><rect x="406" y="54" width="34" height="24"/><rect x="440" y="54" width="34" height="24"/><text x="406" y="100" text-anchor="middle">Spalte</text></svg>
+    <p>Probier es aus:</p>
+    <div id="klick"></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">2</span> Erst zählen, dann bauen</h2>
+    <p>Schau dir das fertige Blatt an, bevor du eine Tabelle einfügst. Wie viele Zeilen hat es? Wie viele Spalten? Auch eine <strong>leere</strong> Zelle zählt mit. Zähl bei diesem Plan:</p>
+    <div class="tb-rolle"><table class="plain tb-plan-bild"><tbody><tr><th>Putzplan</th><th>Montag</th><th>Mittwoch</th><th>Freitag</th></tr><tr><th>Tafel</th><td>Mila</td><td>Emre</td><td></td></tr><tr><th>Boden</th><td></td><td>Jonas</td><td>Mila</td></tr></tbody></table></div>
+    <div class="tb-zaehl" data-zeilen="3" data-spalten="4" data-tipp-text="Die Überschriften zählen auch mit." data-ok="3 Zeilen und 4 Spalten. So machst du es ab jetzt bei jeder Tabelle."></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">3</span> Sich in der Tabelle bewegen</h2>
+    <table class="plain"><tbody><tr><th><kbd>Tab</kbd></th><td>zur nächsten Zelle</td></tr><tr><th><kbd>Umschalt</kbd> + <kbd>Tab</kbd></th><td>zurück zur Zelle davor</td></tr><tr><th>Pfeiltasten</th><td>nach oben, unten, links, rechts</td></tr><tr><th><kbd>Tab</kbd> in der letzten Zelle</th><td>Writer hängt eine neue Zeile an</td></tr><tr><th><kbd>Enter</kbd></th><td>neuer Absatz in <strong>derselben</strong> Zelle</td></tr></tbody></table>
+    <p>Klickst du in eine Tabelle, erscheint eine eigene <strong>Symbolleiste</strong> für Tabellen, meistens unten am Fenster. Alles steht auch im Menü <b>Tabelle</b>.</p>
+    <p><strong>Mehrere Zellen markieren:</strong> Klick in die erste Zelle, halte die Maustaste gedrückt und zieh bis zur letzten.</p>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">4</span> Deine Stationen</h2>
+    <p>Jede Station bringt etwas Neues. Am besten fängst du oben an.</p>
+    <ul class="tb-wege">
+      <li><a href="tabellen-stadt-land-fluss.html"><img src="../bilder/tabelle-stadt-land-fluss.png" alt="" loading="lazy"><div><h3>Stadt-Land-Fluss <span class="werkzeuge"><span class="stufe s1">● Basis</span></span></h3><p>Deine erste Tabelle. Danach spielt ihr damit.</p><p class="werkzeuge"><span class="chip werkzeug">Querformat</span><span class="chip werkzeug">Kopfzeile</span><span class="chip werkzeug">Tabelle einfügen</span><span class="chip werkzeug">Zeilen und Spalten</span></p></div></a></li>
+      <li><a href="tabellen-sudoku.html"><img src="../bilder/tabelle-sudoku.png" alt="" loading="lazy"><div><h3>Sudoku <span class="werkzeuge"><span class="stufe s1">● Basis</span></span></h3><p>Alle Zellen sind genau gleich groß. Das Rätsel holst du dir hier.</p><p class="werkzeuge"><span class="chip werkzeug">Zeilenhöhe</span><span class="chip werkzeug">Spaltenbreite</span><span class="chip werkzeug">Zellausrichtung</span><span class="chip werkzeug">Rahmenlinien</span></p></div></a></li>
+      <li><a href="tabellen-abreisszettel.html"><img src="../bilder/tabelle-abreisszettel-a.png" alt="" loading="lazy"><div><h3>Abreißgutscheine <span class="werkzeuge"><span class="stufe s2">●● Sicher</span></span></h3><p>Ein Blatt mit acht Gutscheinen zum Abreißen, für jemanden, den du magst.</p><p class="werkzeuge"><span class="chip werkzeug">Erst zählen</span><span class="chip werkzeug">Gedrehte Schrift</span><span class="chip werkzeug">Gestrichelte Linien</span><span class="chip werkzeug">Bild</span></p></div></a></li>
+      <li><a href="tabellen-samentuetchen.html"><img src="../bilder/tabelle-samentuetchen.png" alt="" loading="lazy"><div><h3>Samentütchen <span class="werkzeuge"><span class="stufe s3">●●● Profi</span></span></h3><p>Eine Tabelle, aus der eine kleine Tüte wird. Mit Schere und Kleber.</p><p class="werkzeuge"><span class="chip werkzeug">Erst zählen</span><span class="chip werkzeug">Verschiedene Größen</span><span class="chip werkzeug">Linien weglassen</span><span class="chip werkzeug">Basteln</span></p></div></a></li>
+      <li><a href="tabellen-tabu-karten.html"><img src="../bilder/tabelle-tabu-karten.png" alt="" loading="lazy"><div><h3>Tabu-Karten <span class="werkzeuge"><span class="stufe s4">★ Freiwillig</span></span></h3><p>Ein Kartenspiel mit Wörtern aus diesem Fach.</p><p class="werkzeuge"><span class="chip werkzeug">Erst zählen</span><span class="chip werkzeug">Formatierung übertragen</span><span class="chip werkzeug">Ausschneiden</span></p></div></a></li>
+    </ul>
+  </section>
+  <section class="card merke">
+    <h2>Merke</h2>
+    <ul><li>Zeile: waagrecht. Spalte: senkrecht. Zelle: ein einzelnes Feld.</li><li>Erst am fertigen Blatt zählen, dann die Tabelle einfügen.</li><li>Mit <kbd>Tab</kbd> springst du zur nächsten Zelle, nicht mit <kbd>Enter</kbd>.</li></ul>
+  </section>
+</div>
+
+  <p><a href="index.html">← Übersicht 7. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

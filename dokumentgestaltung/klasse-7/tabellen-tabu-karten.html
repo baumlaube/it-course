@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabu-Karten · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Ein Kartenspiel in LibreOffice Writer bauen: neun Karten in einer Tabelle, Formatierung übertragen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<link rel="canonical" href="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen-tabu-karten.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen-tabu-karten.html">
+<meta property="og:title" content="Tabu-Karten · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Ein Kartenspiel in LibreOffice Writer bauen: neun Karten in einer Tabelle, Formatierung übertragen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=f0edb25e96">
+<script src="../../assets/i18n.js?v=a631499461" data-page="dokumentgestaltung-klasse-7-tabellen-tabu-karten" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/tabelle.css?v=fe2d4b8f4d">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/gestaltung.js?v=c2919ae498" defer></script>
+<script src="../../assets/tabelle.js?v=c9924fcfcd" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id), B = window.Bausteine;
+  document.querySelectorAll(".tb-zaehl").forEach((el) => Tabelle.plan(el, { zeilen: +el.dataset.zeilen, spalten: +el.dataset.spalten, tipp: el.dataset.tippText, ok: el.dataset.ok }));
+  if ($("sudoku")) Tabelle.sudoku($("sudoku"));
+  if ($("buchstabe")) Tabelle.buchstabe($("buchstabe"));
+  if ($("klick")) { const z = [["Apfel", "Birne", "Kirsche"], ["Hund", "Katze", "Maus"], ["rot", "blau", "gelb"], ["eins", "zwei", "drei"]], a = (aufgabe, richtig, ok) => (el) => B.anklicken(el, { aufgabe, zeilen: z, art: "zellen", richtig, ok });
+    B.folge($("klick"), [a("Klick alle Zellen der <strong>zweiten Zeile</strong> an.", ["1,0", "1,1", "1,2"], "✔ Die Zeile liegt waagrecht: Hund, Katze, Maus."),
+      a("Klick alle Zellen der <strong>dritten Spalte</strong> an.", ["0,2", "1,2", "2,2", "3,2"], "✔ Die Spalte steht senkrecht: Kirsche, Maus, gelb, drei."),
+      a("Klick die Zelle an, die in der <strong>dritten Zeile</strong> und in der <strong>ersten Spalte</strong> steht.", ["2,0"], "✔ Genau: rot.")]); }
+});
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="t2">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Dokumentgestaltung</a></li><li><a href="index.html">7. Klasse</a></li><li aria-current="page">Tabellen-Reihe: Tabu-Karten</li></ol></nav>
+  <section class="hero bereichskopf t2">
+    <div>
+      <h1>Tabu-Karten</h1>
+      <p class="lead">Du erklärst ein Wort, aber die wichtigsten Wörter dafür sind verboten. Du baust die Karten und wiederholst dabei, was du in diesem Fach gelernt hast.</p>
+      <p class="werkzeuge"><span class="stufe s4">★ Freiwillig</span> <span class="t">Das übst du dabei:</span> <span class="chip werkzeug">Erst zählen</span> <span class="chip werkzeug">Formatierung übertragen</span> <span class="chip werkzeug">Ausschneiden</span></p>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">1</span> So sieht es aus</h2>
+    <div class="karte-druck"><img class="tb-bild" src="../bilder/tabelle-tabu-karten.png" alt="Ein Blatt mit neun Karten. Auf jeder steht oben ein Wort und darunter stehen vier verbotene Wörter.">
+      <ul><li>Oben groß: das Wort, das die anderen erraten.</li><li>Darunter: vier Wörter, die du nicht sagen darfst.</li><li>Gestrichelte Linien zum Ausschneiden.</li></ul></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">2</span> Erst zählen</h2>
+    <p>Wie viele Zeilen und Spalten hat das Blatt?</p>
+    <div class="tb-zaehl" data-zeilen="3" data-spalten="3" data-tipp-text="Eine Karte ist eine Zelle." data-ok="3 Zeilen und 3 Spalten, das sind neun Karten."></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">3</span> Such dir Wörter aus</h2>
+    <p>Nimm fünf Wörter aus der Liste und denk dir <strong>vier eigene</strong> aus. Überleg bei jedem: Womit würden es alle sofort erklären? Genau diese Wörter verbietest du. Sprecht euch ab, damit nicht alle dieselben Wörter nehmen.</p>
+    <details class="hilfe"><summary>Wörterliste öffnen</summary><div class="tb-rolle"><table class="plain"><thead><tr><th>Wort</th><th>Verboten</th></tr></thead><tbody><tr><th>Tabelle</th><td>Zeile · Spalte · Linien · Kasten</td></tr><tr><th>Passwort</th><td>geheim · anmelden · merken · Zeichen</td></tr><tr><th>Drucker</th><td>Papier · Tinte · Farbe · ausdrucken</td></tr><tr><th>Ordner</th><td>Datei · speichern · ablegen · sortieren</td></tr><tr><th>Tastatur</th><td>tippen · Buchstaben · Finger · Computer</td></tr><tr><th>Briefmarke</th><td>Post · kleben · Umschlag · Porto</td></tr><tr><th>E-Mail</th><td>Post · senden · Adresse · Betreff</td></tr><tr><th>Überschrift</th><td>oben · Text · groß · Titel</td></tr><tr><th>Cursor</th><td>Strich · blinken · tippen · Maus</td></tr><tr><th>Zelle</th><td>Tabelle · Kästchen · Zeile · Spalte</td></tr><tr><th>Kopfzeile</th><td>oben · Seite · Rand · jede</td></tr><tr><th>Papierkorb</th><td>löschen · Müll · werfen · leeren</td></tr><tr><th>Telefonnotiz</th><td>Anruf · aufschreiben · Zettel · zurückrufen</td></tr><tr><th>Sicherung</th><td>Kopie · Daten · verlieren · USB-Stick</td></tr><tr><th>Taschengeld</th><td>Eltern · ausgeben · sparen · Monat</td></tr><tr><th>Vortrag</th><td>sprechen · Klasse · vorne · Publikum</td></tr><tr><th>Bildschirm</th><td>sehen · Monitor · Computer · flach</td></tr><tr><th>Seitenrand</th><td>Blatt · Abstand · leer · Text</td></tr></tbody></table></div></details>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">4</span> In Writer – Schritt für Schritt</h2>
+    <p>Hängst du fest? Klapp die <strong>Hilfe</strong> beim Schritt auf.</p>
+    <div class="schritte">
+    <div class="schritt">
+      <h3><span class="nr">1</span> Seitenränder kleiner machen</h3>
+      <p>Neues Textdokument. Die Karten brauchen viel Platz. Stell alle vier Ränder auf <strong>1,5 cm</strong>.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Format › Seitenvorlage…</b>, Reiter <b>Seite</b></li><li>Bei <b>Seitenränder</b> viermal <b>1,5 cm</b></li><li><b>OK</b></li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">2</span> Tabelle einfügen</h3>
+      <p>Füge die Tabelle ein, so wie du gezählt hast. Jede Zeile wird <strong>8 cm</strong> hoch.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Tabelle › Tabelle einfügen…</b></li><li>Bei <b>Spalten</b> trägst du <b>3</b> ein, bei <b>Zeilen</b> <b>3</b>.</li><li><b>Einfügen</b></li></ol><ol><li>Markiere die ganze Tabelle. Menü <b>Tabelle › Auswählen › Tabelle</b></li><li>Menü <b>Tabelle › Größe › Zeilenhöhe…</b></li><li>Trag <b>8 cm</b> ein.</li><li>Nimm das Häkchen bei <b>dynamisch anpassen</b> weg. Dann bleibt die Höhe fest.</li><li><b>OK</b></li></ol></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Es gibt eine zweite Seite? Nimm 7,8 cm.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">3</span> Eine Karte fertig machen</h3>
+      <p>Gestalte zuerst nur die <strong>erste</strong> Karte: oben das Wort groß und fett, darunter die vier verbotenen Wörter. Alles zentriert.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Wort: Größe <b>20</b>, fett. Verbotene Wörter: Größe <b>14</b>. Nach jedem Wort drückst du <kbd>Enter</kbd>, denn alle bleiben in <b>derselben</b> Zelle.</p></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">4</span> Die anderen Karten schreiben</h3>
+      <p>Schreib jetzt alle Texte in die übrigen Zellen, noch ohne sie zu gestalten.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Mit <kbd>Tab</kbd> springst du zur nächsten Karte.</p></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">5</span> Aussehen übertragen</h3>
+      <p>Du musst nicht jede Karte neu einstellen. Mit dem <strong>Pinsel</strong> überträgst du das Aussehen.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Markiere das große Wort auf der ersten Karte.</li><li>Mach einen <b>Doppelklick</b> auf den Pinsel in der Symbolleiste. Er heißt <b>Formatierung übertragen</b>.</li><li>Markiere nacheinander die Wörter auf den anderen Karten. Jedes bekommt das gleiche Aussehen.</li><li>Mit <kbd>Esc</kbd> legst du den Pinsel weg.</li><li>Mach dasselbe mit den verbotenen Wörtern.</li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">6</span> In die Mitte und gestrichelt</h3>
+      <p>Markiere die <strong>ganze Tabelle</strong> und lass sie markiert. Drück <kbd>Strg</kbd> + <kbd>E</kbd>. Stell dann die vertikale Ausrichtung auf <strong>Zentriert</strong> und die Linien auf <strong>gestrichelt</strong>.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Klick in die Tabelle. Menü <b>Tabelle › Auswählen › Tabelle</b>.</p><ol><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Textfluss</b></li><li>Ganz unten bei <b>Vertikale Ausrichtung</b>: <b>Zentriert</b></li><li><b>OK</b></li></ol><ol><li>Klick in die Tabelle. Menü <b>Tabelle › Auswählen › Tabelle</b>.</li><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Umrandung</b></li><li>Unter <b>Voreinstellungen</b> klickst du das Bild mit <b>allen</b> Linien an: außen und innen.</li><li>Bei <b>Stil</b> wählst du eine <b>gestrichelte</b> Linie, bei <b>Breite</b> <b>0,75 pt</b>.</li><li><b>OK</b></li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">7</span> Speichern und drucken</h3>
+      <p>Speichere mit <kbd>Strg</kbd> + <kbd>S</kbd> in deinem Ordner. Name: <code>tabu-karten-vorname</code>. Schau vor dem Drucken in die Druckvorschau.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Menü <b>Datei › Druckvorschau</b> und danach <b>Datei › Drucken…</b>.</p></details>
+    </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">5</span> Bevor du druckst</h2>
+    <p>Öffne <b>Datei › Druckvorschau</b> und hak ab.</p>
+    <ul class="checklist"><li><label><input type="checkbox"> Neun Karten auf einer Seite.</label></li><li><label><input type="checkbox"> Alle Karten sehen gleich aus.</label></li><li><label><input type="checkbox"> Jede Karte hat genau vier verbotene Wörter.</label></li><li><label><input type="checkbox"> Vier Karten sind von mir.</label></li></ul>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">6</span> So wird gespielt</h2>
+    <p><strong>Du brauchst:</strong> Schere. Auf dickem Papier halten die Karten länger. Schwarz-weiß reicht.</p>
+    <ul><li>Bildet zwei Gruppen. Mischt alle Karten zu einem Stapel.</li><li>Einer zieht eine Karte und erklärt seiner Gruppe das Wort.</li><li>Dafür habt ihr eine Minute. Jemand aus der anderen Gruppe schaut auf die Uhr und auf die Karte. Fällt ein verbotenes Wort, ist die Karte verloren.</li><li>Auch Teile des gesuchten Wortes sind verboten.</li><li>Jedes erratene Wort zählt einen Punkt. Dann ist die andere Gruppe dran.</li></ul>
+  </section>
+  <section class="card merke">
+    <h2>Merke</h2>
+    <ul><li>Erst eine Zelle fertig gestalten, dann das Aussehen übertragen.</li><li>Doppelklick auf den Pinsel: Er bleibt an, bis du <kbd>Esc</kbd> drückst.</li></ul>
+  </section>
+  <nav class="pager"><a href="tabellen.html">← Alle Stationen</a></nav>
+</div>
+
+  <p><a href="index.html">← Übersicht 7. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

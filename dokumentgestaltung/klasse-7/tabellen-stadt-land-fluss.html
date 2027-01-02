@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stadt-Land-Fluss · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Einen Spielplan für Stadt-Land-Fluss in LibreOffice Writer bauen: Tabelle einfügen, Kopfzeile, Spalten ergänzen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<link rel="canonical" href="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen-stadt-land-fluss.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen-stadt-land-fluss.html">
+<meta property="og:title" content="Stadt-Land-Fluss · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Einen Spielplan für Stadt-Land-Fluss in LibreOffice Writer bauen: Tabelle einfügen, Kopfzeile, Spalten ergänzen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=f0edb25e96">
+<script src="../../assets/i18n.js?v=a631499461" data-page="dokumentgestaltung-klasse-7-tabellen-stadt-land-fluss" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/tabelle.css?v=fe2d4b8f4d">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/gestaltung.js?v=c2919ae498" defer></script>
+<script src="../../assets/tabelle.js?v=c9924fcfcd" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id), B = window.Bausteine;
+  document.querySelectorAll(".tb-zaehl").forEach((el) => Tabelle.plan(el, { zeilen: +el.dataset.zeilen, spalten: +el.dataset.spalten, tipp: el.dataset.tippText, ok: el.dataset.ok }));
+  if ($("sudoku")) Tabelle.sudoku($("sudoku"));
+  if ($("buchstabe")) Tabelle.buchstabe($("buchstabe"));
+  if ($("klick")) { const z = [["Apfel", "Birne", "Kirsche"], ["Hund", "Katze", "Maus"], ["rot", "blau", "gelb"], ["eins", "zwei", "drei"]], a = (aufgabe, richtig, ok) => (el) => B.anklicken(el, { aufgabe, zeilen: z, art: "zellen", richtig, ok });
+    B.folge($("klick"), [a("Klick alle Zellen der <strong>zweiten Zeile</strong> an.", ["1,0", "1,1", "1,2"], "✔ Die Zeile liegt waagrecht: Hund, Katze, Maus."),
+      a("Klick alle Zellen der <strong>dritten Spalte</strong> an.", ["0,2", "1,2", "2,2", "3,2"], "✔ Die Spalte steht senkrecht: Kirsche, Maus, gelb, drei."),
+      a("Klick die Zelle an, die in der <strong>dritten Zeile</strong> und in der <strong>ersten Spalte</strong> steht.", ["2,0"], "✔ Genau: rot.")]); }
+});
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="t2">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Dokumentgestaltung</a></li><li><a href="index.html">7. Klasse</a></li><li aria-current="page">Tabellen-Reihe: Stadt-Land-Fluss</li></ol></nav>
+  <section class="hero bereichskopf t2">
+    <div>
+      <h1>Stadt-Land-Fluss</h1>
+      <p class="lead">Du baust den Spielplan für ein Spiel, das fast jeder kennt. Danach druckt ihr ihn aus und spielt damit.</p>
+      <p class="werkzeuge"><span class="stufe s1">● Basis</span> <span class="t">Das übst du dabei:</span> <span class="chip werkzeug">Querformat</span> <span class="chip werkzeug">Kopfzeile</span> <span class="chip werkzeug">Tabelle einfügen</span> <span class="chip werkzeug">Zeilen und Spalten</span></p>
+    </div>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für diese Aufgabe</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">das Querformat</th><td>Die lange Seite des Blattes liegt unten.</td></tr><tr><th class="wort" lang="de">die Kopfzeile</th><td>Text ganz oben auf dem Blatt. Bei mehreren Seiten steht er auf jeder.</td></tr><tr><th class="wort" lang="de">die Kategorie</th><td>eine Gruppe von Dingen, z. B. Tiere</td></tr></tbody></table>
+  </details>
+  <section class="card">
+    <h2><span class="step-no">1</span> So sieht es aus</h2>
+    <div class="karte-druck"><img class="tb-bild quer" src="../bilder/tabelle-stadt-land-fluss.png" alt="Spielplan im Querformat: Kopfzeile mit Name und Datum, Überschrift, Tabelle mit den Spalten Stadt, Land, Fluss, Tier, Name, Beruf, Punkte.">
+      <ul><li>Oben in der Kopfzeile: Platz für Name und Datum.</li><li>Eine Zeile für die Überschriften.</li><li>Zehn Zeilen für zehn Runden.</li><li>Ganz unten eine Zeile für die Summe.</li></ul></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">2</span> Erst zählen</h2>
+    <p>Wie viele Zeilen und Spalten hat die Tabelle auf dem Bild?</p>
+    <div class="tb-zaehl" data-zeilen="12" data-spalten="7" data-tipp-text="Rechne: Überschriften, zehn Runden, Summe." data-ok="12 Zeilen und 7 Spalten."></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">3</span> In Writer – Schritt für Schritt</h2>
+    <p>Hängst du fest? Klapp die <strong>Hilfe</strong> beim Schritt auf.</p>
+    <div class="schritte">
+    <div class="schritt">
+      <h3><span class="nr">1</span> Seite quer stellen</h3>
+      <p>Öffne ein neues Textdokument. Stell die Seite auf <strong>Querformat</strong>. So passen sieben Spalten gut nebeneinander.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Format › Seitenvorlage…</b>, Reiter <b>Seite</b></li><li>Bei <b>Ausrichtung</b>: <b>Querformat</b></li><li><b>OK</b></li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">2</span> Name in die Kopfzeile</h3>
+      <p>Die Kopfzeile steht ganz oben auf dem Blatt. Schalte sie ein und schreib <em>Name:</em> und <em>Datum:</em> hinein, jeweils mit einer Linie aus Unterstrichen.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Einfügen › Kopf-/Fußzeile › Kopfzeile › Standard</b></li><li>Schreib <b>Name:</b> und halte <kbd>Umschalt</kbd> + <kbd>-</kbd> gedrückt, bis die Linie lang genug ist.</li><li>Genauso machst du es mit <b>Datum:</b></li><li>Klick danach unten in die leere Seite.</li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">3</span> Überschrift schreiben</h3>
+      <p>Schreib <strong>Stadt – Land – Fluss</strong>, groß, fett und zentriert. Drück danach einmal <kbd>Enter</kbd> und stell die neue Zeile auf Größe 12, nicht fett.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Größe etwa <b>22</b>, fett mit <kbd>Strg</kbd> + <kbd>B</kbd>, zentriert mit <kbd>Strg</kbd> + <kbd>E</kbd>.</p></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">4</span> Tabelle einfügen</h3>
+      <p>Füge eine Tabelle ein, mit so vielen Zeilen und Spalten, wie du gezählt hast.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Tabelle › Tabelle einfügen…</b></li><li>Bei <b>Spalten</b> trägst du <b>7</b> ein, bei <b>Zeilen</b> <b>12</b>.</li><li><b>Einfügen</b></li></ol></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Die Tabelle hat 7 Zeilen und 12 Spalten? Dann hast du die Zahlen vertauscht. Drück <kbd>Strg</kbd> + <kbd>Z</kbd> und mach es noch einmal.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">5</span> Erste Zeile füllen</h3>
+      <p>Klick in die erste Zelle und schreib: <strong>Stadt · Land · Fluss · Tier · Name · Beruf · Punkte</strong>. Mit <kbd>Tab</kbd> springst du weiter.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Die Punkte dazwischen schreibst du nicht. Jedes Wort bekommt seine eigene Zelle.</p></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Die Zelle wird immer höher? Du hast <kbd>Enter</kbd> gedrückt. Nimm <kbd>Strg</kbd> + <kbd>Z</kbd> und dann <kbd>Tab</kbd>.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">6</span> Erste Zeile hervorheben</h3>
+      <p>Markiere die erste Zeile. Mach die Schrift <strong>fett</strong> und <strong>zentriert</strong>. Gib den Zellen eine helle Farbe.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Klick in die erste Zeile. Menü <b>Tabelle › Auswählen › Zeile</b></li><li>Fett mit <kbd>Strg</kbd> + <kbd>B</kbd>, zentriert mit <kbd>Strg</kbd> + <kbd>E</kbd></li><li>In der Tabellen-Symbolleiste: <b>Hintergrundfarbe der Tabellenzelle</b>. Nimm eine helle Farbe, damit man die Schrift gut lesen kann.</li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">7</span> Platz zum Schreiben schaffen</h3>
+      <p>Ihr schreibt mit der Hand. Dafür müssen die Zeilen höher sein: <strong>1,15 cm</strong>.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Markiere die ganze Tabelle. Menü <b>Tabelle › Auswählen › Tabelle</b></li><li>Menü <b>Tabelle › Größe › Zeilenhöhe…</b></li><li>Trag <b>1,15 cm</b> ein.</li><li>Nimm das Häkchen bei <b>dynamisch anpassen</b> weg. Dann bleibt die Höhe fest.</li><li><b>OK</b></li></ol><p>Auf dem Bild stehen die Wörter auch in der Höhe in der Mitte. So geht das:</p><ol><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Textfluss</b></li><li>Ganz unten bei <b>Vertikale Ausrichtung</b>: <b>Zentriert</b></li><li><b>OK</b></li></ol></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Es gibt jetzt eine zweite Seite? Nimm 1,1 cm.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">8</span> Summe</h3>
+      <p>Schreib in die letzte Zeile in die vorletzte Zelle <strong>Summe</strong>. Daneben rechnet ihr am Schluss die Punkte zusammen.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Die vorletzte Zelle steht unter <b>Beruf</b>. Mach das Wort fett und zentriert.</p></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">9</span> Eine eigene Kategorie</h3>
+      <p>Einigt euch in eurer Spielgruppe auf eine eigene Kategorie, zum Beispiel <em>Essen</em>, <em>Sportart</em> oder <em>Ausrede</em>. Füge dafür zwischen <strong>Beruf</strong> und <strong>Punkte</strong> eine neue Spalte ein.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Klick in die Spalte <b>Beruf</b>.</li><li>Menü <b>Tabelle › Einfügen › Spalten danach</b></li><li>Schreib oben eure Kategorie hinein.</li><li>Lösch das Wort <b>Summe</b> unten und schreib es eine Zelle weiter rechts neu. Es soll direkt neben der Punkte-Spalte stehen.</li><li>Sind die Spalten verschieden breit? Markiere die Tabelle: <b>Tabelle › Größe › Spalten gleichmäßig verteilen</b>.</li></ol></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Die Spalte ist am falschen Platz? Klick hinein und wähle <b>Tabelle › Löschen › Spalten</b>.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">10</span> Speichern und drucken</h3>
+      <p>Speichere mit <kbd>Strg</kbd> + <kbd>S</kbd> in deinem Ordner. Name: <code>stadt-land-fluss-vorname</code>. Schau vor dem Drucken in die Druckvorschau.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Menü <b>Datei › Druckvorschau</b> und danach <b>Datei › Drucken…</b>.</p></details>
+    </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">4</span> Bevor du druckst</h2>
+    <p>Öffne <b>Datei › Druckvorschau</b> und hak ab.</p>
+    <ul class="checklist"><li><label><input type="checkbox"> Die Seite ist quer und es gibt nur <strong>eine</strong> Seite.</label></li><li><label><input type="checkbox"> Name und Datum stehen in der Kopfzeile.</label></li><li><label><input type="checkbox"> Jedes Wort steht in einer eigenen Zelle.</label></li><li><label><input type="checkbox"> Die erste Zeile ist fett, zentriert und farbig.</label></li><li><label><input type="checkbox"> Unsere eigene Kategorie steht vor den Punkten.</label></li></ul>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">5</span> Jetzt wird gespielt</h2>
+    <ul><li>Spielt zu dritt, zu viert oder zu fünft. Jeder hat ein Blatt.</li><li>Zieht hier einen Buchstaben. Alle suchen Wörter, die damit anfangen.</li><li>Wer zuerst fertig ist, ruft <strong>Stopp</strong>.</li><li>Hat sonst niemand dein Wort: 10 Punkte. Hat noch jemand dein Wort: 5 Punkte. Leer oder falsch: 0 Punkte.</li><li>Nach zehn Runden rechnet jeder seine Summe aus.</li></ul>
+    <div id="buchstabe"></div>
+  </section>
+  <section class="card frei">
+    <h2><span class="badge expedition">★ Freiwillig</span> Noch Zeit?</h2>
+    <ul><li>Spielt eine Runde, in der statt Städten nur Orte aus Bayern zählen.</li><li>Speichere eine zweite Fassung mit drei eigenen Kategorien.</li></ul>
+  </section>
+  <section class="card merke">
+    <h2>Merke</h2>
+    <ul><li>Neue Tabelle: <b>Tabelle › Tabelle einfügen…</b></li><li>Neue Spalte oder Zeile: <b>Tabelle › Einfügen</b>. Weg damit: <b>Tabelle › Löschen</b></li><li>Was auf jeder Seite oben stehen soll, gehört in die Kopfzeile.</li></ul>
+  </section>
+  <nav class="pager"><a href="tabellen.html">← Alle Stationen</a><a href="tabellen-sudoku.html">Weiter: Sudoku →</a></nav>
+</div>
+
+  <p><a href="index.html">← Übersicht 7. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

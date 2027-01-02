@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Ein Sudoku in LibreOffice Writer bauen: feste Zeilenhöhe, Spaltenbreite, Rahmenlinien. Mit Rätseln in drei Stufen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<link rel="canonical" href="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen-sudoku.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen-sudoku.html">
+<meta property="og:title" content="Sudoku · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Ein Sudoku in LibreOffice Writer bauen: feste Zeilenhöhe, Spaltenbreite, Rahmenlinien. Mit Rätseln in drei Stufen. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=f0edb25e96">
+<script src="../../assets/i18n.js?v=a631499461" data-page="dokumentgestaltung-klasse-7-tabellen-sudoku" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/tabelle.css?v=fe2d4b8f4d">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/gestaltung.js?v=c2919ae498" defer></script>
+<script src="../../assets/tabelle.js?v=c9924fcfcd" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id), B = window.Bausteine;
+  document.querySelectorAll(".tb-zaehl").forEach((el) => Tabelle.plan(el, { zeilen: +el.dataset.zeilen, spalten: +el.dataset.spalten, tipp: el.dataset.tippText, ok: el.dataset.ok }));
+  if ($("sudoku")) Tabelle.sudoku($("sudoku"));
+  if ($("buchstabe")) Tabelle.buchstabe($("buchstabe"));
+  if ($("klick")) { const z = [["Apfel", "Birne", "Kirsche"], ["Hund", "Katze", "Maus"], ["rot", "blau", "gelb"], ["eins", "zwei", "drei"]], a = (aufgabe, richtig, ok) => (el) => B.anklicken(el, { aufgabe, zeilen: z, art: "zellen", richtig, ok });
+    B.folge($("klick"), [a("Klick alle Zellen der <strong>zweiten Zeile</strong> an.", ["1,0", "1,1", "1,2"], "✔ Die Zeile liegt waagrecht: Hund, Katze, Maus."),
+      a("Klick alle Zellen der <strong>dritten Spalte</strong> an.", ["0,2", "1,2", "2,2", "3,2"], "✔ Die Spalte steht senkrecht: Kirsche, Maus, gelb, drei."),
+      a("Klick die Zelle an, die in der <strong>dritten Zeile</strong> und in der <strong>ersten Spalte</strong> steht.", ["2,0"], "✔ Genau: rot.")]); }
+});
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="t2">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Dokumentgestaltung</a></li><li><a href="index.html">7. Klasse</a></li><li aria-current="page">Tabellen-Reihe: Sudoku</li></ol></nav>
+  <section class="hero bereichskopf t2">
+    <div>
+      <h1>Sudoku</h1>
+      <p class="lead">Du baust ein Sudoku mit genau gleich großen Zellen und dicken Linien. Dann löst du es selbst oder schenkst es jemandem.</p>
+      <p class="werkzeuge"><span class="stufe s1">● Basis</span> <span class="t">Das übst du dabei:</span> <span class="chip werkzeug">Zeilenhöhe</span> <span class="chip werkzeug">Spaltenbreite</span> <span class="chip werkzeug">Zellausrichtung</span> <span class="chip werkzeug">Rahmenlinien</span></p>
+    </div>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für diese Aufgabe</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">das Sudoku</th><td>ein Zahlenrätsel aus 9 mal 9 Feldern</td></tr><tr><th class="wort" lang="de">quadratisch</th><td>gleich breit wie hoch</td></tr><tr><th class="wort" lang="de">die Umrandung</th><td>So nennt Writer die Linien um die Zellen.</td></tr><tr><th class="wort" lang="de">pt (Punkt)</th><td>ein sehr kleines Maß für Schrift und Linien</td></tr></tbody></table>
+  </details>
+  <section class="card">
+    <h2><span class="step-no">1</span> So sieht es aus</h2>
+    <div class="karte-druck"><img class="tb-bild" src="../bilder/tabelle-sudoku.png" alt="Sudoku: 9 mal 9 Zellen, dicke Linien um jeden Block aus 3 mal 3 Zellen, einige Zahlen sind eingetragen.">
+      <ul><li>9 Zeilen und 9 Spalten, alle Zellen gleich groß.</li><li>Dicke Linien teilen das Feld in neun Kästen.</li><li><strong>So geht das Rätsel:</strong> In jeder Zeile, in jeder Spalte und in jedem dicken Kasten kommt jede Zahl von 1 bis 9 genau einmal vor.</li></ul></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">2</span> Hol dir dein Rätsel</h2>
+    <p>Such dir aus, wie schwer es sein soll. Jedes Rätsel hat genau eine Lösung. Lass die Seite offen, du brauchst die Zahlen in Schritt 7.</p>
+    <div id="sudoku"></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">3</span> In Writer – Schritt für Schritt</h2>
+    <p>Hängst du fest? Klapp die <strong>Hilfe</strong> beim Schritt auf.</p>
+    <div class="schritte">
+    <div class="schritt">
+      <h3><span class="nr">1</span> Überschrift und Tabelle</h3>
+      <p>Neues Textdokument, Überschrift <strong>Sudoku</strong>, darunter die Rätsel-Nummer. Dann fügst du eine Tabelle mit <strong>9 Zeilen und 9 Spalten</strong> ein.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Tabelle › Tabelle einfügen…</b></li><li>Bei <b>Spalten</b> trägst du <b>9</b> ein, bei <b>Zeilen</b> <b>9</b>.</li><li><b>Einfügen</b></li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">2</span> Breite festlegen</h3>
+      <p>Jede Zelle soll 1,5 cm breit sein. Neun Zellen sind dann zusammen <strong>13,5 cm</strong> breit. Stell diese Breite ein und setz die Tabelle in die Mitte.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Tabelle</b></li><li>Zuerst bei <b>Ausrichtung</b>: <b>Mitte</b>. Erst dann lässt sich die Breite ändern.</li><li>Bei <b>Breite</b>: <b>13,5 cm</b>, dann <b>OK</b></li></ol></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Das Feld Breite ist grau? Stell zuerst die Ausrichtung auf <b>Mitte</b>.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">3</span> Höhe festlegen</h3>
+      <p>Jetzt sollen die Zellen auch <strong>1,5 cm</strong> hoch sein. Dann sind sie quadratisch.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Markiere die ganze Tabelle. Menü <b>Tabelle › Auswählen › Tabelle</b></li><li>Menü <b>Tabelle › Größe › Zeilenhöhe…</b></li><li>Trag <b>1,5 cm</b> ein.</li><li>Nimm das Häkchen bei <b>dynamisch anpassen</b> weg. Dann bleibt die Höhe fest.</li><li><b>OK</b></li></ol></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Die Zeilen werden beim Schreiben größer? Dann ist das Häkchen bei <b>dynamisch anpassen</b> noch gesetzt.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">4</span> Zahlen in die Mitte</h3>
+      <p>Markiere die ganze Tabelle. Schriftgröße <strong>22</strong>, zentriert mit <kbd>Strg</kbd> + <kbd>E</kbd>. Jetzt stehen die Zahlen in der Mitte, aber noch oben in der Zelle. Auch das stellst du um.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Textfluss</b></li><li>Ganz unten bei <b>Vertikale Ausrichtung</b>: <b>Zentriert</b></li><li><b>OK</b></li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">5</span> Dicke Linie außen herum</h3>
+      <p>Um die ganze Tabelle kommt eine <strong>dicke</strong> Linie. Die Linien innen bleiben dünn.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Klick in die Tabelle. Menü <b>Tabelle › Auswählen › Tabelle</b>.</li><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Umrandung</b></li><li>Bei <b>Voreinstellungen</b> nimmst du das <b>letzte</b> Bild. Es ändert nur die äußeren Linien.</li><li><b>Breite</b>: <b>2,25 pt</b>, dann <b>OK</b></li></ol></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Alle Linien sind dick oder die inneren sind weg? Drück <kbd>Strg</kbd> + <kbd>Z</kbd> und nimm das letzte Bild.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">6</span> Dicke Linien innen</h3>
+      <p>Markiere die Zeilen <strong>4, 5 und 6</strong> und gib ihnen außen herum dieselbe dicke Linie. Danach machst du es genauso mit den Spalten <strong>4, 5 und 6</strong>. So entstehen neun Kästen.<svg class="tb-svg klein" viewBox="0 0 150 150" role="img" aria-label="Sudoku-Gitter mit dicken Linien nach jeder dritten Zeile und Spalte"><path class="d dick" d="M6 6V141M6 6H141"/><path class="d" d="M21 6V141M6 21H141"/><path class="d" d="M36 6V141M6 36H141"/><path class="d dick" d="M51 6V141M6 51H141"/><path class="d" d="M66 6V141M6 66H141"/><path class="d" d="M81 6V141M6 81H141"/><path class="d dick" d="M96 6V141M6 96H141"/><path class="d" d="M111 6V141M6 111H141"/><path class="d" d="M126 6V141M6 126H141"/><path class="d dick" d="M141 6V141M6 141H141"/></svg></p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Zeilen markieren: Klick in die erste Zelle der 4. Zeile und zieh bis zur letzten Zelle der 6. Zeile.</li><li><b>Tabelle › Eigenschaften…</b>, Reiter <b>Umrandung</b>, wieder das <b>letzte</b> Bild, <b>Breite</b> <b>2,25 pt</b>, <b>OK</b></li><li>Spalten markieren: Klick in die oberste Zelle der 4. Spalte und zieh bis zur untersten Zelle der 6. Spalte. Dann dasselbe noch einmal.</li></ol></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Die dicke Linie ist an der falschen Stelle? Dick ist sie nach der 3. und nach der 6. Zeile und Spalte. <kbd>Strg</kbd> + <kbd>Z</kbd>, neu markieren.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">7</span> Zahlen eintragen</h3>
+      <p>Übertrag dein Rätsel. Leere Felder überspringst du mit <kbd>Tab</kbd>. Vergleich am Ende Zeile für Zeile.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Lies zu zweit: Einer liest die Zeile vor, zum Beispiel „leer, 4, 7, 3“, der andere schaut auf die Tabelle.</p></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Unten ist eine zehnte Zeile dazugekommen? Du hast in der letzten Zelle <kbd>Tab</kbd> gedrückt. <kbd>Strg</kbd> + <kbd>Z</kbd> nimmt sie weg.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">8</span> Speichern und drucken</h3>
+      <p>Speichere mit <kbd>Strg</kbd> + <kbd>S</kbd> in deinem Ordner. Name: <code>sudoku-vorname</code>. Schau vor dem Drucken in die Druckvorschau.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Menü <b>Datei › Druckvorschau</b> und danach <b>Datei › Drucken…</b>.</p></details>
+    </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">4</span> Bevor du druckst</h2>
+    <p>Öffne <b>Datei › Druckvorschau</b> und hak ab.</p>
+    <ul class="checklist"><li><label><input type="checkbox"> Alle Zellen sind gleich groß und quadratisch.</label></li><li><label><input type="checkbox"> Die Zahlen stehen genau in der Mitte.</label></li><li><label><input type="checkbox"> Neun Kästen haben eine dicke Linie außen herum.</label></li><li><label><input type="checkbox"> Alle Zahlen stimmen mit dem Rätsel überein.</label></li><li><label><input type="checkbox"> Die Rätsel-Nummer steht auf dem Blatt.</label></li></ul>
+  </section>
+  <section class="card frei">
+    <h2><span class="badge expedition">★ Freiwillig</span> Noch Zeit?</h2>
+    <ul><li>Nimm ein schwereres Rätsel. Die Tabelle hast du schon, du tauschst nur die Zahlen und die Nummer.</li><li>Gestalte drei Rätsel auf drei Seiten als kleines Rätselheft für jemanden, der gern knobelt.</li></ul>
+  </section>
+  <section class="card merke">
+    <h2>Merke</h2>
+    <ul><li>Feste Höhe: <b>Tabelle › Größe › Zeilenhöhe…</b>, Häkchen bei <b>dynamisch anpassen</b> weg.</li><li>Für die Breite stellst du zuerst die Ausrichtung auf <b>Mitte</b>.</li><li>Markierte Zellen: Nur ihre Linien ändern sich. Ist nichts markiert, ändert Writer die Linien der ganzen Tabelle.</li></ul>
+  </section>
+  <nav class="pager"><a href="tabellen.html">← Alle Stationen</a><a href="tabellen-abreisszettel.html">Weiter: Abreißgutscheine →</a></nav>
+</div>
+
+  <p><a href="index.html">← Übersicht 7. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>

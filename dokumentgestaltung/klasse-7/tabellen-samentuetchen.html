@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samentütchen · Wirtschaft und Kommunikation (WiK)</title>
+<meta name="description" content="Aus einer Tabelle in LibreOffice Writer wird ein Samentütchen zum Falten und Kleben. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<link rel="canonical" href="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen-samentuetchen.html">
+<!-- vorschau -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wirtschaft und Kommunikation (WiK)">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://it.herrseibert.de/dokumentgestaltung/klasse-7/tabellen-samentuetchen.html">
+<meta property="og:title" content="Samentütchen · Wirtschaft und Kommunikation (WiK)">
+<meta property="og:description" content="Aus einer Tabelle in LibreOffice Writer wird ein Samentütchen zum Falten und Kleben. Freier Kurs Wirtschaft und Kommunikation (WiK), Klasse 7.">
+<meta property="og:image" content="https://it.herrseibert.de/vorschau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wirtschaft und Kommunikation (WiK) – freier Kurs für die Klassen 7 bis 10">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /vorschau -->
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/kurs.css?v=f0edb25e96">
+<script src="../../assets/i18n.js?v=a631499461" data-page="dokumentgestaltung-klasse-7-tabellen-samentuetchen" data-langs="de"></script>
+<script src="../../assets/kurs.js?v=e63a3161b4"></script>
+<link rel="stylesheet" href="../../assets/bausteine.css?v=1f42610f18">
+<link rel="stylesheet" href="../../assets/tabelle.css?v=fe2d4b8f4d">
+<script src="../../assets/bausteine.js?v=0591025c46" defer></script>
+<script src="../../assets/gestaltung.js?v=c2919ae498" defer></script>
+<script src="../../assets/tabelle.js?v=c9924fcfcd" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const $ = (id) => document.getElementById(id), B = window.Bausteine;
+  document.querySelectorAll(".tb-zaehl").forEach((el) => Tabelle.plan(el, { zeilen: +el.dataset.zeilen, spalten: +el.dataset.spalten, tipp: el.dataset.tippText, ok: el.dataset.ok }));
+  if ($("sudoku")) Tabelle.sudoku($("sudoku"));
+  if ($("buchstabe")) Tabelle.buchstabe($("buchstabe"));
+  if ($("klick")) { const z = [["Apfel", "Birne", "Kirsche"], ["Hund", "Katze", "Maus"], ["rot", "blau", "gelb"], ["eins", "zwei", "drei"]], a = (aufgabe, richtig, ok) => (el) => B.anklicken(el, { aufgabe, zeilen: z, art: "zellen", richtig, ok });
+    B.folge($("klick"), [a("Klick alle Zellen der <strong>zweiten Zeile</strong> an.", ["1,0", "1,1", "1,2"], "✔ Die Zeile liegt waagrecht: Hund, Katze, Maus."),
+      a("Klick alle Zellen der <strong>dritten Spalte</strong> an.", ["0,2", "1,2", "2,2", "3,2"], "✔ Die Spalte steht senkrecht: Kirsche, Maus, gelb, drei."),
+      a("Klick die Zelle an, die in der <strong>dritten Zeile</strong> und in der <strong>ersten Spalte</strong> steht.", ["2,0"], "✔ Genau: rot.")]); }
+});
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="logo" src="../../favicon.svg" alt="" width="34" height="34"> WiK <span>· Wirtschaft und Kommunikation</span></a>
+    <span class="spacer"></span>
+    <button class="theme-btn" type="button" aria-label="Hell oder dunkel umschalten">◐ Hell/Dunkel</button>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="t2">
+  <nav class="pfad" aria-label="Pfad"><ol><li><a href="../../index.html">Startseite</a></li><li><a href="../index.html">Dokumentgestaltung</a></li><li><a href="index.html">7. Klasse</a></li><li aria-current="page">Tabellen-Reihe: Samentütchen</li></ol></nav>
+  <section class="hero bereichskopf t2">
+    <div>
+      <h1>Samentütchen</h1>
+      <p class="lead">Du baust eine kleine Tüte für Blumensamen, mit Bild vorn und Anleitung hinten. Flach auf dem Papier ist sie nichts anderes als eine Tabelle.</p>
+      <p class="werkzeuge"><span class="stufe s3">●●● Profi</span> <span class="t">Das übst du dabei:</span> <span class="chip werkzeug">Erst zählen</span> <span class="chip werkzeug">Verschiedene Größen</span> <span class="chip werkzeug">Linien weglassen</span> <span class="chip werkzeug">Basteln</span></p>
+    </div>
+  </section>
+  <details class="card woerter">
+    <summary><span class="t">📖 Wörter für diese Aufgabe</span></summary>
+    <table class="plain"><tbody><tr><th class="wort" lang="de">säen</th><td>Samen in die Erde bringen (du säst)</td></tr><tr><th class="wort" lang="de">die Lasche</th><td>ein schmales Stück Papier zum Kleben</td></tr><tr><th class="wort" lang="de">die Klappe</th><td>Damit machst du die Tüte oben zu.</td></tr><tr><th class="wort" lang="de">keimen</th><td>Aus dem Samen wächst eine kleine Pflanze.</td></tr></tbody></table>
+  </details>
+  <section class="card">
+    <h2><span class="step-no">1</span> Schau genau hin</h2>
+    <p>So liegt die Tüte flach auf dem Blatt. Such die Teile:</p>
+    <div class="karte-druck"><img class="tb-bild" src="../bilder/tabelle-samentuetchen.png" alt="Flache Tüte: in der Mitte die Vorderseite mit Sonnenblume, rechts die Rückseite mit Anleitung, links und unten Klebelaschen, rechts oben die Klappe.">
+      <ul><li><strong>Vorderseite</strong> in der Mitte</li><li><strong>Rückseite</strong> rechts daneben</li><li><strong>Klappe</strong> über der Rückseite</li><li><strong>zwei Klebelaschen</strong>, links und unten</li><li><strong>Achtung:</strong> Hier heißt gestrichelt <strong>falten</strong>. Geschnitten wird an den durchgezogenen Linien.</li></ul></div>
+    <p>Und so wird daraus eine Tüte:</p>
+    <svg class="tb-svg" viewBox="0 0 560 166" role="img" aria-label="Vier Bilder: ausgeschnittene Form, beide Laschen nach hinten geklappt, Rückseite nach hinten geklebt, Klappe nach vorn gefaltet."><g transform="translate(4 8)"><path d="M8 28H62V14H104V102H62V116H20V102H8Z"/><rect class="an" x="20" y="28" width="42" height="74"/><path class="st" d="M62 28V102M62 28H104M20 102H62M20 28V102"/><text x="58" y="150" text-anchor="middle">1 Ausschneiden</text></g><g transform="translate(144 8)"><path d="M20 28H62V14H104V102H20Z"/><rect class="an" x="20" y="28" width="42" height="74"/><path class="st" d="M62 28H104"/><text x="58" y="150" text-anchor="middle">2 Laschen um</text></g><g transform="translate(284 8)"><rect x="37" y="14" width="42" height="14"/><rect class="an" x="37" y="28" width="42" height="74"/><text x="58" y="150" text-anchor="middle">3 Rückseite um</text></g><g transform="translate(424 8)"><rect class="an" x="37" y="28" width="42" height="74"/><rect x="37" y="28" width="42" height="14"/><text x="58" y="150" text-anchor="middle">4 Zuklappen</text></g></svg>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">2</span> Erst zählen</h2>
+    <p>Denk dir ein Rechteck genau um die ganze Form. Alle Linien gehen bis zu diesem Rechteck weiter. Wie viele Zeilen und Spalten hat die Tabelle?</p>
+    <div class="tb-zaehl" data-zeilen="3" data-spalten="3" data-tipp-text="Nimm das Rechteck um die Form, nicht das ganze Blatt. Auch die leeren Felder sind Zellen." data-ok="3 Zeilen und 3 Spalten, also 9 Zellen. Fünf davon braucht die Tüte, vier bleiben leer."></div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">3</span> Such dir eine Pflanze aus</h2>
+    <p>Klick auf ein Bild, dann wird es gespeichert. Mit <strong>Kopieren</strong> holst du dir die Anleitung.</p>
+    <div class="tb-samen">
+      <div class="tb-same"><a href="../../downloads/dokumentgestaltung/sonnenblume.png" download data-tipp="Klick speichert das Bild."><img src="../../downloads/dokumentgestaltung/sonnenblume.png" alt="Zeichnung: Sonnenblume" width="110" height="110" loading="lazy"></a><div><h3>Sonnenblume</h3><p>Wird größer als du.</p>      <div class="spruch"><p class="verse">So säst du<br>Wann? Im Mai, wenn es nachts nicht mehr friert.<br>Wo? Draußen an einem sonnigen Platz.<br>Wie tief? 2 bis 3 cm.<br>Abstand: etwa 50 cm.<br>Danach: gut gießen. Ist es windig, hilft ein Stab.</p><button class="btn secondary kopieren" type="button" data-text="So säst du
+Wann? Im Mai, wenn es nachts nicht mehr friert.
+Wo? Draußen an einem sonnigen Platz.
+Wie tief? 2 bis 3 cm.
+Abstand: etwa 50 cm.
+Danach: gut gießen. Ist es windig, hilft ein Stab." data-tipp="Kopiert den Text. In Writer fügst du ihn unformatiert ein.">Kopieren</button></div>
+</div></div>
+      <div class="tb-same"><a href="../../downloads/dokumentgestaltung/ringelblume.png" download data-tipp="Klick speichert das Bild."><img src="../../downloads/dokumentgestaltung/ringelblume.png" alt="Zeichnung: Ringelblume" width="110" height="110" loading="lazy"></a><div><h3>Ringelblume</h3><p>Bienen mögen sie.</p>      <div class="spruch"><p class="verse">So säst du<br>Wann? Von April bis Juni.<br>Wo? Im Beet oder im Topf, gern sonnig.<br>Wie tief? Etwa 1 cm.<br>Abstand: etwa 20 cm.<br>Danach: gießen, wenn die Erde trocken ist.</p><button class="btn secondary kopieren" type="button" data-text="So säst du
+Wann? Von April bis Juni.
+Wo? Im Beet oder im Topf, gern sonnig.
+Wie tief? Etwa 1 cm.
+Abstand: etwa 20 cm.
+Danach: gießen, wenn die Erde trocken ist." data-tipp="Kopiert den Text. In Writer fügst du ihn unformatiert ein.">Kopieren</button></div>
+</div></div>
+      <div class="tb-same"><a href="../../downloads/dokumentgestaltung/kresse.png" download data-tipp="Klick speichert das Bild."><img src="../../downloads/dokumentgestaltung/kresse.png" alt="Zeichnung: Kresse" width="110" height="110" loading="lazy"></a><div><h3>Kresse</h3><p>Wächst auch auf der Fensterbank.</p>      <div class="spruch"><p class="verse">So säst du<br>Wann? Drinnen das ganze Jahr.<br>Wo? Auf feuchter Watte oder Erde am Fenster.<br>Wie tief? Nur aufstreuen. Kresse braucht Licht zum Keimen.<br>Abstand: Die Samen dürfen dicht liegen.<br>Danach: jeden Tag feucht halten.</p><button class="btn secondary kopieren" type="button" data-text="So säst du
+Wann? Drinnen das ganze Jahr.
+Wo? Auf feuchter Watte oder Erde am Fenster.
+Wie tief? Nur aufstreuen. Kresse braucht Licht zum Keimen.
+Abstand: Die Samen dürfen dicht liegen.
+Danach: jeden Tag feucht halten." data-tipp="Kopiert den Text. In Writer fügst du ihn unformatiert ein.">Kopieren</button></div>
+</div></div>
+    </div>
+    <p class="hinweis">Hast du andere Samen? Dann schreib die Anleitung selbst. Auf der gekauften Packung steht, wann und wie tief man sät.</p>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">4</span> In Writer – Schritt für Schritt</h2>
+    <p>Hängst du fest? Klapp die <strong>Hilfe</strong> beim Schritt auf.</p>
+    <div class="schritte">
+    <div class="schritt">
+      <h3><span class="nr">1</span> Tabelle einfügen</h3>
+      <p>Neues Textdokument. Schreib oben den Namen der Pflanze. Darunter kommt die Tabelle, so wie du gezählt hast.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Tabelle › Tabelle einfügen…</b></li><li>Bei <b>Spalten</b> trägst du <b>3</b> ein, bei <b>Zeilen</b> <b>3</b>.</li><li><b>Einfügen</b></li></ol></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">2</span> Breite der Spalten</h3>
+      <p>Die Tabelle ist <strong>17 cm</strong> breit. Die erste Spalte ist schmal: <strong>1,5 cm</strong>. Die beiden anderen sind gleich breit: <strong>7,75 cm</strong>.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Tabelle</b></li><li>Zuerst bei <b>Ausrichtung</b>: <b>Mitte</b>. Erst dann lässt sich die Breite ändern.</li><li>Bei <b>Breite</b>: <b>17 cm</b>, dann <b>OK</b></li></ol><p>Dann wieder <b>Tabelle › Eigenschaften…</b>, diesmal Reiter <b>Spalten</b>: Spalte 1 <b>1,5 cm</b>, Spalte 2 <b>7,75 cm</b>. Den Rest bekommt Spalte 3. Die beiden Häkchen darüber bleiben weg.</p></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Vorderseite und Rückseite sind verschieden breit? Dann passt die Tüte nicht zusammen.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">3</span> Höhe der Zeilen</h3>
+      <p>Oben und unten <strong>2 cm</strong>, in der Mitte <strong>11 cm</strong>.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Klick immer nur in die Zeile, um die es geht.</p><ol><li>Markiere nur die erste Zeile.</li><li>Menü <b>Tabelle › Größe › Zeilenhöhe…</b></li><li>Trag <b>2 cm</b> ein.</li><li>Nimm das Häkchen bei <b>dynamisch anpassen</b> weg. Dann bleibt die Höhe fest.</li><li><b>OK</b></li></ol><p>Danach genauso die zweite Zeile mit 11 cm und die dritte mit 2 cm.</p></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Die Zeilen werden beim Schreiben größer? Dann ist das Häkchen bei <b>dynamisch anpassen</b> noch gesetzt.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">4</span> Vorderseite</h3>
+      <p>Klick in die <strong>mittlere</strong> Zelle. Hier kommen Name, Bild und ein kurzer Satz hin, zentriert.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ul><li>Name: Größe <b>24</b>, fett, dann <kbd>Enter</kbd></li><li>Bild: <b>Einfügen › Bild…</b>, <b>Verankerung › Als Zeichen</b>, Breite <b>5,5 cm</b></li><li>Satz: Größe <b>13</b>, danach noch einmal <kbd>Enter</kbd>. So bleibt unten etwas Platz.</li></ul></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Das Bild ist größer als die Zelle? Stell zuerst die Breite ein.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">5</span> Rückseite</h3>
+      <p>Rechts neben der Vorderseite ist die Rückseite. Füge hier die Anleitung ein. Größe <strong>11</strong>, linksbündig.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Kopier den Text oben auf dieser Seite. Füge ihn mit <kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>Umschalt</kbd> + <kbd>V</kbd> unformatiert ein.</p><p>Der Text klebt am Rand? <b>Tabelle › Eigenschaften…</b>, Reiter <b>Umrandung</b>, <b>Innenabstand</b> <b>0,4 cm</b>. Das gilt dann für alle Zellen, und das ist in Ordnung.</p></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">6</span> Höhe ausrichten, Laschen beschriften</h3>
+      <p>Markiere die ganze Tabelle und stell die <strong>vertikale Ausrichtung</strong> auf Zentriert. Nur die Vorderseite stellst du danach auf <strong>Unten</strong>. So verdeckt die Klappe später nicht den Namen. Schreib klein <em>Klebelasche</em> in die linke und in die untere Lasche.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Textfluss</b></li><li>Ganz unten bei <b>Vertikale Ausrichtung</b>: <b>Zentriert</b></li><li><b>OK</b></li></ol><p>Für die gedrehte Schrift klickst du nur in die linke Lasche und markierst nichts. Dann wie bei den Abreißgutscheinen: Reiter <b>Textfluss</b>, <b>Vertikal (unten nach oben)</b>.</p></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">7</span> Erst alle Linien weg</h3>
+      <p>Vier Zellen gehören nicht zur Tüte. Darum nimmst du zuerst <strong>alle</strong> Linien weg. Danach bekommt jedes Teil der Tüte seine eigenen.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li>Klick in die Tabelle. Menü <b>Tabelle › Auswählen › Tabelle</b>.</li><li>Menü <b>Tabelle › Eigenschaften…</b>, Reiter <b>Umrandung</b></li><li>Bei <b>Voreinstellungen</b> das <b>erste</b> Bild (keine Linien), <b>OK</b></li></ol><p>Ganz helle Linien siehst du vielleicht noch. Die werden nicht gedruckt.</p></details>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">8</span> Linien für die Teile</h3>
+      <p>Jetzt bekommen die Teile ihre Linien zurück: außen <strong>durchgezogen</strong> zum Schneiden, zwischen zwei Teilen <strong>gestrichelt</strong> zum Falten. Mach es in dieser Reihenfolge.</p>
+      <details class="hilfe"><summary>Hilfe</summary><ol><li><b>Linke Lasche:</b> Klick hinein. <b>Tabelle › Auswählen › Zelle</b>. Reiter <b>Umrandung</b>: das <b>zweite</b> Bild (alle vier Ränder), <b>Breite</b> <b>0,75 pt</b>, <b>OK</b></li><li><b>Vorderseite und untere Lasche:</b> Markiere beide zusammen. Reiter <b>Umrandung</b>: das <b>vierte</b> Bild (außen und innen), <b>0,75 pt</b>. Klick dann in der Vorschau nur die Linie in der <b>Mitte</b> an und wähle bei <b>Stil</b> gestrichelt. <b>OK</b></li><li><b>Klappe und Rückseite:</b> Markiere beide zusammen und mach genau dasselbe.</li><li><b>Die ganze mittlere Zeile:</b> Markiere Lasche, Vorderseite und Rückseite. Klick in der Vorschau nur die <b>senkrechte</b> Linie in der Mitte an, <b>Stil</b> gestrichelt, <b>OK</b>. Damit sind beide senkrechten Faltlinien fertig.</li></ol><p>Graue Linien in der Vorschau heißen: Hier bleibt alles, wie es ist. Klappt eine Linie nicht? Die Tüte funktioniert trotzdem. Zeichne sie nach dem Drucken mit Stift und Lineal nach.</p></details>
+      <p class="fehler"><strong>Typischer Fehler:</strong> Es hat sich die ganze Tabelle geändert? Dann war nichts markiert. <kbd>Strg</kbd> + <kbd>Z</kbd>, erst markieren, dann den Reiter öffnen.</p>
+    </div>
+    <div class="schritt">
+      <h3><span class="nr">9</span> Speichern und drucken</h3>
+      <p>Speichere mit <kbd>Strg</kbd> + <kbd>S</kbd> in deinem Ordner. Name: <code>samentuetchen-vorname</code>. Schau vor dem Drucken in die Druckvorschau.</p>
+      <details class="hilfe"><summary>Hilfe</summary><p>Menü <b>Datei › Druckvorschau</b> und danach <b>Datei › Drucken…</b>.</p></details>
+    </div>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">5</span> Bevor du druckst</h2>
+    <p>Öffne <b>Datei › Druckvorschau</b> und hak ab.</p>
+    <ul class="checklist"><li><label><input type="checkbox"> Alles passt auf eine Seite.</label></li><li><label><input type="checkbox"> Vorderseite und Rückseite sind gleich breit.</label></li><li><label><input type="checkbox"> Die Anleitung ist vollständig: wann, wo, wie tief, Abstand.</label></li><li><label><input type="checkbox"> Oben auf der Vorderseite ist Platz. Dort liegt später die Klappe.</label></li><li><label><input type="checkbox"> Auf den Laschen steht nichts Wichtiges.</label></li><li><label><input type="checkbox"> Faltlinien sind gestrichelt.</label></li></ul>
+  </section>
+  <section class="card">
+    <h2><span class="step-no">6</span> Ausschneiden und kleben</h2>
+    <p><strong>Du brauchst:</strong> Schere, Klebestift, Lineal, normales Papier. Schwarz-weiß geht auch, dann kannst du die Blume selbst ausmalen.</p>
+    <svg class="tb-svg" viewBox="0 0 560 166" role="img" aria-label="Vier Bilder: ausgeschnittene Form, beide Laschen nach hinten geklappt, Rückseite nach hinten geklebt, Klappe nach vorn gefaltet."><g transform="translate(4 8)"><path d="M8 28H62V14H104V102H62V116H20V102H8Z"/><rect class="an" x="20" y="28" width="42" height="74"/><path class="st" d="M62 28V102M62 28H104M20 102H62M20 28V102"/><text x="58" y="150" text-anchor="middle">1 Ausschneiden</text></g><g transform="translate(144 8)"><path d="M20 28H62V14H104V102H20Z"/><rect class="an" x="20" y="28" width="42" height="74"/><path class="st" d="M62 28H104"/><text x="58" y="150" text-anchor="middle">2 Laschen um</text></g><g transform="translate(284 8)"><rect x="37" y="14" width="42" height="14"/><rect class="an" x="37" y="28" width="42" height="74"/><text x="58" y="150" text-anchor="middle">3 Rückseite um</text></g><g transform="translate(424 8)"><rect class="an" x="37" y="28" width="42" height="74"/><rect x="37" y="28" width="42" height="14"/><text x="58" y="150" text-anchor="middle">4 Zuklappen</text></g></svg>
+    <ol><li>Schneid die Form an den durchgezogenen Linien aus.</li><li>Falte alle gestrichelten Linien einmal vor, so dass der Druck <strong>außen</strong> ist. Mit dem Lineal wird die Kante gerade.</li><li>Klapp beide Laschen nach hinten. Jetzt siehst du von hinten zweimal das Wort <em>Klebelasche</em>. Genau dort kommt der Kleber hin.</li><li>Falte die Rückseite nach hinten über die Laschen und drück sie fest. Die Tüte ist jetzt nur noch oben offen.</li><li>Füll die Samen ein. Falte die Klappe über die Öffnung auf die Vorderseite und kleb sie mit etwas Kleber fest.</li></ol>
+  </section>
+  <section class="card frei">
+    <h2><span class="badge expedition">★ Freiwillig</span> Noch Zeit?</h2>
+    <ul><li>Die Klappe liegt am Ende vorn. Was passiert mit einem Wort, das du darauf schreibst? Probier es mit einem Blatt Papier aus, bevor du druckst.</li><li>Bau eine kleinere Tüte für ganz feine Samen. Welche Maße musst du ändern?</li></ul>
+  </section>
+  <section class="card merke">
+    <h2>Merke</h2>
+    <ul><li>Auch leere Zellen gehören zur Tabelle.</li><li>Jede Zeile kann eine eigene Höhe haben, jede Spalte eine eigene Breite.</li><li>Viele verschiedene Linien? Erst alle weg, dann Teil für Teil neu.</li></ul>
+  </section>
+  <nav class="pager"><a href="tabellen.html">← Alle Stationen</a><a href="tabellen-tabu-karten.html">Weiter: Tabu-Karten →</a></nav>
+</div>
+
+  <p><a href="index.html">← Übersicht 7. Klasse</a></p>
+</main>
+
+<footer>
+  <div class="wrap t">Lernmaterial von <a href="https://herrseibert.de">herrseibert.de</a> · Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> · ohne Tracking, ohne Cookies<br>Erstellt von der KI Claude von Anthropic.</div>
+  <div class="wrap t gh">Fehler gefunden oder eine Idee? → <a href="https://github.com/baumlaube/it-course">Kurs auf GitHub</a></div>
+  <div class="wrap legal"><a href="../../impressum.html">Impressum</a> · <a href="../../datenschutz.html">Datenschutz</a></div>
+</footer>
+</body>
+</html>
