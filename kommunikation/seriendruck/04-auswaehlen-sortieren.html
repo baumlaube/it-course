@@ -113,7 +113,7 @@
     <ol class="howto">
       <li>Leg das Blatt an: unten auf das <strong>Plus</strong> neben dem Blattreiter klicken. Doppelklick auf den neuen Reiter, Name <strong>Auswahl</strong>. Zurück zum ersten Blatt.</li>
       <li>Klick in die Liste. <span class="menue">Daten › Weitere Filter › Standardfilter …</span> › Bedingung eintragen.</li>
-      <li>Unten <strong>Optionen</strong> aufklappen. Häkchen bei <strong>Ergebnisse ausgeben nach</strong>, ins Feld <code>$Auswahl.$A$1</code> tippen › <span class="menue">OK</span>.</li>
+      <li>Unten <strong>Optionen</strong> aufklappen. Häkchen bei <strong>Ergebnisse kopieren nach</strong>, ins Feld <code>$Auswahl.$A$1</code> tippen › <span class="menue">OK</span>.</li>
       <li>Im Blatt Auswahl stehen jetzt die Kopfzeile und nur die Richtigen. Speichern, Calc schließen.</li>
       <li>In Writer: <span class="menue">Bearbeiten › Datenbank austauschen</span> › Datei aufklappen › Blatt <strong>Auswahl</strong> wählen › Festlegen.</li>
     </ol>
@@ -151,7 +151,7 @@
     <ol class="howto">
       <li>Calc: <span class="menue">Daten › Sortieren</span>, wenn die Reihenfolge zählt. Sortier vor dem Filtern – dann ist auch das Ergebnis sortiert.</li>
       <li>Calc: Blatt <strong>Auswahl</strong> anlegen.</li>
-      <li>Calc: <span class="menue">Standardfilter</span> › Bedingung(en) › Optionen › Ergebnisse ausgeben nach <code>$Auswahl.$A$1</code>. Speichern, schließen.</li>
+      <li>Calc: <span class="menue">Standardfilter</span> › Bedingung(en) › Optionen › Ergebnisse kopieren nach <code>$Auswahl.$A$1</code>. Speichern, schließen.</li>
       <li>Writer: Brief mit dem Blatt Auswahl verbinden – oder <span class="menue">Datei › Neu › Etiketten</span>.</li>
       <li>Prüfen: Stimmt die Zahl der Briefe? Sind nur die Richtigen dabei?</li>
     </ol>
@@ -274,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { q: "Du blendest in Calc mit dem AutoFilter alle aus, die nicht im Tarif Basis sind. Dann verbindest du Writer mit dem Blatt. Was druckt Writer?",
       options: ["Nur die Kunden im Tarif Basis", "Alle Kunden – auch die ausgeblendeten", "Gar nichts"], right: 1,
       why: "Ausgeblendet ist nicht gelöscht. Writer liest alle Zeilen des Blatts." },
-    { q: "Du setzt im Standardfilter das Häkchen bei „Ergebnisse ausgeben nach“ und tippst <code>$Auswahl.$A$1</code>. Wo stehen danach die gefilterten Zeilen?", options: ["Im Blatt Auswahl, ab Zelle A1", "Im ersten Blatt, die anderen Zeilen sind ausgeblendet", "In einem neuen Dokument in Writer"], right: 0,
+    { q: "Du setzt im Standardfilter das Häkchen bei „Ergebnisse kopieren nach“ und tippst <code>$Auswahl.$A$1</code>. Wo stehen danach die gefilterten Zeilen?", options: ["Im Blatt Auswahl, ab Zelle A1", "Im ersten Blatt, die anderen Zeilen sind ausgeblendet", "In einem neuen Dokument in Writer"], right: 0,
       why: "Das Häkchen kopiert die Richtigen in ein eigenes Blatt. Ohne Häkchen blendet Calc nur aus." },
     { q: "Rückruf: Betroffen sind nur Wasserkocher WK 20 ab Seriennummer 52000. Welche Verknüpfung?", options: ["UND", "ODER"], right: 0,
       why: "Beides muss stimmen. Mit ODER kämen alle WK 20 und alle Geräte mit hoher Nummer." },
