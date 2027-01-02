@@ -1,0 +1,4 @@
+/* WiK-Kurs · Miteinander im Netz (netz.js, zusammen mit rechner.css) · CC BY-SA 4.0 · herrseibert.de */
+.nz-post { border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; background: var(--surface-2); padding: 10px 14px; margin: 0 0 12px; max-width: 560px; overflow-wrap: anywhere; } .nz-post p { margin: 0; } .nz-post .nz-von { color: var(--muted); font-size: 15px; margin-bottom: 4px; }
+.nz-teile { display: grid; gap: 8px; } .nz-teil { display: block; width: 100%; min-height: 44px; padding: 8px 12px; text-align: start; font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--line); border-radius: 8px; cursor: pointer; } .nz-teil.an { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); } .nz-teil:disabled { cursor: default; }
+.nz-tat { margin: 0 0 10px; } .nz-tat .choice { width: 100%; text-align: start; } .nz-satz { margin: 6px 0 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--line); }
