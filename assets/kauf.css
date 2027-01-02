@@ -1,0 +1,2 @@
+/* WiK-Kurs · Einkaufen im Netz (kauf.js, zusammen mit rechner.css und info.css) · CC BY-SA 4.0 · herrseibert.de */
+.ka-zwei { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; } .ka-angebot { flex: 1 1 220px; max-width: 300px; display: grid; align-content: start; gap: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); padding: 10px 14px; }
