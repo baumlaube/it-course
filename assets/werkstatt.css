@@ -1,0 +1,8 @@
+/* WiK-Kurs · Gestaltungsaufgaben ab Klasse 8 (werkstatt.js) · CC BY-SA 4.0 · herrseibert.de */
+.ws-paar { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: 18px; margin: 14px 0; } .ws-paar figure { margin: 0; } .ws-paar img { width: 100%; height: auto; border-radius: 4px; box-shadow: var(--shadow); } .ws-paar figcaption { text-align: center; font-weight: 700; margin-top: 6px; }
+.ws-frage { margin: 14px 0 22px; } .ws-frage p { margin: 0 0 10px; } .ws-fb { padding: 10px 14px; border-radius: 8px; margin-top: 10px; } .ws-fb.gut { background: var(--ok-bg); color: var(--ok-fg); } .ws-fb.tipp { background: var(--hint-bg); color: var(--hint-fg); }
+.ws-datei { font-size: 30px; width: 48px; text-align: center; flex: none; color: #333; }
+.ws-rolle { overflow-x: auto; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); padding: 10px; } .ws-rolle svg { display: block; } .ws-rolle text { fill: var(--text); } .ws-rolle rect { fill: var(--tf, var(--accent)); fill-opacity: .2; stroke: var(--tf, var(--accent)); stroke-width: 1.5; }
+.ws-regler { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin: 12px 0; } .ws-regler input[type="range"] { width: 220px; max-width: 100%; min-height: 44px; } .ws-regler input[type="text"], .ws-regler select { font: inherit; min-height: 44px; padding: 6px 10px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); max-width: 100%; }
+.ws-name { font-size: clamp(26px, 7vw, 44px); font-weight: 800; line-height: 1.2; margin: 6px 0 12px; color: var(--text); overflow-wrap: anywhere; min-height: 1.2em; }
+.tb-svg .du { fill: none; stroke-width: 1.2; } .tb-svg .di { fill: none; stroke-width: 3; }
